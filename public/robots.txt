@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /redaksi
+Disallow: /redaksi/
+Disallow: /login
+
+# Saat Go Live (Tahap 5), aktifkan baris Sitemap di bawah dengan domain produksi Anda:
+# Sitemap: https://api.domain-anda.sch.id/api/v1/sitemap.xml

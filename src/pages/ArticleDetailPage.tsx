@@ -178,11 +178,23 @@ export function ArticleDetailPage() {
 
   const safeOgImage = useMemo(() => {
     if (!article) {
-      return '/og-cover.svg';
+      return '/og-cover.png';
     }
-    return article.featuredImage.url.startsWith('data:')
-      ? '/og-cover.svg'
-      : article.featuredImage.url || '/og-cover.svg';
+    const candidates = [
+      article.featuredImage.ogVariantUrl,
+      article.featuredImage.url,
+    ];
+    for (const candidate of candidates) {
+      if (
+        typeof candidate === 'string' &&
+        candidate.trim().length > 0 &&
+        !candidate.startsWith('data:') &&
+        !/\.svg(\?.*)?$/i.test(candidate)
+      ) {
+        return candidate;
+      }
+    }
+    return '/og-cover.png';
   }, [article]);
 
   const shareUrl = useMemo(() => {

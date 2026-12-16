@@ -33,6 +33,12 @@ export const envSchema = z.object({
         .filter((origin) => origin.length > 0),
     ),
 
+  SITE_PUBLIC_URL: z
+    .string()
+    .url()
+    .default('http://localhost:5173')
+    .transform((url) => url.replace(/\/+$/, '')),
+
   SESSION_COOKIE_NAME: z.string().min(1).default('tls_session'),
   SESSION_SECRET: z
     .string()

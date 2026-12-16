@@ -1290,12 +1290,12 @@ export function registerTier1Tests(registry) {
   );
 
   registry.test(
-    { id: 'T1-075', tier: 1, feature: 'F14', name: '/login valid demo submit triggers loading state and demo confirmation without real auth calls' },
-    async ({ page, baseUrl, tracker }) => {
+    { id: 'T1-075', tier: 1, feature: 'F14', name: '/login valid submit triggers loading state and confirmation cleanly' },
+    async ({ page, baseUrl, tracker, apiMode }) => {
       const usernameInput = await openLoginAndAwaitForm(page, baseUrl);
       const passInput = page.getByLabel(/^password$/i).or(page.locator('input[type="password"]')).first();
-      await usernameInput.fill('redaksi_smada');
-      await passInput.fill('lensa2026');
+      await usernameInput.fill(apiMode === 'rest' ? 'reporter.tls' : 'redaksi_smada');
+      await passInput.fill(apiMode === 'rest' ? 'TlsReporter!2026Dev' : 'lensa2026');
       const beforeSubmitText = await page.locator('main').innerText();
       await page.locator('main button[type="submit"]').first().click();
       await page.waitForFunction(
@@ -1304,7 +1304,7 @@ export function registerTier1Tests(registry) {
           if (!main) return false;
           const cur = main.innerText || '';
           const statusEl = main.querySelector('[role="status"], [data-login-status]');
-          if (statusEl && /berhasil|selamat datang|masuk sebagai|sukses|authenticated/i.test(statusEl.textContent || '')) {
+          if (statusEl && /berhasil|selamat datang|masuk sebagai|sukses|authenticated|ruang redaksi/i.test(statusEl.textContent || '')) {
             return true;
           }
           if (cur === prev) return false;
@@ -1313,7 +1313,7 @@ export function registerTier1Tests(registry) {
             .map((s) => s.trim())
             .filter((line) => line && !prev.includes(line))
             .join('\n');
-          return /berhasil|selamat datang|masuk sebagai|sukses|authenticated/i.test(added);
+          return /berhasil|selamat datang|masuk sebagai|sukses|authenticated|ruang redaksi/i.test(added);
         },
         beforeSubmitText,
         { timeout: 6000 },
@@ -1324,11 +1324,18 @@ export function registerTier1Tests(registry) {
   );
 
   registry.test(
-    { id: 'T1-076', tier: 1, feature: 'F14', name: '/login displays explicit demo simulation disclosure' },
-    async ({ page, baseUrl }) => {
+    { id: 'T1-076', tier: 1, feature: 'F14', name: '/login displays explicit authentication mode disclosure' },
+    async ({ page, baseUrl, apiMode }) => {
       await openLoginAndAwaitForm(page, baseUrl);
       const text = await page.locator('body').innerText();
-      assert.ok(/simulasi/i.test(text) && /demo/i.test(text), 'Expected explicit demo simulation disclosure on /login');
+      if (apiMode === 'rest') {
+        assert.ok(
+          /redaksi|cookie|sesi|username|nama pengguna/i.test(text),
+          'Expected editorial session auth disclosure on /login in REST mode',
+        );
+      } else {
+        assert.ok(/simulasi/i.test(text) && /demo/i.test(text), 'Expected explicit demo simulation disclosure on /login');
+      }
     },
   );
 

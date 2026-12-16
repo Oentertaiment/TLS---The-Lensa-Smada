@@ -81,7 +81,31 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-export async function startViteServer({ projectRoot, mode = 'preview', port }) {
+export async function startViteServer({
+  projectRoot,
+  mode = 'preview',
+  port,
+  host = '127.0.0.1',
+  existingUrl = '',
+  envOverrides = {},
+}) {
+  if (existingUrl) {
+    const cleanUrl = existingUrl.replace(/\/+$/, '');
+    const { statusCode } = await fetchHttpStatusAndBody(`${cleanUrl}/`);
+    if (statusCode < 200 || statusCode >= 400) {
+      throw new Error(
+        `Existing frontend server at ${cleanUrl} returned HTTP ${statusCode}.`,
+      );
+    }
+    return {
+      baseUrl: cleanUrl,
+      port: Number(new URL(cleanUrl).port) || 80,
+      mode: 'attached',
+      pid: null,
+      stop: async () => {},
+    };
+  }
+
   if (mode !== 'preview' && mode !== 'dev') {
     throw new Error(`Unsupported server mode "${mode}". Expected "preview" or "dev".`);
   }
@@ -103,11 +127,12 @@ export async function startViteServer({ projectRoot, mode = 'preview', port }) {
   const resolvedPort = await allocateFreePort(port);
   const args =
     mode === 'dev'
-      ? [viteBin, '--host', '127.0.0.1', '--port', String(resolvedPort), '--strictPort']
-      : [viteBin, 'preview', '--host', '127.0.0.1', '--port', String(resolvedPort), '--strictPort'];
+      ? [viteBin, '--host', host, '--port', String(resolvedPort), '--strictPort']
+      : [viteBin, 'preview', '--host', host, '--port', String(resolvedPort), '--strictPort'];
 
   const child = spawn(process.execPath, args, {
     cwd: projectRoot,
+    env: { ...process.env, ...envOverrides },
     stdio: ['ignore', 'pipe', 'pipe'],
     shell: false,
     windowsHide: true,
@@ -133,7 +158,7 @@ export async function startViteServer({ projectRoot, mode = 'preview', port }) {
     );
   });
 
-  const baseUrl = `http://127.0.0.1:${resolvedPort}`;
+  const baseUrl = `http://${host}:${resolvedPort}`;
   const deadline = Date.now() + 20_000;
   let lastProbeError = null;
 

@@ -17,6 +17,8 @@ export function createRegistry() {
         viewport: meta.viewport || { width: 1440, height: 900 },
         contextOptions: meta.contextOptions || {},
         skipRuntimeCheck: Boolean(meta.skipRuntimeCheck),
+        requiresRest: Boolean(meta.requiresRest),
+        allowedHttpStatuses: meta.allowedHttpStatuses || [],
         fn,
       });
     },
@@ -35,10 +37,14 @@ export async function runSuite({
   filterQuery = '',
   jsonOutputPath = '',
   mode = 'preview',
+  apiMode = 'demo',
+  apiUrl = 'http://localhost:4000/api/v1',
+  storageOrigin = 'http://localhost:9000',
   executablePath = '',
   timeoutMs = 10_000,
 }) {
   const selected = tests.filter((t) => {
+    if (t.requiresRest && apiMode !== 'rest') return false;
     if (smokeOnly && !t.smoke) return false;
     if (!smokeOnly && tierFilter !== 'all' && String(t.tier) !== String(tierFilter)) {
       return false;
@@ -67,8 +73,11 @@ export async function runSuite({
   const results = [];
 
   console.log(
-    `\n=== THE LENSA SMADA (TLS) E2E Runner ===\nMode: ${mode} | BaseURL: ${baseUrl}\nBrowser: ${executablePath}\nSelected tests: ${selected.length}\n`,
+    `\n=== THE LENSA SMADA (TLS) E2E Runner ===\nMode: ${mode} | API Mode: ${apiMode} | BaseURL: ${baseUrl}\nBrowser: ${executablePath}\nSelected tests: ${selected.length}\n`,
   );
+
+  const allowedOrigins =
+    apiMode === 'rest' ? [apiUrl, storageOrigin] : [];
 
   for (const testCase of selected) {
     const startMs = Date.now();
@@ -79,14 +88,26 @@ export async function runSuite({
     const page = await context.newPage();
     page.setDefaultTimeout(timeoutMs);
     page.setDefaultNavigationTimeout(Math.max(timeoutMs, 15_000));
-    const tracker = attachMonitors(page, baseUrl);
+    const tracker = attachMonitors(page, baseUrl, {
+      apiMode,
+      allowedOrigins,
+      allowedHttpStatuses: testCase.allowedHttpStatuses,
+    });
 
     let status = 'passed';
     let errorMessage = '';
     let errorStack = '';
 
     try {
-      await testCase.fn({ page, context, baseUrl, tracker });
+      await testCase.fn({
+        page,
+        context,
+        baseUrl,
+        tracker,
+        apiMode,
+        apiUrl,
+        storageOrigin,
+      });
       if (!testCase.skipRuntimeCheck) {
         assertCleanRuntime(tracker, testCase.id);
       }
@@ -122,7 +143,7 @@ export async function runSuite({
   const failedCount = results.filter((r) => r.status === 'failed').length;
 
   const byTier = {};
-  for (const tierNum of [1, 2, 3, 4, 5]) {
+  for (const tierNum of [1, 2, 3, 4, 5, 6]) {
     const tierItems = results.filter((r) => r.tier === tierNum);
     if (tierItems.length > 0) {
       byTier[`tier${tierNum}`] = {

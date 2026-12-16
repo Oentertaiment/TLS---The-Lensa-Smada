@@ -231,7 +231,7 @@ export function registerTier3Tests(registry) {
       name: 'Dark Mode + Reduced Motion + /login validation & submit + Homepage return restores dark theme',
       contextOptions: { reducedMotion: 'reduce' },
     },
-    async ({ page, baseUrl }) => {
+    async ({ page, baseUrl, apiMode }) => {
       await gotoRoute(page, baseUrl, '/');
       await (await findThemeToggleButton(page)).click();
       await page.locator('header a[href="/login"]').first().click();
@@ -248,8 +248,8 @@ export function registerTier3Tests(registry) {
         hasAlertOrInvalid || /minimal|karakter|wajib|harus|diisi|tidak boleh kosong|kosong/i.test(addedValText),
         `Expected validation error on empty /login submit, got added="${addedValText}"`,
       );
-      await userInput.fill('redaksi_smada');
-      await page.locator('input[type="password"]').first().fill('lensa2026');
+      await userInput.fill(apiMode === 'rest' ? 'reporter.tls' : 'redaksi_smada');
+      await page.locator('input[type="password"]').first().fill(apiMode === 'rest' ? 'TlsReporter!2026Dev' : 'lensa2026');
       const beforeSubmitText = await page.locator('main').innerText();
       await page.locator('main button[type="submit"]').first().click();
       await page.waitForFunction(
@@ -423,14 +423,14 @@ export function registerTier3Tests(registry) {
 
   registry.test(
     { id: 'T3-018', tier: 3, feature: 'F14×F16', name: '/login workflow is 100% keyboard operable (Tab, Space, Enter)' },
-    async ({ page, baseUrl }) => {
+    async ({ page, baseUrl, apiMode }) => {
       await gotoRoute(page, baseUrl, '/login');
       const user = page.getByLabel(/nama pengguna/i).first();
       await user.waitFor({ state: 'visible' });
       await user.focus();
-      await page.keyboard.type('redaksi_keyboard');
+      await page.keyboard.type(apiMode === 'rest' ? 'reporter.tls' : 'redaksi_keyboard');
       await page.keyboard.press('Tab');
-      await page.keyboard.type('lensa2026');
+      await page.keyboard.type(apiMode === 'rest' ? 'TlsReporter!2026Dev' : 'lensa2026');
       await page.keyboard.press('Tab');
       // Show/hide password toggle
       await page.keyboard.press('Space');

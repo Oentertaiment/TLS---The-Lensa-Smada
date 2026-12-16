@@ -103,6 +103,8 @@ export interface ArticleDto {
   readingTimeMinutes: number;
   featuredImage: {
     url: string;
+    thumbnailUrl?: string | null;
+    ogVariantUrl?: string | null;
     alt: string;
     caption: string;
     credit: string;
@@ -206,7 +208,11 @@ export interface ArticleRecordLike {
   isEditorsPick: boolean;
   isDemo: boolean;
   category: { slug: string; label: string };
-  featuredImage: { publicUrl: string } | null;
+  featuredImage: {
+    publicUrl: string;
+    thumbnailUrl?: string | null;
+    ogVariantUrl?: string | null;
+  } | null;
   articleTags: Array<{ tag: { name: string } }>;
 }
 
@@ -228,6 +234,12 @@ export function formatArticleDto(article: ArticleRecordLike): ArticleDto {
     readingTimeMinutes: article.readingTimeMinutes,
     featuredImage: {
       url: article.featuredImage?.publicUrl ?? '',
+      ...(article.featuredImage?.thumbnailUrl !== undefined
+        ? { thumbnailUrl: article.featuredImage.thumbnailUrl }
+        : {}),
+      ...(article.featuredImage?.ogVariantUrl !== undefined
+        ? { ogVariantUrl: article.featuredImage.ogVariantUrl }
+        : {}),
       alt: article.featuredImageAlt,
       caption: article.featuredImageCaption,
       credit: article.featuredImageCredit,

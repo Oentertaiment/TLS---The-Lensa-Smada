@@ -31,6 +31,7 @@ import { adminMultimediaRoutes } from './modules/multimedia/multimedia.admin.rou
 import { publicMultimediaRoutes } from './modules/multimedia/multimedia.routes.js';
 import { adminPagesRoutes } from './modules/pages/pages.admin.routes.js';
 import { publicPagesRoutes } from './modules/pages/pages.routes.js';
+import { sitemapRoutes } from './modules/seo/sitemap.routes.js';
 import { adminTeamRoutes } from './modules/team/team.admin.routes.js';
 import { publicTeamRoutes } from './modules/team/team.routes.js';
 import { adminUsersRoutes } from './modules/users/users.admin.routes.js';
@@ -219,6 +220,7 @@ export async function buildApp(
       await v1.register(publicMultimediaRoutes);
       await v1.register(publicTeamRoutes);
       await v1.register(publicPagesRoutes);
+      await v1.register(sitemapRoutes);
       await v1.register(publicContactRoutes);
       await v1.register(mediaRoutes);
 

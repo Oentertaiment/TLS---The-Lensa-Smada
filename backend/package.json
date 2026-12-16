@@ -18,7 +18,9 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate:dev": "prisma migrate dev",
     "prisma:migrate:deploy": "prisma migrate deploy",
-    "prisma:seed": "tsx prisma/seed.ts"
+    "prisma:seed": "tsx prisma/seed.ts",
+    "prisma:seed:media": "tsx prisma/seed-media.ts",
+    "prisma:seed:prod": "tsx prisma/seed-production.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

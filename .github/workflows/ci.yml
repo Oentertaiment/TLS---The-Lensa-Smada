@@ -1,0 +1,74 @@
+name: CI — THE LENSA SMADA (TLS)
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+
+jobs:
+  frontend:
+    name: Frontend Typecheck & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Run frontend TypeScript check
+        run: npm run typecheck
+
+      - name: Build frontend production bundle
+        env:
+          VITE_API_MODE: rest
+          VITE_API_BASE_URL: https://api.example.invalid/api/v1
+        run: npm run build
+
+  backend:
+    name: Backend Prisma, Typecheck, Build & Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend dependencies
+        run: npm ci
+
+      - name: Validate Prisma schema
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/tls_ci?schema=public
+        run: npm run prisma:validate
+
+      - name: Generate Prisma Client
+        run: npm run prisma:generate
+
+      - name: Run backend TypeScript check
+        run: npm run typecheck
+
+      - name: Build backend dist
+        run: npm run build
+
+      - name: Run backend unit & integration tests
+        run: npm test

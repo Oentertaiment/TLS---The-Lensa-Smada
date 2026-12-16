@@ -1,7 +1,21 @@
 export function attachMonitors(page, baseUrl, options = {}) {
-  const allowedOrigin = new URL(baseUrl).origin;
+  const frontendOrigin = new URL(baseUrl).origin;
+  const apiMode = options.apiMode === 'rest' ? 'rest' : 'demo';
+  const extraOrigins = Array.isArray(options.allowedOrigins)
+    ? options.allowedOrigins
+        .map((value) => {
+          try {
+            return new URL(value).origin;
+          } catch {
+            return '';
+          }
+        })
+        .filter(Boolean)
+    : [];
+  const trustedOrigins = new Set([frontendOrigin, ...extraOrigins]);
 
   const tracker = {
+    apiMode,
     consoleErrors: [],
     pageErrors: [],
     httpErrors: [],
@@ -10,6 +24,7 @@ export function attachMonitors(page, baseUrl, options = {}) {
     apiLikeRequests: [],
     allRequests: [],
     allowExpectedAborts: Boolean(options.allowExpectedAborts),
+    allowedHttpStatuses: new Set(options.allowedHttpStatuses || []),
     reset() {
       this.consoleErrors.length = 0;
       this.pageErrors.length = 0;
@@ -23,7 +38,17 @@ export function attachMonitors(page, baseUrl, options = {}) {
 
   page.on('console', (msg) => {
     if (msg.type() === 'error') {
-      tracker.consoleErrors.push(msg.text());
+      const text = msg.text();
+      for (const code of tracker.allowedHttpStatuses) {
+        if (
+          text.includes(`status of ${code}`) ||
+          text.includes(`(${code})`) ||
+          (code === 409 && text.includes('MEDIA_IN_USE'))
+        ) {
+          return;
+        }
+      }
+      tracker.consoleErrors.push(text);
     }
   });
 
@@ -35,6 +60,15 @@ export function attachMonitors(page, baseUrl, options = {}) {
     const errorText = req.failure()?.errorText || 'unknown';
     const url = req.url();
     if (tracker.allowExpectedAborts && errorText.includes('ERR_ABORTED')) {
+      return;
+    }
+    if (
+      apiMode === 'rest' &&
+      errorText.includes('ERR_ABORTED') &&
+      (req.resourceType() === 'fetch' ||
+        req.resourceType() === 'xhr' ||
+        url.includes('/api/'))
+    ) {
       return;
     }
     if (errorText.includes('ERR_ABORTED') && req.resourceType() === 'other') {
@@ -75,7 +109,7 @@ export function attachMonitors(page, baseUrl, options = {}) {
       return;
     }
 
-    if (parsed.origin !== allowedOrigin) {
+    if (!trustedOrigins.has(parsed.origin)) {
       tracker.externalRequests.push({
         url,
         method: req.method(),
@@ -85,6 +119,7 @@ export function attachMonitors(page, baseUrl, options = {}) {
     }
 
     if (
+      apiMode === 'demo' &&
       (resourceType === 'fetch' || resourceType === 'xhr') &&
       (parsed.pathname.startsWith('/api/') || parsed.pathname === '/api')
     ) {
@@ -98,10 +133,16 @@ export function attachMonitors(page, baseUrl, options = {}) {
 
   page.on('response', (res) => {
     const url = res.url();
-    if (!url.startsWith(allowedOrigin)) {
+    let origin = '';
+    try {
+      origin = new URL(url).origin;
+    } catch {
       return;
     }
-    if (res.status() >= 400) {
+    if (!trustedOrigins.has(origin)) {
+      return;
+    }
+    if (res.status() >= 400 && !tracker.allowedHttpStatuses.has(res.status())) {
       tracker.httpErrors.push({
         url,
         status: res.status(),

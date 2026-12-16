@@ -273,4 +273,15 @@ describe('Public REST API Contract Tests (/api/v1)', () => {
     expect(spec.paths['/api/v1/health']).toBeDefined();
     expect(spec.paths['/api/v1/auth/login']).toBeDefined();
   });
+
+  it('GET /api/v1/sitemap.xml returns valid XML sitemap with public routes and published articles', async () => {
+    const res = await app.inject({ method: 'GET', url: '/api/v1/sitemap.xml' });
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['content-type']).toContain('application/xml');
+    expect(res.body).toContain('<?xml version="1.0" encoding="UTF-8"?>');
+    expect(res.body).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+    expect(res.body).toContain('<loc>http://localhost:5173/</loc>');
+    expect(res.body).toContain('<loc>http://localhost:5173/berita</loc>');
+    expect(res.body).toContain('/artikel/tim-robotika-kenalkan-purwarupa-pemantau-air</loc>');
+  });
 });

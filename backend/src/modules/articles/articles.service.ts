@@ -20,6 +20,8 @@ export const ARTICLE_PUBLIC_INCLUDE = {
   featuredImage: {
     select: {
       publicUrl: true,
+      thumbnailUrl: true,
+      ogVariantUrl: true,
     },
   },
   articleTags: {

@@ -118,37 +118,46 @@ export async function assertAllImagesHealthy(page, opts = {}) {
     }
     const prevX = window.scrollX;
     const prevY = window.scrollY;
-    const imgs = Array.from(document.images);
-    for (const img of imgs) {
-      if (!img.complete || img.naturalWidth <= 0) {
-        if (img.loading === 'lazy') {
-          img.loading = 'eager';
-        }
-        const cs = getComputedStyle(img);
-        if (cs.display !== 'none' && cs.visibility !== 'hidden') {
-          img.scrollIntoView({ behavior: 'instant', block: 'center' });
-          await new Promise((r) => requestAnimationFrame(r));
+    for (let pass = 0; pass < 3; pass += 1) {
+      const imgs = Array.from(document.images);
+      let pendingCount = 0;
+      for (const img of imgs) {
+        if (!img.complete || img.naturalWidth <= 0) {
+          pendingCount += 1;
+          if (img.loading === 'lazy') {
+            img.loading = 'eager';
+          }
+          const cs = getComputedStyle(img);
+          if (cs.display !== 'none' && cs.visibility !== 'hidden') {
+            img.scrollIntoView({ behavior: 'instant', block: 'center' });
+            await new Promise((r) => requestAnimationFrame(r));
+          }
         }
       }
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const latestImgs = Array.from(document.images);
+      await Promise.all(
+        latestImgs.map(async (img) => {
+          if (!img.complete) {
+            await new Promise((resolve) => {
+              img.addEventListener('load', resolve, { once: true });
+              img.addEventListener('error', resolve, { once: true });
+              setTimeout(resolve, 4000);
+            });
+          }
+          if (!img.complete && img.naturalWidth > 0 && typeof img.decode === 'function') {
+            await Promise.race([
+              img.decode().catch(() => {}),
+              new Promise((resolve) => setTimeout(resolve, 1000)),
+            ]);
+          }
+        }),
+      );
+      const stillPending = Array.from(document.images).some((img) => !img.complete);
+      if (pendingCount === 0 && !stillPending) {
+        break;
+      }
     }
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-    await Promise.all(
-      imgs.map(async (img) => {
-        if (!img.complete) {
-          await new Promise((resolve) => {
-            img.addEventListener('load', resolve, { once: true });
-            img.addEventListener('error', resolve, { once: true });
-            setTimeout(resolve, 3000);
-          });
-        }
-        if (!img.complete && img.naturalWidth > 0 && typeof img.decode === 'function') {
-          await Promise.race([
-            img.decode().catch(() => {}),
-            new Promise((resolve) => setTimeout(resolve, 1000)),
-          ]);
-        }
-      }),
-    );
     window.scrollTo(prevX, prevY);
   });
 

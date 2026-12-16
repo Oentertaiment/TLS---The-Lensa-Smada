@@ -3,7 +3,7 @@ import type { DocumentMetaConfig } from '../types/editorial';
 
 const JSON_LD_SCRIPT_ID = 'tls-json-ld';
 const SITE_NAME = 'THE LENSA SMADA';
-const DEFAULT_OG_IMAGE = '/og-cover.svg';
+const DEFAULT_OG_IMAGE = '/og-cover.png';
 
 function resolveAbsoluteUrl(pathOrUrl: string): string {
   if (typeof window === 'undefined') {
@@ -68,17 +68,24 @@ export function useDocumentMeta(config: DocumentMetaConfig): void {
 
     document.title = title;
 
+    const resolvedOgImage = resolveAbsoluteUrl(ogImage);
+    const targetPath =
+      canonicalPath ??
+      (typeof window !== 'undefined' ? window.location.pathname : '/');
+    const resolvedCanonical = resolveAbsoluteUrl(targetPath);
+
     upsertMetaTag('name', 'description', description);
     upsertMetaTag('property', 'og:title', title);
     upsertMetaTag('property', 'og:description', description);
     upsertMetaTag('property', 'og:type', ogType);
     upsertMetaTag('property', 'og:site_name', SITE_NAME);
-    upsertMetaTag('property', 'og:image', resolveAbsoluteUrl(ogImage));
+    upsertMetaTag('property', 'og:url', resolvedCanonical);
+    upsertMetaTag('property', 'og:image', resolvedOgImage);
+    upsertMetaTag('name', 'twitter:title', title);
+    upsertMetaTag('name', 'twitter:description', description);
+    upsertMetaTag('name', 'twitter:image', resolvedOgImage);
 
-    const targetPath =
-      canonicalPath ??
-      (typeof window !== 'undefined' ? window.location.pathname : '/');
-    upsertCanonicalLink(resolveAbsoluteUrl(targetPath));
+    upsertCanonicalLink(resolvedCanonical);
 
     if (serializedJsonLd) {
       let script = document.getElementById(

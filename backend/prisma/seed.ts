@@ -12,6 +12,7 @@ import {
   SEED_USERS,
   type SeedArticleBlock,
 } from './seed-data.js';
+import { syncSeedMediaToStorage } from './seed-media.js';
 
 const prisma = new PrismaClient();
 
@@ -322,6 +323,10 @@ async function main() {
   console.log(
     `Seed completed: ${SEED_USERS.length} users, ${SEED_CATEGORIES.length} categories, ${SEED_ARTICLES.length} articles, ${SEED_MULTIMEDIA.length} multimedia items, ${SEED_EDITORIAL_TEAM.length} editorial members, ${SEED_SITE_PAGES.length} site pages.`,
   );
+
+  if (process.env.SKIP_SEED_MEDIA !== 'true') {
+    await syncSeedMediaToStorage({ skipIfUnreachable: true });
+  }
 }
 
 main()

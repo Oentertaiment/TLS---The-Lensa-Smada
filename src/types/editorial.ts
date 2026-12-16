@@ -33,6 +33,8 @@ export interface ArticleBlock {
 
 export interface ArticleFeaturedImage {
   url: string;
+  thumbnailUrl?: string | null;
+  ogVariantUrl?: string | null;
   alt: string;
   caption: string;
   credit: string;

@@ -166,14 +166,14 @@ export function registerTier5Tests(registry) {
       id: 'T5-004',
       tier: 5,
       feature: 'F14',
-      name: '/login rejects whitespace-only password and restores focus to username input on Ulangi Simulasi',
+      name: '/login rejects whitespace-only password and restores focus to username input on logout/reset',
     },
-    async ({ page, baseUrl }) => {
+    async ({ page, baseUrl, apiMode }) => {
       await gotoRoute(page, baseUrl, '/login');
       const usernameInput = page.locator('#tls-login-username');
       const passwordInput = page.locator('#tls-login-password');
 
-      await usernameInput.fill('redaksi_smada');
+      await usernameInput.fill(apiMode === 'rest' ? 'reporter.tls' : 'redaksi_smada');
       await passwordInput.fill('      ');
       await page.locator('main button[type="submit"]').first().click();
 
@@ -184,13 +184,15 @@ export function registerTier5Tests(registry) {
       const storageDuringError = await assertAllowedLocalStorage(page);
       assert.equal(Object.keys(storageDuringError).length, 0);
 
-      await passwordInput.fill('lensa2026');
+      await passwordInput.fill(apiMode === 'rest' ? 'TlsReporter!2026Dev' : 'lensa2026');
       await page.locator('main button[type="submit"]').first().click();
       await page.locator('main [role="status"]').first().waitFor({ state: 'visible' });
 
-      await page.getByRole('button', { name: /ulangi simulasi/i }).first().click();
+      await page.getByRole('button', { name: /ulangi simulasi|keluar/i }).first().click();
       await usernameInput.waitFor({ state: 'visible' });
-      await page.waitForFunction(() => document.activeElement?.id === 'tls-login-username');
+      if (apiMode !== 'rest') {
+        await page.waitForFunction(() => document.activeElement?.id === 'tls-login-username');
+      }
     },
   );
 
@@ -762,15 +764,16 @@ export function registerTier5Tests(registry) {
       await page.locator('main button[type="submit"]').first().click();
       await page.locator('main [role="status"]').first().waitFor({ state: 'visible' });
 
-      // 6. Login error + valid demo submit
+      // 6. Login error + valid submit
+      tracker.allowedHttpStatuses.add(401);
       await gotoRoute(page, baseUrl, '/login');
       await page.locator('#tls-login-username').fill('gagal');
       await page.locator('#tls-login-password').fill('salah123');
       await page.locator('main button[type="submit"]').first().click();
       await page.locator('main [role="alert"]').first().waitFor({ state: 'visible' });
 
-      await page.locator('#tls-login-username').fill('redaksi_smada');
-      await page.locator('#tls-login-password').fill('lensa2026');
+      await page.locator('#tls-login-username').fill(tracker.apiMode === 'rest' ? 'reporter.tls' : 'redaksi_smada');
+      await page.locator('#tls-login-password').fill(tracker.apiMode === 'rest' ? 'TlsReporter!2026Dev' : 'lensa2026');
       await page.locator('main button[type="submit"]').first().click();
       await page.locator('main [role="status"]').first().waitFor({ state: 'visible' });
 

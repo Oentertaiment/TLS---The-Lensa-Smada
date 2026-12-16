@@ -275,9 +275,10 @@ export function registerTier4Tests(registry) {
       id: 'T4-007',
       tier: 4,
       feature: 'F14,F2,F15,F16',
-      name: 'Editorial Staff Minimalist Login Simulation Journey (Desktop & Mobile)',
+      name: 'Editorial Staff Minimalist Login Journey (Desktop & Mobile)',
+      allowedHttpStatuses: [401],
     },
-    async ({ page, baseUrl, tracker }) => {
+    async ({ page, baseUrl, tracker, apiMode }) => {
       await gotoRoute(page, baseUrl, '/');
       await page.locator('header a[href="/login"]').first().click();
       await page.waitForURL('**/login');
@@ -297,7 +298,7 @@ export function registerTier4Tests(registry) {
         `Expected validation feedback on empty /login submit, got added="${addedValText}"`,
       );
 
-      // Simulated error then valid demo submit
+      // Invalid credentials error then valid submit
       await user.fill('gagal');
       const pass = page.locator('input[type="password"]').first();
       await pass.fill('salah123');
@@ -308,7 +309,7 @@ export function registerTier4Tests(registry) {
           const main = document.querySelector('main');
           if (!main) return false;
           const alertEl = main.querySelector('[role="alert"]');
-          if (alertEl && /gagal|tidak valid|tidak cocok|salah|ditolak|error/i.test(alertEl.innerText || '')) {
+          if (alertEl && /gagal|tidak valid|tidak cocok|tidak sesuai|salah|ditolak|error/i.test(alertEl.innerText || '')) {
             return true;
           }
           const cur = main.innerText || '';
@@ -318,18 +319,18 @@ export function registerTier4Tests(registry) {
             .map((s) => s.trim())
             .filter((line) => line && !prev.includes(line))
             .join('\n');
-          return /tidak valid|tidak cocok|salah|ditolak|error/i.test(added);
+          return /tidak valid|tidak cocok|tidak sesuai|salah|ditolak|error/i.test(added);
         },
         beforeErrText,
         { timeout: 6000 },
       );
-      assert.ok((await page.locator('main [role="alert"]').count()) >= 1, 'Expected [role="alert"] error banner on failed demo login');
+      assert.ok((await page.locator('main [role="alert"]').count()) >= 1, 'Expected [role="alert"] error banner on failed login');
 
       await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
       await page.getByRole('button', { name: /tampilkan|sembunyikan|lihat|show|hide/i }).first().click();
       assert.equal(await page.locator('main input').nth(1).getAttribute('type'), 'text');
-      await user.fill('redaksi_smada');
-      await page.locator('main input').nth(1).fill('lensa2026');
+      await user.fill(apiMode === 'rest' ? 'reporter.tls' : 'redaksi_smada');
+      await page.locator('main input').nth(1).fill(apiMode === 'rest' ? 'TlsReporter!2026Dev' : 'lensa2026');
       const beforeSubmitText = await page.locator('main').innerText();
       await page.locator('main button[type="submit"]').first().click();
       await page.waitForFunction(
