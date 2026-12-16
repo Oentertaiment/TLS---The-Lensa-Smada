@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowLeft,
   Eye,
   EyeOff,
   Info,
+  LayoutDashboard,
   Loader2,
   LogOut,
   ShieldCheck,
@@ -93,6 +94,12 @@ export function LoginPage() {
   const isRestMode = apiClient.isRestMode();
   const { user, isAuthenticated, isLoading: isSessionLoading, login, logout } =
     useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const redirectFrom =
+    typeof (location.state as { from?: unknown } | null)?.from === 'string'
+      ? ((location.state as { from: string }).from || null)
+      : null;
 
   useDocumentMeta({
     title: 'Login — THE LENSA SMADA (TLS)',
@@ -190,6 +197,9 @@ export function LoginPage() {
               : 'Simulasi Login Berhasil',
           description: `Masuk sebagai ${result.user?.displayName ?? 'Anggota Redaksi'} (${result.user?.editorialRole ?? 'Redaksi'}).`,
         });
+        if (redirectFrom && redirectFrom.startsWith('/redaksi')) {
+          navigate(redirectFrom, { replace: true });
+        }
       }
     } catch {
       if (!isMountedRef.current) {
@@ -401,15 +411,21 @@ export function LoginPage() {
                     />
                     <p>
                       Sesi dilindungi cookie <code className="font-mono">HttpOnly</code>{' '}
-                      dan siap terhubung ke Dashboard Redaksi CMS pada tahap
-                      berikutnya.
+                      dan terhubung penuh ke Ruang Redaksi (CMS) THE LENSA SMADA.
                     </p>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3">
                     <Link
+                      to={redirectFrom && redirectFrom.startsWith('/redaksi') ? redirectFrom : ROUTES.REDAKSI}
+                      className="tls-pressable cursor-pointer flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] bg-[#5D2BFF] hover:bg-[#0A0A0C] text-[#FFFFFF] text-xs font-extrabold uppercase tracking-wider transition-all rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5D2BFF]"
+                    >
+                      <LayoutDashboard className="w-4 h-4" aria-hidden="true" />
+                      <span>Ruang Redaksi</span>
+                    </Link>
+                    <Link
                       to={ROUTES.HOME}
-                      className="tls-pressable cursor-pointer flex-1 inline-flex items-center justify-center px-4 py-2.5 min-h-[44px] bg-[#0A0A0C] hover:bg-[#5D2BFF] text-[#FFFFFF] text-xs font-extrabold uppercase tracking-wider transition-all rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0C]"
+                      className="tls-pressable cursor-pointer inline-flex items-center justify-center px-4 py-2.5 min-h-[44px] bg-[#0A0A0C] hover:bg-[#5D2BFF] text-[#FFFFFF] text-xs font-extrabold uppercase tracking-wider transition-all rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0C]"
                     >
                       Homepage
                     </Link>

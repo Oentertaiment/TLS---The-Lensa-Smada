@@ -1,0 +1,271 @@
+import { useState } from 'react';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import {
+  ArrowLeft,
+  BookOpenText,
+  FileText,
+  Film,
+  Image as ImageIcon,
+  Inbox,
+  KeyRound,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Moon,
+  Shield,
+  Sun,
+  Users,
+  X,
+} from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/ToastContext';
+import { ROUTES } from '../../data/navigation';
+import { useTheme } from '../../hooks/useTheme';
+import type { AuthAccessLevel } from '../../types/editorial';
+import { cn } from '../../utils/cn';
+import { TlsLogo } from '../brand/TlsLogo';
+
+interface CmsNavItem {
+  label: string;
+  path: string;
+  exact?: boolean;
+  icon: typeof LayoutDashboard;
+  allowedLevels: readonly AuthAccessLevel[];
+}
+
+const CMS_NAV_ITEMS: readonly CmsNavItem[] = [
+  {
+    label: 'Ringkasan',
+    path: ROUTES.REDAKSI,
+    exact: true,
+    icon: LayoutDashboard,
+    allowedLevels: ['SUPER_ADMIN', 'EDITOR', 'CONTRIBUTOR'],
+  },
+  {
+    label: 'Artikel',
+    path: ROUTES.REDAKSI_ARTIKEL,
+    icon: FileText,
+    allowedLevels: ['SUPER_ADMIN', 'EDITOR', 'CONTRIBUTOR'],
+  },
+  {
+    label: 'Pustaka Media',
+    path: ROUTES.REDAKSI_MEDIA,
+    icon: ImageIcon,
+    allowedLevels: ['SUPER_ADMIN', 'EDITOR', 'CONTRIBUTOR'],
+  },
+  {
+    label: 'Multimedia',
+    path: ROUTES.REDAKSI_MULTIMEDIA,
+    icon: Film,
+    allowedLevels: ['SUPER_ADMIN', 'EDITOR', 'CONTRIBUTOR'],
+  },
+  {
+    label: 'Tim Redaksi',
+    path: ROUTES.REDAKSI_TIM,
+    icon: Users,
+    allowedLevels: ['SUPER_ADMIN', 'EDITOR'],
+  },
+  {
+    label: 'Kotak Masuk',
+    path: ROUTES.REDAKSI_PESAN,
+    icon: Inbox,
+    allowedLevels: ['SUPER_ADMIN', 'EDITOR'],
+  },
+  {
+    label: 'Halaman Situs',
+    path: ROUTES.REDAKSI_HALAMAN,
+    icon: BookOpenText,
+    allowedLevels: ['SUPER_ADMIN', 'EDITOR'],
+  },
+  {
+    label: 'Akun Redaksi',
+    path: ROUTES.REDAKSI_PENGGUNA,
+    icon: Shield,
+    allowedLevels: ['SUPER_ADMIN'],
+  },
+  {
+    label: 'Keamanan Akun',
+    path: ROUTES.REDAKSI_AKUN,
+    icon: KeyRound,
+    allowedLevels: ['SUPER_ADMIN', 'EDITOR', 'CONTRIBUTOR'],
+  },
+];
+
+const ACCESS_BADGE_LABELS: Record<AuthAccessLevel, string> = {
+  SUPER_ADMIN: 'Super Admin',
+  EDITOR: 'Editor',
+  CONTRIBUTOR: 'Kontributor',
+};
+
+export function CmsLayout() {
+  const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+  const { showToast } = useToast();
+  const navigate = useNavigate();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const visibleNavItems = CMS_NAV_ITEMS.filter(
+    (item) => user && item.allowedLevels.includes(user.accessLevel),
+  );
+
+  const handleLogout = async () => {
+    await logout();
+    showToast({
+      tone: 'info',
+      title: 'Keluar dari Ruang Redaksi',
+      description: 'Sesi Anda telah dicabut dengan aman.',
+    });
+    navigate(ROUTES.LOGIN, { replace: true });
+  };
+
+  const renderNavLinks = (onNavigate?: () => void) => (
+    <nav aria-label="Navigasi Ruang Redaksi" className="space-y-1">
+      {visibleNavItems.map((item) => {
+        const Icon = item.icon;
+        return (
+          <NavLink
+            key={item.path}
+            to={item.path}
+            end={item.exact}
+            onClick={onNavigate}
+            className={({ isActive }) =>
+              cn(
+                'flex items-center gap-2.5 px-3.5 py-2.5 min-h-[44px] rounded-xl text-xs font-extrabold uppercase tracking-wider transition-colors',
+                isActive
+                  ? 'bg-[#0A0A0C] text-[#EEFF73] dark:bg-[#EEFF73] dark:text-[#0A0A0C]'
+                  : 'text-[#5C5C66] dark:text-[#A1A1AA] hover:bg-[#F4F4F6] dark:hover:bg-[#1C1C22] hover:text-[#0A0A0C] dark:hover:text-[#FFFFFF]',
+              )
+            }
+          >
+            <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{item.label}</span>
+          </NavLink>
+        );
+      })}
+    </nav>
+  );
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F7F7FA] dark:bg-[#0A0A0C] text-[#0A0A0C] dark:text-[#FFFFFF]">
+      {/* Top Bar */}
+      <header className="sticky top-0 z-40 bg-[#0A0A0C] text-[#FFFFFF] border-b border-white/10">
+        <div className="h-16 px-4 sm:px-6 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? 'Tutup menu CMS' : 'Buka menu CMS'}
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden cursor-pointer inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/20 text-[#EEFF73] hover:bg-white/10"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5" aria-hidden="true" />
+              ) : (
+                <Menu className="w-5 h-5" aria-hidden="true" />
+              )}
+            </button>
+
+            <Link
+              to={ROUTES.REDAKSI}
+              className="inline-flex items-center gap-2.5 min-w-0"
+            >
+              <TlsLogo variant="dark" size="sm" />
+              <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-[#5D2BFF] text-[10px] font-black uppercase tracking-widest text-[#FFFFFF]">
+                Ruang Redaksi
+              </span>
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              to={ROUTES.HOME}
+              className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-full border border-white/20 text-[11px] font-bold uppercase tracking-wider text-white/90 hover:border-[#EEFF73] hover:text-[#EEFF73] transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Portal Publik</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={
+                theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'
+              }
+              className="cursor-pointer inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/20 text-[#EEFF73] hover:bg-white/10"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Moon className="w-4 h-4" aria-hidden="true" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[38px] rounded-full border border-white/25 text-[11px] font-extrabold uppercase tracking-wider text-[#FFFFFF] hover:bg-[#EEFF73] hover:text-[#0A0A0C] hover:border-[#EEFF73] transition-colors"
+            >
+              <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Keluar</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden border-b border-[#E6E6EA] dark:border-[#27272E] bg-[#FFFFFF] dark:bg-[#141418] p-4 space-y-4">
+          {user && (
+            <div className="p-3 rounded-xl bg-[#F4F4F6] dark:bg-[#0A0A0C] border border-[#E6E6EA] dark:border-[#27272E] text-xs space-y-0.5">
+              <p className="font-black text-[#0A0A0C] dark:text-[#FFFFFF]">
+                {user.displayName}
+              </p>
+              <p className="text-[#5D2BFF] dark:text-[#EEFF73] font-bold">
+                {user.editorialRole} • {ACCESS_BADGE_LABELS[user.accessLevel]}
+              </p>
+            </div>
+          )}
+          {renderNavLinks(() => setMobileMenuOpen(false))}
+        </div>
+      )}
+
+      {/* Main Content Shell */}
+      <div className="flex-1 flex min-w-0">
+        <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 border-r border-[#E6E6EA] dark:border-[#27272E] bg-[#FFFFFF] dark:bg-[#141418] p-4 gap-5">
+          {user && (
+            <div className="p-3.5 rounded-2xl bg-[#F4F4F6] dark:bg-[#0A0A0C] border border-[#E6E6EA] dark:border-[#27272E] space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-block px-2 py-0.5 rounded-full bg-[#5D2BFF] text-[#FFFFFF] dark:bg-[#EEFF73] dark:text-[#0A0A0C] text-[10px] font-black uppercase tracking-wider">
+                  {ACCESS_BADGE_LABELS[user.accessLevel]}
+                </span>
+                <span className="font-mono text-[11px] text-[#5C5C66] dark:text-[#A1A1AA]">
+                  @{user.username}
+                </span>
+              </div>
+              <p className="text-sm font-black text-[#0A0A0C] dark:text-[#FFFFFF] truncate">
+                {user.displayName}
+              </p>
+              <p className="text-xs font-semibold text-[#5C5C66] dark:text-[#A1A1AA]">
+                {user.editorialRole}
+              </p>
+            </div>
+          )}
+
+          <div className="flex-1 overflow-y-auto">{renderNavLinks()}</div>
+
+          <div className="pt-3 border-t border-[#E6E6EA] dark:border-[#27272E] text-[11px] text-[#5C5C66] dark:text-[#A1A1AA]">
+            THE LENSA SMADA (TLS) CMS
+          </div>
+        </aside>
+
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full"
+        >
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}

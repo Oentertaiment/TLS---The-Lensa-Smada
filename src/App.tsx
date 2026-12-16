@@ -1,5 +1,13 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from 'react-router-dom';
+import { RequireAccessLevel, RequireAuth } from './components/cms/CmsGuards';
+import { CmsLayout } from './components/cms/CmsLayout';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { MainLayout } from './components/layout/MainLayout';
 import { ToastViewport } from './components/motion/ToastViewport';
@@ -9,6 +17,15 @@ import { AboutPage } from './pages/AboutPage';
 import { ArchivePage } from './pages/ArchivePage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import { CategoryPage } from './pages/CategoryPage';
+import { CmsAccountPage } from './pages/cms/CmsAccountPage';
+import { CmsArticlesPage } from './pages/cms/CmsArticlesPage';
+import { CmsDashboardPage } from './pages/cms/CmsDashboardPage';
+import { CmsInboxPage } from './pages/cms/CmsInboxPage';
+import { CmsMediaPage } from './pages/cms/CmsMediaPage';
+import { CmsMultimediaPage } from './pages/cms/CmsMultimediaPage';
+import { CmsPagesEditorPage } from './pages/cms/CmsPagesEditorPage';
+import { CmsTeamPage } from './pages/cms/CmsTeamPage';
+import { CmsUsersPage } from './pages/cms/CmsUsersPage';
 import { ContactPage } from './pages/ContactPage';
 import { EditorialGuidelinesPage } from './pages/EditorialGuidelinesPage';
 import { EditorialTeamPage } from './pages/EditorialTeamPage';
@@ -77,6 +94,54 @@ function RoutedApp() {
         </Route>
 
         <Route path="/login" element={<LoginPage />} />
+
+        <Route
+          path="/redaksi"
+          element={
+            <RequireAuth>
+              <CmsLayout />
+            </RequireAuth>
+          }
+        >
+          <Route index element={<CmsDashboardPage />} />
+          <Route path="artikel" element={<CmsArticlesPage />} />
+          <Route path="media" element={<CmsMediaPage />} />
+          <Route path="multimedia" element={<CmsMultimediaPage />} />
+          <Route
+            path="tim"
+            element={
+              <RequireAccessLevel allowedLevels={['SUPER_ADMIN', 'EDITOR']}>
+                <CmsTeamPage />
+              </RequireAccessLevel>
+            }
+          />
+          <Route
+            path="pesan"
+            element={
+              <RequireAccessLevel allowedLevels={['SUPER_ADMIN', 'EDITOR']}>
+                <CmsInboxPage />
+              </RequireAccessLevel>
+            }
+          />
+          <Route
+            path="halaman"
+            element={
+              <RequireAccessLevel allowedLevels={['SUPER_ADMIN', 'EDITOR']}>
+                <CmsPagesEditorPage />
+              </RequireAccessLevel>
+            }
+          />
+          <Route
+            path="pengguna"
+            element={
+              <RequireAccessLevel allowedLevels={['SUPER_ADMIN']}>
+                <CmsUsersPage />
+              </RequireAccessLevel>
+            }
+          />
+          <Route path="akun" element={<CmsAccountPage />} />
+          <Route path="*" element={<Navigate to="/redaksi" replace />} />
+        </Route>
       </Routes>
     </ErrorBoundary>
   );

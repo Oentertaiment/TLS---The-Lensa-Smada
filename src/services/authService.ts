@@ -174,10 +174,53 @@ export async function logout(): Promise<boolean> {
   return res.ok;
 }
 
+export interface ChangePasswordResult {
+  success: boolean;
+  message: string;
+  fields?: {
+    currentPassword?: string;
+    newPassword?: string;
+  };
+}
+
+export async function changePassword(
+  currentPassword: string,
+  newPassword: string,
+): Promise<ChangePasswordResult> {
+  const res = await apiClient.post<{ message: string }>(
+    '/auth/change-password',
+    {
+      currentPassword,
+      newPassword,
+    },
+  );
+
+  if (!res.ok) {
+    return {
+      success: false,
+      message: res.error?.message ?? 'Gagal memperbarui password.',
+      fields: res.error?.fields
+        ? {
+            currentPassword: res.error.fields.currentPassword,
+            newPassword: res.error.fields.newPassword,
+          }
+        : undefined,
+    };
+  }
+
+  return {
+    success: true,
+    message:
+      res.data?.message ??
+      'Password berhasil diperbarui dan sesi perangkat lain telah dicabut.',
+  };
+}
+
 export const authService = {
   validateLoginCredentials,
   simulateDemoLogin,
   login,
   getCurrentUser,
   logout,
+  changePassword,
 };

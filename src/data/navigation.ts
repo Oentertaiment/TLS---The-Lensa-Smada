@@ -21,6 +21,15 @@ export const ROUTES = {
   KEBIJAKAN_PRIVASI: '/kebijakan-privasi',
   PEDOMAN_REDAKSI: '/pedoman-redaksi',
   LOGIN: '/login',
+  REDAKSI: '/redaksi',
+  REDAKSI_ARTIKEL: '/redaksi/artikel',
+  REDAKSI_MEDIA: '/redaksi/media',
+  REDAKSI_MULTIMEDIA: '/redaksi/multimedia',
+  REDAKSI_TIM: '/redaksi/tim',
+  REDAKSI_PESAN: '/redaksi/pesan',
+  REDAKSI_HALAMAN: '/redaksi/halaman',
+  REDAKSI_PENGGUNA: '/redaksi/pengguna',
+  REDAKSI_AKUN: '/redaksi/akun',
 } as const;
 
 export const PRIMARY_NAV_ITEMS: NavItem[] = [

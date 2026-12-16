@@ -147,6 +147,88 @@ export interface AuthLoginResult {
   user?: AuthUser;
 }
 
+export type ArticleStatus = 'DRAFT' | 'IN_REVIEW' | 'PUBLISHED' | 'ARCHIVED';
+
+export interface AdminArticle extends Article {
+  status: ArticleStatus;
+  authorUserId?: string | null;
+  featuredImageId?: string | null;
+  updatedAt?: string;
+}
+
+export type MediaKind =
+  | 'article_cover'
+  | 'article_inline'
+  | 'multimedia_photo'
+  | 'multimedia_video'
+  | 'team_avatar'
+  | 'site_og';
+
+export interface MediaAsset {
+  id: string;
+  objectKey: string;
+  publicUrl: string;
+  thumbnailKey: string | null;
+  thumbnailUrl: string | null;
+  ogVariantKey: string | null;
+  ogVariantUrl: string | null;
+  kind: MediaKind;
+  mimeType: string;
+  sizeBytes: number;
+  width: number | null;
+  height: number | null;
+  sha256: string;
+  uploadedById: string | null;
+  createdAt: string;
+}
+
+export interface PresignedVideoResult {
+  objectKey: string;
+  uploadUrl: string;
+  publicUrl: string;
+  expiresInSeconds: number;
+  maxSizeBytes: number;
+}
+
+export interface AdminMultimediaItem extends MultimediaItem {
+  status: 'DRAFT' | 'PUBLISHED';
+  thumbnailAssetId?: string;
+  mediaAssetId?: string;
+}
+
+export interface AdminEditorialMember extends EditorialMember {
+  userId?: string | null;
+  photoAssetId?: string;
+  sortOrder: number;
+  isActive: boolean;
+}
+
+export type ContactMessageStatus = 'NEW' | 'READ' | 'REPLIED' | 'ARCHIVED';
+
+export interface AdminContactMessage {
+  id: string;
+  name: string;
+  email: string;
+  topic: string | null;
+  subject: string;
+  message: string;
+  status: ContactMessageStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminUser {
+  id: string;
+  username: string;
+  displayName: string;
+  editorialRole: EditorialRole;
+  accessLevel: AuthAccessLevel;
+  isActive: boolean;
+  lastLoginAt: string | null;
+  createdAt: string;
+  updatedAt?: string;
+}
+
 export interface NavItem {
   label: string;
   path: string;

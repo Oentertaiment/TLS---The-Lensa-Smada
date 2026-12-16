@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { LogOut, Menu, Search, User, X } from 'lucide-react';
+import { LayoutDashboard, LogOut, Menu, Search, User, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import {
@@ -390,9 +390,17 @@ export function Header() {
             {isAuthenticated && user ? (
               <div className="inline-flex items-center gap-1.5">
                 <Link
+                  to={ROUTES.REDAKSI}
+                  title="Buka Ruang Redaksi (CMS)"
+                  className="tls-pressable cursor-pointer inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-black uppercase tracking-[0.06em] rounded-full bg-[#EEFF73] text-[#0A0A0C] hover:bg-[#FFFFFF] whitespace-nowrap"
+                >
+                  <LayoutDashboard className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Ruang Redaksi</span>
+                </Link>
+                <Link
                   to={ROUTES.LOGIN}
                   title={`${user.displayName} — ${user.editorialRole}`}
-                  className="tls-pressable cursor-pointer inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-black uppercase tracking-[0.06em] rounded-full bg-[#EEFF73] text-[#0A0A0C] hover:bg-[#FFFFFF] whitespace-nowrap max-w-[160px]"
+                  className="tls-pressable cursor-pointer hidden md:inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-bold rounded-full border border-white/25 text-white/90 hover:border-[#EEFF73] hover:text-[#EEFF73] whitespace-nowrap max-w-[140px]"
                 >
                   <User className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span className="truncate">{user.displayName}</span>
@@ -513,14 +521,23 @@ export function Header() {
                 ))}
               </div>
               {isAuthenticated && user && (
-                <button
-                  type="button"
-                  onClick={() => void handleHeaderLogout()}
-                  className="tls-pressable cursor-pointer inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full border border-white/25 text-[#EEFF73] hover:bg-white/10 font-extrabold uppercase tracking-wider"
-                >
-                  <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Keluar ({user.username})</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    to={ROUTES.REDAKSI}
+                    className="tls-pressable inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full bg-[#EEFF73] text-[#0A0A0C] font-extrabold uppercase tracking-wider"
+                  >
+                    <LayoutDashboard className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Ruang Redaksi</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => void handleHeaderLogout()}
+                    className="tls-pressable cursor-pointer inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full border border-white/25 text-[#EEFF73] hover:bg-white/10 font-extrabold uppercase tracking-wider"
+                  >
+                    <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Keluar ({user.username})</span>
+                  </button>
+                </div>
               )}
             </div>
 
