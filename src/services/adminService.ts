@@ -21,7 +21,7 @@ import {
   unwrapApiResponse,
 } from './apiClient';
 
-export const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
+export const MAX_IMAGE_BYTES = 4 * 1024 * 1024; // 4 MB (aman di bawah batas 4.5 MB Vercel Hobby)
 export const MAX_VIDEO_BYTES = 50 * 1024 * 1024; // 50 MB
 export const ALLOWED_IMAGE_MIME_TYPES = [
   'image/jpeg',
@@ -198,7 +198,7 @@ export function validateImageFileClient(file: File): string | null {
     return 'Berkas gambar kosong.';
   }
   if (file.size > MAX_IMAGE_BYTES) {
-    return 'Ukuran gambar melebihi batas maksimal 5 MB.';
+    return 'Ukuran gambar melebihi batas maksimal 4 MB.';
   }
   return null;
 }

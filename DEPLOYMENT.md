@@ -6,37 +6,54 @@ Dokumen ini memandu langkah demi langkah untuk menayangkan portal berita **THE L
 
 ## Arsitektur Produksi yang Direkomendasikan
 
-| Komponen | Rekomendasi Layanan | Konfigurasi di Repo |
+| Komponen | Rekomendasi 100% Gratis (Tanpa Kartu) | Alternatif Dedicated Container |
 | :--- | :--- | :--- |
-| **Database PostgreSQL 16** | Supabase Postgres (Gratis) / Neon | `backend/prisma/schema.prisma` |
-| **Object Storage (S3)** | Supabase Storage S3 (Gratis, tanpa kartu kredit) / Cloudflare R2 | Bucket publik `tls-media` |
-| **Backend REST API** | Render Free Web Service (tanpa kartu kredit) / Railway / Fly.io | `backend/Dockerfile` |
-| **Frontend SPA** | Vercel Hobby (Gratis) / Cloudflare Pages | `vercel.json` & `public/_redirects` |
+| **Database PostgreSQL 16** | **Supabase Postgres** (Gratis, Session Pooler) | Neon / Managed Postgres |
+| **Object Storage (S3)** | **Supabase Storage S3** (Bucket publik `tls-media`) | Cloudflare R2 / AWS S3 |
+| **Backend REST API** | **Vercel Serverless (`api/index.mjs`)** — 1 project bersama Frontend! | `backend/Dockerfile` di Railway / Render / VPS |
+| **Frontend SPA** | **Vercel Hobby** (`vercel.json`) | Cloudflare Pages (`public/_redirects`) |
 
 ---
 
-## Panduan Cepat Stack 100% Gratis (Tanpa Kartu Kredit)
+## Panduan Cepat Stack 100% Gratis Tanpa Kartu Kredit (**GitHub + Supabase + Vercel Full-Stack**)
 
-Jika Anda deploy memakai **GitHub + Supabase (Postgres & Storage S3) + Render Free + Vercel Free** (tanpa custom domain terlebih dahulu):
+Dengan adapter `api/index.mjs` dan `vercel.json`, Frontend SPA sekaligus Backend Fastify (`/api/v1/*` & `/sitemap.xml`) berjalan di **1 project Vercel yang sama**:
+- **0 kartu kredit/ATM** (cukup login GitHub di Supabase & Vercel Hobby).
+- **Otomatis Same-Origin (`*.vercel.app`)** → cookie `HttpOnly; SameSite=Lax; Secure` langsung berstatus *first-party*.
+- **Tidak tidur 50 detik** seperti free PaaS container biasa.
 
-1. **Supabase PostgreSQL (Wajib Session Pooler IPv4 untuk Render):**
-   - Di Supabase Dashboard → klik **Connect** → pilih **Session Pooler** (port `5432`, host `aws-0-<region>.pooler.supabase.com`). Connection string ini kompatibel IPv4 (untuk Render) sekaligus mendukung `prisma migrate deploy` tanpa error prepared statement.
+### Langkah Ringkas:
+1. **Supabase PostgreSQL (Session Pooler):**
+   - Buat project gratis di Supabase (region **Singapore / `ap-southeast-1`**).
+   - Klik **Connect** → salin URI tab **Session Pooler** (port `5432`, host `aws-0-<region>.pooler.supabase.com`).
+   - Jalankan migrasi & seed produksi bersih dari terminal lokal:
+     `npx prisma migrate deploy` dan `npm run prisma:seed:prod`.
 2. **Supabase Storage S3 (`tls-media`):**
-   - Buat bucket publik bernama `tls-media` di **Storage → New bucket** (centang **Public bucket**).
-   - Buka **Project Settings → Storage → S3 Access Keys** → buat access key baru, lalu gunakan nilai berikut di Render:
+   - Buka **Storage → New bucket** → nama **`tls-media`** → centang **Public bucket** → Create.
+   - Buka **Project Settings → Storage → S3 Access Keys** → buat access key baru.
+3. **Import Repo di Vercel (`https://vercel.com/new`):**
+   - Pilih repo GitHub Anda (Root Directory: `.`, Framework Preset: **Vite** — otomatis membaca `vercel.json`).
+   - Isi **Environment Variables** berikut (untuk Production):
+     - `VITE_API_MODE=rest`
+     - `VITE_API_BASE_URL=/api/v1`
+     - `NODE_ENV=production`
+     - `TRUST_PROXY=true`
+     - `BCRYPT_ROUNDS=12`
+     - `SESSION_COOKIE_NAME=tls_session`
+     - `SESSION_TTL_HOURS=168`
+     - `SESSION_SECRET=<64-hex-acak>`
+     - `IP_HASH_SALT=<64-hex-acak>`
+     - `DATABASE_URL=<SUPABASE_SESSION_POOLER_URI>`
+     - `CORS_ALLOWED_ORIGINS=https://<nama-app-anda>.vercel.app`
+     - `SITE_PUBLIC_URL=https://<nama-app-anda>.vercel.app`
      - `S3_ENDPOINT=https://<project-ref>.storage.supabase.co/storage/v1/s3`
-     - `S3_REGION=<region-project-supabase>` (mis. `ap-southeast-1`)
+     - `S3_REGION=<region-supabase-mis-ap-southeast-1>`
      - `S3_BUCKET=tls-media`
-     - `S3_FORCE_PATH_STYLE=true` (**wajib `true`** untuk Supabase S3)
+     - `S3_ACCESS_KEY_ID=<S3_ACCESS_KEY_ID>`
+     - `S3_SECRET_ACCESS_KEY=<S3_SECRET_ACCESS_KEY>`
      - `S3_PUBLIC_BASE_URL=https://<project-ref>.supabase.co/storage/v1/object/public/tls-media`
-3. **Render Free Web Service:**
-   - **Root Directory:** `backend` • **Runtime:** `Docker` • **Instance Type:** `Free` • **Health Check Path:** `/api/v1/health`.
-4. **Vercel Same-Origin Proxy (`/api/v1/*`) agar Cookie `HttpOnly` Tetap First-Party:**
-   - Tambahkan rewrite proxy di `vercel.json` **sebelum** catch-all SPA `/(.*) -> /index.html`:
-     - `/api/v1/:path*` → `https://<service-anda>.onrender.com/api/v1/:path*`
-     - `/sitemap.xml` → `https://<service-anda>.onrender.com/api/v1/sitemap.xml`
-   - Di Vercel Environment Variables set: `VITE_API_MODE=rest` dan `VITE_API_BASE_URL=/api/v1`.
-   - Di Render set `CORS_ALLOWED_ORIGINS=https://<app-anda>.vercel.app` dan `SITE_PUBLIC_URL=https://<app-anda>.vercel.app`.
+     - `S3_FORCE_PATH_STYLE=true`
+   - Klik **Deploy**! (Jika nama domain `*.vercel.app` baru diketahui setelah deploy pertama, update `CORS_ALLOWED_ORIGINS` & `SITE_PUBLIC_URL` di Vercel lalu klik **Redeploy**).
 
 ---
 

@@ -89,6 +89,17 @@ export async function buildApp(
   });
 
   const allowedOrigins = new Set(env.CORS_ALLOWED_ORIGINS);
+  if (process.env.VERCEL === '1') {
+    for (const vercelHost of [
+      process.env.VERCEL_URL,
+      process.env.VERCEL_BRANCH_URL,
+      process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    ]) {
+      if (vercelHost && vercelHost.trim().length > 0) {
+        allowedOrigins.add(`https://${vercelHost.trim().replace(/^https?:\/\//, '')}`);
+      }
+    }
+  }
   await app.register(cors, {
     credentials: true,
     origin: (origin, callback) => {

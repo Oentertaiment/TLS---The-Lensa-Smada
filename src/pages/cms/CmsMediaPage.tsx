@@ -203,7 +203,7 @@ export function CmsMediaPage() {
           Pustaka Media
         </h1>
         <p className="mt-1 text-sm text-[#5C5C66] dark:text-[#A1A1AA]">
-          Unggah gambar JPEG/PNG/WebP (maks. 5 MB, otomatis konversi WebP +
+          Unggah gambar JPEG/PNG/WebP (maks. 4 MB, otomatis konversi WebP +
           thumbnail + varian OG 1200×630 + hapus EXIF/GPS) atau video MP4/WebM
           (maks. 50 MB).
         </p>
@@ -216,7 +216,7 @@ export function CmsMediaPage() {
           <div className="flex items-center gap-2 text-[#5D2BFF] dark:text-[#EEFF73]">
             <ImageIcon className="w-4 h-4" aria-hidden="true" />
             <h2 className="font-sans text-base font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]">
-              Unggah Gambar (Maks. 5 MB)
+              Unggah Gambar (Maks. 4 MB)
             </h2>
           </div>
 

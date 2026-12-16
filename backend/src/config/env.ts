@@ -36,7 +36,11 @@ export const envSchema = z.object({
   SITE_PUBLIC_URL: z
     .string()
     .url()
-    .default('http://localhost:5173')
+    .default(
+      process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.replace(/^https?:\/\//, '')}`
+        : 'http://localhost:5173',
+    )
     .transform((url) => url.replace(/\/+$/, '')),
 
   SESSION_COOKIE_NAME: z.string().min(1).default('tls_session'),
