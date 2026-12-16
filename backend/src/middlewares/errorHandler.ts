@@ -78,6 +78,19 @@ export function globalErrorHandler(
     return;
   }
 
+  if (
+    fastifyErr.statusCode === 414 ||
+    fastifyErr.code === 'FST_ERR_MAX_PARAM_LENGTH'
+  ) {
+    void sendError(
+      reply,
+      414,
+      'URI_TOO_LONG',
+      'Alamat URL yang diminta melebihi batas panjang maksimum.',
+    );
+    return;
+  }
+
   if (fastifyErr.statusCode === 400 && fastifyErr.validation) {
     void sendError(
       reply,

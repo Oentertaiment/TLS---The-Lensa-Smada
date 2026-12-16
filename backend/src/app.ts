@@ -65,6 +65,9 @@ export async function buildApp(
           },
     trustProxy: env.TRUST_PROXY,
     bodyLimit: 2 * 1024 * 1024, // 2 MB JSON payload limit
+    routerOptions: {
+      maxParamLength: 512,
+    },
     requestIdHeader: 'x-request-id',
     genReqId: (req) => {
       const incoming = req.headers['x-request-id'];

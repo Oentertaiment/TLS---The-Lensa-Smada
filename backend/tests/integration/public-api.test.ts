@@ -1,6 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp } from '../../src/app.js';
+import { normalizeServerlessDatabaseUrl } from '../../src/config/database.js';
 import { loadEnv } from '../../src/config/env.js';
 import { EDITORIAL_ROLE_ORDER } from '../../src/utils/editorial.js';
 import { createMockPrismaClient } from '../helpers/mockPrisma.js';
@@ -167,6 +168,58 @@ describe('Public REST API Contract Tests (/api/v1)', () => {
     });
     expect(missing.statusCode).toBe(404);
     expect(missing.json().ok).toBe(false);
+
+    // Long slug (>100 chars, up to 200 chars) must not fail with HTTP 414 FST_ERR_MAX_PARAM_LENGTH
+    const longSlug =
+      'adu-kekompakan-pasukan-nusantara-sman-2-baubau-sabet-juara-umum-lkbb-se-sulawesi-tenggara-piala-walikota-cup-iv-tahun-2026';
+    expect(longSlug.length).toBeGreaterThan(100);
+    const cat = await app.prisma.category.findUnique({
+      where: { slug: 'berita' },
+    });
+    const createdLong = await app.prisma.article.create({
+      data: {
+        slug: longSlug,
+        title:
+          'Adu Kekompakan, Pasukan Nusantara SMAN 2 Baubau Sabet Juara Umum LKBB se-Sulawesi Tenggara Piala Walikota Cup IV Tahun 2026',
+        subheadline: 'Kemenangan Pastara Smada di ajang Walikota Cup IV 2026',
+        excerpt: 'Ketangkasan Pasukan Nusantara SMA Negeri 2 Baubau.',
+        categoryId: cat!.id,
+        authorName: 'Ketua Jurnalistik',
+        authorRole: 'PEMIMPIN_EKSKUL_JURNALISTIK',
+        status: 'PUBLISHED',
+        publishedAt: new Date('2026-12-16T04:49:46.063Z'),
+        readingTimeMinutes: 1,
+        blocks: [{ type: 'paragraph', text: 'Isi berita lengkap.' }],
+      },
+    });
+
+    const longDetailRes = await app.inject({
+      method: 'GET',
+      url: `/api/v1/articles/${longSlug}`,
+    });
+    expect(longDetailRes.statusCode).toBe(200);
+    expect(longDetailRes.json().data.article.slug).toBe(longSlug);
+
+    const longViewRes = await app.inject({
+      method: 'POST',
+      url: `/api/v1/articles/${longSlug}/views`,
+    });
+    expect(longViewRes.statusCode).toBe(200);
+    expect(longViewRes.json().data.counted).toBe(true);
+
+    await app.prisma.article.update({
+      where: { id: createdLong.id },
+      data: { deletedAt: new Date() },
+    });
+  });
+
+  it('normalizes serverless DATABASE_URL to cap connection pool size', () => {
+    const normalized = normalizeServerlessDatabaseUrl(
+      'postgresql://user:pass@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres',
+      true,
+    );
+    expect(normalized).toContain('connection_limit=2');
+    expect(normalized).toContain('pool_timeout=20');
   });
 
   it('GET /categories, /archive/summary, /multimedia, /team, and /pages/:slug match contracts', async () => {

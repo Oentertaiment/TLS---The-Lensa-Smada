@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import {
   BrowserRouter,
   Navigate,
@@ -7,8 +7,8 @@ import {
   useLocation,
 } from 'react-router-dom';
 import { RequireAccessLevel, RequireAuth } from './components/cms/CmsGuards';
-import { CmsLayout } from './components/cms/CmsLayout';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { LoadingState } from './components/common/LoadingState';
 import { MainLayout } from './components/layout/MainLayout';
 import { ToastViewport } from './components/motion/ToastViewport';
 import { AuthProvider } from './context/AuthContext';
@@ -17,15 +17,6 @@ import { AboutPage } from './pages/AboutPage';
 import { ArchivePage } from './pages/ArchivePage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import { CategoryPage } from './pages/CategoryPage';
-import { CmsAccountPage } from './pages/cms/CmsAccountPage';
-import { CmsArticlesPage } from './pages/cms/CmsArticlesPage';
-import { CmsDashboardPage } from './pages/cms/CmsDashboardPage';
-import { CmsInboxPage } from './pages/cms/CmsInboxPage';
-import { CmsMediaPage } from './pages/cms/CmsMediaPage';
-import { CmsMultimediaPage } from './pages/cms/CmsMultimediaPage';
-import { CmsPagesEditorPage } from './pages/cms/CmsPagesEditorPage';
-import { CmsTeamPage } from './pages/cms/CmsTeamPage';
-import { CmsUsersPage } from './pages/cms/CmsUsersPage';
 import { ContactPage } from './pages/ContactPage';
 import { EditorialGuidelinesPage } from './pages/EditorialGuidelinesPage';
 import { EditorialTeamPage } from './pages/EditorialTeamPage';
@@ -36,6 +27,47 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { SearchResultsPage } from './pages/SearchResultsPage';
 
+const CmsLayout = lazy(() =>
+  import('./components/cms/CmsLayout').then((m) => ({ default: m.CmsLayout })),
+);
+const CmsDashboardPage = lazy(() =>
+  import('./pages/cms/CmsDashboardPage').then((m) => ({
+    default: m.CmsDashboardPage,
+  })),
+);
+const CmsArticlesPage = lazy(() =>
+  import('./pages/cms/CmsArticlesPage').then((m) => ({
+    default: m.CmsArticlesPage,
+  })),
+);
+const CmsMediaPage = lazy(() =>
+  import('./pages/cms/CmsMediaPage').then((m) => ({ default: m.CmsMediaPage })),
+);
+const CmsMultimediaPage = lazy(() =>
+  import('./pages/cms/CmsMultimediaPage').then((m) => ({
+    default: m.CmsMultimediaPage,
+  })),
+);
+const CmsTeamPage = lazy(() =>
+  import('./pages/cms/CmsTeamPage').then((m) => ({ default: m.CmsTeamPage })),
+);
+const CmsInboxPage = lazy(() =>
+  import('./pages/cms/CmsInboxPage').then((m) => ({ default: m.CmsInboxPage })),
+);
+const CmsPagesEditorPage = lazy(() =>
+  import('./pages/cms/CmsPagesEditorPage').then((m) => ({
+    default: m.CmsPagesEditorPage,
+  })),
+);
+const CmsUsersPage = lazy(() =>
+  import('./pages/cms/CmsUsersPage').then((m) => ({ default: m.CmsUsersPage })),
+);
+const CmsAccountPage = lazy(() =>
+  import('./pages/cms/CmsAccountPage').then((m) => ({
+    default: m.CmsAccountPage,
+  })),
+);
+
 function ScrollToTopOnRouteChange() {
   const { pathname } = useLocation();
 
@@ -44,6 +76,14 @@ function ScrollToTopOnRouteChange() {
   }, [pathname]);
 
   return null;
+}
+
+function CmsFallback() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <LoadingState label="Memuat ruang redaksi..." rows={4} />
+    </div>
+  );
 }
 
 function RoutedApp() {
@@ -99,7 +139,9 @@ function RoutedApp() {
           path="/redaksi"
           element={
             <RequireAuth>
-              <CmsLayout />
+              <Suspense fallback={<CmsFallback />}>
+                <CmsLayout />
+              </Suspense>
             </RequireAuth>
           }
         >

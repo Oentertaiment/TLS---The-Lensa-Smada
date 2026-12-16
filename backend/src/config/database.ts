@@ -2,9 +2,44 @@ import { PrismaClient } from '@prisma/client';
 
 let prismaSingleton: PrismaClient | null = null;
 
+export function normalizeServerlessDatabaseUrl(
+  databaseUrl?: string,
+  isServerless = process.env.VERCEL === '1',
+): string | undefined {
+  const rawUrl = databaseUrl ?? process.env.DATABASE_URL;
+  if (!rawUrl || !isServerless) {
+    return databaseUrl;
+  }
+
+  try {
+    const parsed = new URL(rawUrl);
+    if (
+      parsed.protocol !== 'postgresql:' &&
+      parsed.protocol !== 'postgres:'
+    ) {
+      return databaseUrl;
+    }
+
+    if (!parsed.searchParams.has('connection_limit')) {
+      parsed.searchParams.set('connection_limit', '2');
+    }
+    if (!parsed.searchParams.has('pool_timeout')) {
+      parsed.searchParams.set('pool_timeout', '20');
+    }
+    if (!parsed.searchParams.has('connect_timeout')) {
+      parsed.searchParams.set('connect_timeout', '15');
+    }
+
+    return parsed.toString();
+  } catch {
+    return databaseUrl;
+  }
+}
+
 export function createPrismaClient(databaseUrl?: string): PrismaClient {
+  const effectiveUrl = normalizeServerlessDatabaseUrl(databaseUrl);
   return new PrismaClient({
-    datasources: databaseUrl ? { db: { url: databaseUrl } } : undefined,
+    datasources: effectiveUrl ? { db: { url: effectiveUrl } } : undefined,
     log: process.env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error'],
   });
 }

@@ -1,14 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "installCommand": "npm install --include=dev && npm --prefix backend install --include=dev",
-  "buildCommand": "npm --prefix backend run prisma:generate && npm --prefix backend run build && npm run build",
+  "installCommand": "unset npm_config_cache_dir NPM_CONFIG_CACHE_DIR && npm install --include=dev && npm --prefix backend install --include=dev",
+  "buildCommand": "unset npm_config_cache_dir NPM_CONFIG_CACHE_DIR && npm --prefix backend run prisma:generate && npm --prefix backend run build && npm run build",
   "outputDirectory": "dist",
   "functions": {
     "api/index.mjs": {
       "maxDuration": 30,
-      "memory": 1024,
-      "includeFiles": "backend/node_modules/.prisma/client/**"
+      "includeFiles": "{backend/node_modules/.prisma/client/**,dist/index.html}"
     }
   },
   "rewrites": [
@@ -19,6 +18,10 @@
     {
       "source": "/sitemap.xml",
       "destination": "/api/index.mjs?__tls_path=/api/v1/sitemap.xml"
+    },
+    {
+      "source": "/artikel/:slug",
+      "destination": "/api/index.mjs?__tls_og_slug=:slug"
     },
     {
       "source": "/(.*)",
