@@ -1,20 +1,46 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '../../data/navigation';
 import { editorialService } from '../../services/editorialService';
+import type { EditorialMember } from '../../types/editorial';
 import { cn } from '../../utils/cn';
 
 export interface EditorialAvatarGroupProps {
   tone?: 'dark' | 'light';
   maxCount?: number;
+  members?: readonly EditorialMember[];
   className?: string;
 }
 
 export function EditorialAvatarGroup({
   tone = 'dark',
   maxCount = 5,
+  members: providedMembers,
   className,
 }: EditorialAvatarGroupProps) {
-  const members = editorialService.getEditorialTeam().slice(0, maxCount);
+  const [fetchedMembers, setFetchedMembers] = useState<EditorialMember[]>([]);
+
+  useEffect(() => {
+    if (providedMembers !== undefined) {
+      return;
+    }
+    const controller = new AbortController();
+    let active = true;
+    editorialService
+      .fetchEditorialTeam(undefined, controller.signal)
+      .then((list) => {
+        if (active) setFetchedMembers(list);
+      })
+      .catch(() => {
+        if (active) setFetchedMembers(editorialService.getEditorialTeam());
+      });
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [providedMembers]);
+
+  const members = (providedMembers ?? fetchedMembers).slice(0, maxCount);
 
   return (
     <div

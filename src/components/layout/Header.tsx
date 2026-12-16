@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, Search, X } from 'lucide-react';
+import { LogOut, Menu, Search, User, X } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/ToastContext';
 import {
   PRIMARY_NAV_ITEMS,
   ROUTES,
@@ -28,8 +30,20 @@ type HeaderOpenPanel = 'none' | 'search' | 'menu';
 export function Header() {
   const { pathname, search } = useLocation();
   const prefersReducedMotion = useReducedMotion();
+  const { user, isAuthenticated, logout } = useAuth();
+  const { showToast } = useToast();
   const [openPanel, setOpenPanel] = useState<HeaderOpenPanel>('none');
   const [isScrolled, setIsScrolled] = useState(false);
+
+  const handleHeaderLogout = async () => {
+    await logout();
+    setOpenPanel('none');
+    showToast({
+      tone: 'info',
+      title: 'Berhasil Keluar',
+      description: 'Sesi redaksi Anda telah diakhiri.',
+    });
+  };
 
   const desktopSearchOpen = openPanel === 'search';
   const mobileMenuOpen = openPanel === 'menu';
@@ -373,12 +387,34 @@ export function Header() {
               />
             </button>
 
-            <Link
-              to={ROUTES.LOGIN}
-              className="tls-pressable cursor-pointer inline-flex items-center justify-center px-4 sm:px-5 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-black uppercase tracking-[0.1em] rounded-full border border-white/35 text-[#FFFFFF] hover:bg-[#EEFF73] hover:text-[#0A0A0C] hover:border-[#EEFF73] whitespace-nowrap"
-            >
-              Login
-            </Link>
+            {isAuthenticated && user ? (
+              <div className="inline-flex items-center gap-1.5">
+                <Link
+                  to={ROUTES.LOGIN}
+                  title={`${user.displayName} — ${user.editorialRole}`}
+                  className="tls-pressable cursor-pointer inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-black uppercase tracking-[0.06em] rounded-full bg-[#EEFF73] text-[#0A0A0C] hover:bg-[#FFFFFF] whitespace-nowrap max-w-[160px]"
+                >
+                  <User className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{user.displayName}</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => void handleHeaderLogout()}
+                  aria-label="Keluar dari akun redaksi"
+                  title="Keluar"
+                  className="tls-pressable cursor-pointer hidden sm:inline-flex items-center justify-center px-3 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-black uppercase tracking-[0.08em] rounded-full border border-white/30 text-white/90 hover:border-[#EEFF73] hover:text-[#EEFF73]"
+                >
+                  <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            ) : (
+              <Link
+                to={ROUTES.LOGIN}
+                className="tls-pressable cursor-pointer inline-flex items-center justify-center px-4 sm:px-5 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-black uppercase tracking-[0.1em] rounded-full border border-white/35 text-[#FFFFFF] hover:bg-[#EEFF73] hover:text-[#0A0A0C] hover:border-[#EEFF73] whitespace-nowrap"
+              >
+                Login
+              </Link>
+            )}
 
             <button
               ref={mobileMenuBtnRef}
@@ -464,16 +500,28 @@ export function Header() {
               })}
             </nav>
 
-            <div className="pt-3 border-t border-white/15 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-              {SECONDARY_INSTITUTIONAL_ITEMS.map((item) => (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className="tls-pressable inline-flex items-center min-h-[44px] py-2 text-[#A1A1AA] hover:text-[#EEFF73] font-semibold uppercase tracking-wider"
+            <div className="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs">
+              <div className="flex flex-wrap gap-x-4 gap-y-1">
+                {SECONDARY_INSTITUTIONAL_ITEMS.map((item) => (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className="tls-pressable inline-flex items-center min-h-[44px] py-2 text-[#A1A1AA] hover:text-[#EEFF73] font-semibold uppercase tracking-wider"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+              {isAuthenticated && user && (
+                <button
+                  type="button"
+                  onClick={() => void handleHeaderLogout()}
+                  className="tls-pressable cursor-pointer inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full border border-white/25 text-[#EEFF73] hover:bg-white/10 font-extrabold uppercase tracking-wider"
                 >
-                  {item.label}
-                </Link>
-              ))}
+                  <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Keluar ({user.username})</span>
+                </button>
+              )}
             </div>
 
             <div className="pt-1 flex justify-center sm:hidden" aria-hidden="true">

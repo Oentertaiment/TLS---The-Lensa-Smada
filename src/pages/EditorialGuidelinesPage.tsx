@@ -1,19 +1,58 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookMarked, Check, Info, Scale } from 'lucide-react';
 import { Breadcrumb } from '../components/common/Breadcrumb';
+import { ErrorState } from '../components/common/ErrorState';
+import { LoadingState } from '../components/common/LoadingState';
 import { PageContainer } from '../components/layout/PageContainer';
 import { ROUTES } from '../data/navigation';
+import { useAsyncData } from '../hooks/useAsyncData';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { apiClient } from '../services/apiClient';
 import { editorialService } from '../services/editorialService';
 
 export function EditorialGuidelinesPage() {
-  const guidelines = editorialService.getEditorialGuidelines();
+  const {
+    data: guidelines,
+    isLoading,
+    error,
+    retry,
+  } = useAsyncData(
+    (signal) => editorialService.fetchEditorialGuidelines(signal),
+    [],
+  );
 
   useDocumentMeta({
     title: 'Pedoman Redaksi — THE LENSA SMADA (TLS)',
-    description: guidelines.intro,
+    description:
+      guidelines?.intro ??
+      'Kode etik jurnalistik sekolah dan standar publikasi THE LENSA SMADA (TLS).',
     canonicalPath: ROUTES.PEDOMAN_REDAKSI,
   });
+
+  if (isLoading && !guidelines) {
+    return (
+      <PageContainer className="py-6 sm:py-8 space-y-6">
+        <Breadcrumb items={[{ label: 'Pedoman Redaksi' }]} />
+        <LoadingState label="Memuat pedoman redaksi..." rows={5} />
+      </PageContainer>
+    );
+  }
+
+  if (error || !guidelines) {
+    return (
+      <PageContainer className="py-6 sm:py-8 space-y-6">
+        <Breadcrumb items={[{ label: 'Pedoman Redaksi' }]} />
+        <ErrorState
+          title="Gagal Memuat Pedoman Redaksi"
+          message={error ?? 'Konten pedoman redaksi tidak tersedia.'}
+          onRetry={retry}
+        />
+      </PageContainer>
+    );
+  }
+
+  const showDemoNotice =
+    !apiClient.isRestMode() && Boolean(guidelines.demoNotice);
 
   return (
     <PageContainer className="py-6 sm:py-8 space-y-8">
@@ -39,17 +78,19 @@ export function EditorialGuidelinesPage() {
           {guidelines.intro}
         </p>
 
-        <aside
-          role="note"
-          aria-label="Keterangan Pedoman Redaksi Demo"
-          className="tls-panel flex items-start gap-2.5 border-l-4 border-l-[#5D2BFF] dark:border-l-[#EEFF73] px-4 py-3 text-xs sm:text-sm text-[#0A0A0C] dark:text-[#FFFFFF]"
-        >
-          <Info
-            className="w-4 h-4 shrink-0 mt-0.5 text-[#5D2BFF] dark:text-[#EEFF73]"
-            aria-hidden="true"
-          />
-          <p>{guidelines.demoNotice}</p>
-        </aside>
+        {showDemoNotice && (
+          <aside
+            role="note"
+            aria-label="Keterangan Pedoman Redaksi Demo"
+            className="tls-panel flex items-start gap-2.5 border-l-4 border-l-[#5D2BFF] dark:border-l-[#EEFF73] px-4 py-3 text-xs sm:text-sm text-[#0A0A0C] dark:text-[#FFFFFF]"
+          >
+            <Info
+              className="w-4 h-4 shrink-0 mt-0.5 text-[#5D2BFF] dark:text-[#EEFF73]"
+              aria-hidden="true"
+            />
+            <p>{guidelines.demoNotice}</p>
+          </aside>
+        )}
       </header>
 
       <nav

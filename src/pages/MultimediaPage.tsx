@@ -2,11 +2,15 @@ import { useMemo, useState } from 'react';
 import { Camera, Info, Video } from 'lucide-react';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { EmptyState } from '../components/common/EmptyState';
+import { ErrorState } from '../components/common/ErrorState';
+import { LoadingState } from '../components/common/LoadingState';
 import { PageContainer } from '../components/layout/PageContainer';
 import { LightboxModal } from '../components/multimedia/LightboxModal';
 import { MediaCard } from '../components/multimedia/MediaCard';
 import { MULTIMEDIA_META } from '../data/categories';
+import { useAsyncData } from '../hooks/useAsyncData';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { apiClient } from '../services/apiClient';
 import { multimediaService } from '../services/multimediaService';
 import type { MultimediaItem } from '../types/editorial';
 import { cn } from '../utils/cn';
@@ -31,19 +35,34 @@ export function MultimediaPage() {
     canonicalPath: '/multimedia',
   });
 
-  const categories = useMemo(
-    () => multimediaService.getMultimediaCategories(),
+  const { data: categoriesData } = useAsyncData(
+    (signal) => multimediaService.fetchMultimediaCategories(signal),
     [],
   );
 
-  const items = useMemo(
-    () =>
-      multimediaService.getMultimediaItems({
-        category: selectedCategory === 'Semua' ? undefined : selectedCategory,
-        type: selectedType,
-      }),
+  const {
+    data: itemsResult,
+    isLoading,
+    error,
+    retry,
+  } = useAsyncData(
+    (signal) =>
+      multimediaService.fetchMultimediaItems(
+        {
+          category: selectedCategory === 'Semua' ? undefined : selectedCategory,
+          type: selectedType,
+          page: 1,
+          limit: 50,
+        },
+        signal,
+      ),
     [selectedCategory, selectedType],
   );
+
+  const items = useMemo(() => itemsResult?.items ?? [], [itemsResult]);
+  const categories = categoriesData ?? [];
+  const hasDemoItems =
+    !apiClient.isRestMode() || items.some((item) => item.isDemo);
 
   const photoItems = useMemo(
     () => items.filter((item) => item.type === 'photo'),
@@ -95,23 +114,24 @@ export function MultimediaPage() {
           </p>
         </header>
 
-        <aside
-          aria-label="Keterangan Konten Sampel Multimedia"
-          className="tls-panel flex items-start gap-3 p-4 border-l-4 border-l-[#5D2BFF] dark:border-l-[#EEFF73] text-xs sm:text-sm text-[#5C5C66] dark:text-[#A1A1AA]"
-        >
-          <Info
-            className="w-4 h-4 mt-0.5 shrink-0 text-[#5D2BFF] dark:text-[#EEFF73]"
-            aria-hidden="true"
-          />
-          <p>
-            <strong className="text-[#0A0A0C] dark:text-[#FFFFFF]">
-              Konten Sampel/Demo:
-            </strong>{' '}
-            Seluruh foto liputan dan poster pratinjau video bersifat ilustratif
-            lokal tanpa embed eksternal. Klik item mana saja untuk membuka
-            pratinjau lightbox.
-          </p>
-        </aside>
+        {hasDemoItems && (
+          <aside
+            aria-label="Keterangan Konten Sampel Multimedia"
+            className="tls-panel flex items-start gap-3 p-4 border-l-4 border-l-[#5D2BFF] dark:border-l-[#EEFF73] text-xs sm:text-sm text-[#5C5C66] dark:text-[#A1A1AA]"
+          >
+            <Info
+              className="w-4 h-4 mt-0.5 shrink-0 text-[#5D2BFF] dark:text-[#EEFF73]"
+              aria-hidden="true"
+            />
+            <p>
+              <strong className="text-[#0A0A0C] dark:text-[#FFFFFF]">
+                Konten Sampel/Demo:
+              </strong>{' '}
+              Sebagian item galeri menggunakan materi sampel awal redaksi. Klik
+              item mana saja untuk membuka pratinjau lightbox.
+            </p>
+          </aside>
+        )}
 
         <section
           aria-label="Filter galeri multimedia"
@@ -201,7 +221,15 @@ export function MultimediaPage() {
           </div>
         </section>
 
-        {items.length === 0 ? (
+        {error ? (
+          <ErrorState
+            title="Gagal Memuat Galeri Multimedia"
+            message={error}
+            onRetry={retry}
+          />
+        ) : isLoading && !itemsResult ? (
+          <LoadingState label="Memuat galeri foto & video..." rows={4} />
+        ) : items.length === 0 ? (
           <EmptyState
             title="Tidak ada dokumentasi pada filter ini"
             description="Coba pilih kategori atau jenis media lain untuk melihat foto dan pratinjau video sekolah."
@@ -212,7 +240,10 @@ export function MultimediaPage() {
           <div className="space-y-10">
             {(selectedType === 'all' || selectedType === 'photo') &&
               photoItems.length > 0 && (
-                <section aria-labelledby="multimedia-photos-heading" className="space-y-4">
+                <section
+                  aria-labelledby="multimedia-photos-heading"
+                  className="space-y-4"
+                >
                   <div className="border-b border-[#E6E6EA] dark:border-[#27272E] flex items-center justify-between pb-3">
                     <h2
                       id="multimedia-photos-heading"
@@ -243,7 +274,10 @@ export function MultimediaPage() {
 
             {(selectedType === 'all' || selectedType === 'video') &&
               videoItems.length > 0 && (
-                <section aria-labelledby="multimedia-videos-heading" className="space-y-4">
+                <section
+                  aria-labelledby="multimedia-videos-heading"
+                  className="space-y-4"
+                >
                   <div className="border-b border-[#E6E6EA] dark:border-[#27272E] flex items-center justify-between pb-3">
                     <h2
                       id="multimedia-videos-heading"

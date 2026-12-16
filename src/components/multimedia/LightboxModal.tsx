@@ -517,7 +517,11 @@ export function LightboxModal({
           className="relative bg-[#0A0A0C] touch-none select-none overflow-hidden"
         >
           <img
-            src={activeItem.mediaUrl}
+            src={
+              isVideo && /\.(mp4|webm)(\?.*)?$/i.test(activeItem.mediaUrl)
+                ? activeItem.thumbnailUrl
+                : activeItem.mediaUrl
+            }
             alt={activeItem.alt || activeItem.title}
             width={1200}
             height={800}

@@ -11,11 +11,14 @@ import {
 import { CategoryBadge } from '../components/articles/CategoryBadge';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { EmptyState } from '../components/common/EmptyState';
+import { ErrorState } from '../components/common/ErrorState';
+import { LoadingState } from '../components/common/LoadingState';
 import { PageContainer } from '../components/layout/PageContainer';
 import { AnimatedCheckbox } from '../components/motion/AnimatedCheckbox';
 import { NumberPopIn } from '../components/motion/NumberPopIn';
 import { CATEGORIES } from '../data/categories';
 import { getArticleDetailPath } from '../data/navigation';
+import { useAsyncData } from '../hooks/useAsyncData';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { archiveService } from '../services/archiveService';
 import { articleService } from '../services/articleService';
@@ -92,9 +95,6 @@ export function ArchivePage() {
     canonicalPath: '/arsip',
   });
 
-  const archiveSummary = useMemo(() => archiveService.getArchiveSummary(), []);
-  const availableYears = useMemo(() => archiveService.getArchiveYears(), []);
-
   const yearFilter = parseValidYear(searchParams.get('tahun'));
   const monthFilter = parseValidMonth(searchParams.get('bulan'));
   const categoryFilter = parseValidCategory(searchParams.get('kategori'));
@@ -108,6 +108,40 @@ export function ArchivePage() {
       setQueryInput(rawQuery);
     }
   }, [navigationType, rawQuery]);
+
+  const {
+    data: summaryData,
+    error: summaryError,
+    retry: retrySummary,
+  } = useAsyncData((signal) => archiveService.fetchArchiveSummary(signal), []);
+
+  const {
+    data: articlesResult,
+    isLoading: isArticlesLoading,
+    error: articlesError,
+    retry: retryArticles,
+  } = useAsyncData(
+    (signal) =>
+      articleService.fetchArticles(
+        {
+          year: yearFilter,
+          month: monthFilter,
+          categorySlug: categoryFilter,
+          query: query || undefined,
+          sort: 'latest',
+          page: 1,
+          limit: 50,
+        },
+        signal,
+      ),
+    [yearFilter, monthFilter, categoryFilter, query],
+  );
+
+  const archiveSummary = useMemo(() => summaryData ?? [], [summaryData]);
+  const availableYears = useMemo(
+    () => archiveSummary.map((entry) => entry.year),
+    [archiveSummary],
+  );
 
   const hasRawParams = Array.from(searchParams.keys()).length > 0;
   const hasActiveFilters = Boolean(
@@ -171,14 +205,7 @@ export function ArchivePage() {
   };
 
   const filteredArticles = useMemo(() => {
-    const matches = articleService.getArticles({
-      year: yearFilter,
-      month: monthFilter,
-      categorySlug: categoryFilter,
-      query: query || undefined,
-      sort: 'latest',
-    });
-
+    const matches = articlesResult?.items ?? [];
     const filtered = editorsPickOnly
       ? matches.filter((item) => Boolean(item.isEditorsPick))
       : matches;
@@ -188,7 +215,7 @@ export function ArchivePage() {
       const timeA = tryParseDate(a.publishedAt)?.getTime() ?? 0;
       return timeB - timeA;
     });
-  }, [yearFilter, monthFilter, categoryFilter, query, editorsPickOnly]);
+  }, [articlesResult, editorsPickOnly]);
 
   const groupedArchive = useMemo<ArchiveYearGroup[]>(() => {
     const yearMap = new Map<number, Map<number, Article[]>>();
@@ -250,6 +277,8 @@ export function ArchivePage() {
     setQueryInput(trimmed);
     updateParams({ q: trimmed });
   };
+
+  const combinedError = articlesError ?? summaryError;
 
   return (
     <PageContainer className="py-6 sm:py-8 space-y-6">
@@ -413,203 +442,218 @@ export function ArchivePage() {
         </div>
       </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_290px] gap-8 items-start">
-        <div className="space-y-8 min-w-0">
-          {groupedArchive.length === 0 ? (
-            <EmptyState
-              title="Tidak ada arsip yang cocok"
-              description="Tidak ditemukan terbitan yang sesuai dengan kombinasi tahun, bulan, kategori, atau kata kunci yang dipilih."
-              actionLabel="Reset Filter"
-              onAction={resetFilters}
-            />
-          ) : (
-            groupedArchive.map((yearGroup) => (
-              <section
-                key={yearGroup.year}
-                aria-labelledby={`archive-year-${yearGroup.year}`}
-                className="space-y-5"
-              >
-                <div className="border-b border-[#E6E6EA] dark:border-[#27272E] flex items-center justify-between pb-3">
-                  <h2
-                    id={`archive-year-${yearGroup.year}`}
-                    className="font-sans text-2xl font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]"
-                  >
-                    Edisi Tahun {yearGroup.year}
-                  </h2>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#5C5C66] dark:text-[#A1A1AA] tabular-nums">
-                    {yearGroup.months.reduce(
-                      (total, group) => total + group.articles.length,
-                      0,
-                    )}{' '}
-                    artikel
-                  </span>
-                </div>
-
-                <div className="space-y-6">
-                  {yearGroup.months.map((monthGroup) => (
-                    <div
-                      key={`${yearGroup.year}-${monthGroup.month}`}
-                      className="space-y-3"
+      {combinedError ? (
+        <ErrorState
+          title="Gagal Memuat Arsip Digital"
+          message={combinedError}
+          onRetry={() => {
+            retrySummary();
+            retryArticles();
+          }}
+        />
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_290px] gap-8 items-start">
+          <div className="space-y-8 min-w-0">
+            {isArticlesLoading && !articlesResult ? (
+              <LoadingState label="Memuat arsip terbitan digital..." rows={5} />
+            ) : groupedArchive.length === 0 ? (
+              <EmptyState
+                title="Tidak ada arsip yang cocok"
+                description="Tidak ditemukan terbitan yang sesuai dengan kombinasi tahun, bulan, kategori, atau kata kunci yang dipilih."
+                actionLabel="Reset Filter"
+                onAction={resetFilters}
+              />
+            ) : (
+              groupedArchive.map((yearGroup) => (
+                <section
+                  key={yearGroup.year}
+                  aria-labelledby={`archive-year-${yearGroup.year}`}
+                  className="space-y-5"
+                >
+                  <div className="border-b border-[#E6E6EA] dark:border-[#27272E] flex items-center justify-between pb-3">
+                    <h2
+                      id={`archive-year-${yearGroup.year}`}
+                      className="font-sans text-2xl font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]"
                     >
-                      <h3 className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#5D2BFF] dark:text-[#EEFF73]">
-                        <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>
-                          {monthGroup.label} {yearGroup.year}
-                        </span>
-                      </h3>
+                      Edisi Tahun {yearGroup.year}
+                    </h2>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#5C5C66] dark:text-[#A1A1AA] tabular-nums">
+                      {yearGroup.months.reduce(
+                        (total, group) => total + group.articles.length,
+                        0,
+                      )}{' '}
+                      artikel
+                    </span>
+                  </div>
 
-                      <div className="tls-card overflow-hidden divide-y divide-[#E6E6EA] dark:divide-[#27272E]">
-                        {monthGroup.articles.map((article) => {
-                          const detailPath = getArticleDetailPath(article.slug);
-                          return (
-                            <article
-                              key={article.id}
-                              className="p-4 sm:p-5 space-y-2.5"
-                            >
-                              <div className="flex flex-wrap items-center justify-between gap-2">
-                                <div className="flex flex-wrap items-center gap-2">
-                                  <CategoryBadge
-                                    categorySlug={article.categorySlug}
-                                    label={article.category}
-                                    asLink
-                                  />
-                                  {article.isDemo && (
-                                    <span className="text-[11px] font-semibold text-[#5C5C66] dark:text-[#A1A1AA]">
-                                      Sampel
-                                    </span>
-                                  )}
+                  <div className="space-y-6">
+                    {yearGroup.months.map((monthGroup) => (
+                      <div
+                        key={`${yearGroup.year}-${monthGroup.month}`}
+                        className="space-y-3"
+                      >
+                        <h3 className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#5D2BFF] dark:text-[#EEFF73]">
+                          <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>
+                            {monthGroup.label} {yearGroup.year}
+                          </span>
+                        </h3>
+
+                        <div className="tls-card overflow-hidden divide-y divide-[#E6E6EA] dark:divide-[#27272E]">
+                          {monthGroup.articles.map((article) => {
+                            const detailPath = getArticleDetailPath(article.slug);
+                            return (
+                              <article
+                                key={article.id}
+                                className="p-4 sm:p-5 space-y-2.5"
+                              >
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <CategoryBadge
+                                      categorySlug={article.categorySlug}
+                                      label={article.category}
+                                      asLink
+                                    />
+                                    {article.isDemo && (
+                                      <span className="text-[11px] font-semibold text-[#5C5C66] dark:text-[#A1A1AA]">
+                                        Sampel
+                                      </span>
+                                    )}
+                                  </div>
+
+                                  <time
+                                    dateTime={article.publishedAt}
+                                    className="text-xs font-medium text-[#5C5C66] dark:text-[#A1A1AA] tabular-nums"
+                                  >
+                                    {formatShortIndonesianDate(
+                                      article.publishedAt,
+                                    )}
+                                  </time>
                                 </div>
 
-                                <time
-                                  dateTime={article.publishedAt}
-                                  className="text-xs font-medium text-[#5C5C66] dark:text-[#A1A1AA] tabular-nums"
-                                >
-                                  {formatShortIndonesianDate(
-                                    article.publishedAt,
-                                  )}
-                                </time>
-                              </div>
+                                <h4 className="font-sans text-lg sm:text-xl font-extrabold leading-snug text-[#0A0A0C] dark:text-[#FFFFFF]">
+                                  <Link
+                                    to={detailPath}
+                                    className="hover:text-[#5D2BFF] dark:hover:text-[#EEFF73] transition-colors"
+                                  >
+                                    {article.title}
+                                  </Link>
+                                </h4>
 
-                              <h4 className="font-sans text-lg sm:text-xl font-extrabold leading-snug text-[#0A0A0C] dark:text-[#FFFFFF]">
-                                <Link
-                                  to={detailPath}
-                                  className="hover:text-[#5D2BFF] dark:hover:text-[#EEFF73] transition-colors"
-                                >
-                                  {article.title}
-                                </Link>
-                              </h4>
+                                <p className="text-sm text-[#5C5C66] dark:text-[#A1A1AA] line-clamp-2">
+                                  {article.excerpt}
+                                </p>
 
-                              <p className="text-sm text-[#5C5C66] dark:text-[#A1A1AA] line-clamp-2">
-                                {article.excerpt}
-                              </p>
-
-                              <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#5C5C66] dark:text-[#A1A1AA] tabular-nums">
-                                <span className="inline-flex items-center gap-1">
-                                  <User
-                                    className="w-3.5 h-3.5 text-[#5D2BFF] dark:text-[#EEFF73]"
-                                    aria-hidden="true"
-                                  />
-                                  <span>{article.authorName}</span>
-                                </span>
-                                <span className="inline-flex items-center gap-1">
-                                  <Clock
-                                    className="w-3.5 h-3.5 text-[#5D2BFF] dark:text-[#EEFF73]"
-                                    aria-hidden="true"
-                                  />
-                                  <span>
-                                    {formatReadingTime(
-                                      article.readingTimeMinutes,
-                                    )}
+                                <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#5C5C66] dark:text-[#A1A1AA] tabular-nums">
+                                  <span className="inline-flex items-center gap-1">
+                                    <User
+                                      className="w-3.5 h-3.5 text-[#5D2BFF] dark:text-[#EEFF73]"
+                                      aria-hidden="true"
+                                    />
+                                    <span>{article.authorName}</span>
                                   </span>
-                                </span>
-                              </div>
-                            </article>
-                          );
-                        })}
+                                  <span className="inline-flex items-center gap-1">
+                                    <Clock
+                                      className="w-3.5 h-3.5 text-[#5D2BFF] dark:text-[#EEFF73]"
+                                      aria-hidden="true"
+                                    />
+                                    <span>
+                                      {formatReadingTime(
+                                        article.readingTimeMinutes,
+                                      )}
+                                    </span>
+                                  </span>
+                                </div>
+                              </article>
+                            );
+                          })}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ))
-          )}
-        </div>
+                    ))}
+                  </div>
+                </section>
+              ))
+            )}
+          </div>
 
-        <aside
-          aria-labelledby="archive-index-heading"
-          className="tls-card relative overflow-hidden p-4 sm:p-5 space-y-4"
-        >
-          <span
-            aria-hidden="true"
-            className="tls-accent-rule absolute top-0 left-0 right-0 h-[3px]"
-          />
-          <div className="flex items-center gap-2 border-b border-[#E6E6EA] dark:border-[#27272E] pb-3">
-            <Archive
-              className="w-4 h-4 text-[#5D2BFF] dark:text-[#EEFF73]"
+          <aside
+            aria-labelledby="archive-index-heading"
+            className="tls-card relative overflow-hidden p-4 sm:p-5 space-y-4"
+          >
+            <span
               aria-hidden="true"
+              className="tls-accent-rule absolute top-0 left-0 right-0 h-[3px]"
             />
-            <h2
-              id="archive-index-heading"
-              className="font-sans text-lg font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]"
-            >
-              Indeks Arsip
-            </h2>
-          </div>
+            <div className="flex items-center gap-2 border-b border-[#E6E6EA] dark:border-[#27272E] pb-3">
+              <Archive
+                className="w-4 h-4 text-[#5D2BFF] dark:text-[#EEFF73]"
+                aria-hidden="true"
+              />
+              <h2
+                id="archive-index-heading"
+                className="font-sans text-lg font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]"
+              >
+                Indeks Arsip
+              </h2>
+            </div>
 
-          <div className="space-y-4">
-            {archiveSummary.map((entry) => (
-              <div key={entry.year} className="space-y-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    updateParams({ tahun: String(entry.year), bulan: '' })
-                  }
-                  className={cn(
-                    'tls-pressable cursor-pointer w-full flex items-center justify-between text-left px-3 py-2 text-sm font-black border rounded-xl transition-all',
-                    yearFilter === entry.year && monthFilter === undefined
-                      ? 'bg-[#0A0A0C] border-[#0A0A0C] text-[#FFFFFF] dark:bg-[#EEFF73] dark:border-[#EEFF73] dark:text-[#0A0A0C]'
-                      : 'bg-[#F4F4F6] dark:bg-[#0A0A0C] border-[#E6E6EA] dark:border-[#27272E] text-[#0A0A0C] dark:text-[#FFFFFF] hover:border-[#5D2BFF] dark:hover:border-[#EEFF73]',
-                  )}
-                >
-                  <span>{entry.year}</span>
-                  <span className="text-xs font-mono tabular-nums">
-                    ({entry.totalCount})
-                  </span>
-                </button>
+            <div className="space-y-4">
+              {archiveSummary.map((entry) => (
+                <div key={entry.year} className="space-y-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateParams({ tahun: String(entry.year), bulan: '' })
+                    }
+                    className={cn(
+                      'tls-pressable cursor-pointer w-full flex items-center justify-between text-left px-3 py-2 text-sm font-black border rounded-xl transition-all',
+                      yearFilter === entry.year && monthFilter === undefined
+                        ? 'bg-[#0A0A0C] border-[#0A0A0C] text-[#FFFFFF] dark:bg-[#EEFF73] dark:border-[#EEFF73] dark:text-[#0A0A0C]'
+                        : 'bg-[#F4F4F6] dark:bg-[#0A0A0C] border-[#E6E6EA] dark:border-[#27272E] text-[#0A0A0C] dark:text-[#FFFFFF] hover:border-[#5D2BFF] dark:hover:border-[#EEFF73]',
+                    )}
+                  >
+                    <span>{entry.year}</span>
+                    <span className="text-xs font-mono tabular-nums">
+                      ({entry.totalCount})
+                    </span>
+                  </button>
 
-                <ul className="space-y-1 pl-2">
-                  {entry.months.map((m) => {
-                    const isSelected =
-                      yearFilter === entry.year && monthFilter === m.month;
-                    return (
-                      <li key={`${entry.year}-${m.month}`}>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateParams({
-                              tahun: String(entry.year),
-                              bulan: String(m.month),
-                            })
-                          }
-                          className={cn(
-                            'cursor-pointer w-full flex items-center justify-between text-left px-3 py-1.5 text-xs rounded-lg transition-colors',
-                            isSelected
-                              ? 'bg-[#5D2BFF] text-[#FFFFFF] dark:bg-[#EEFF73] dark:text-[#0A0A0C] font-extrabold'
-                              : 'text-[#5C5C66] dark:text-[#A1A1AA] hover:bg-[#F4F4F6] dark:hover:bg-[#141418] hover:text-[#0A0A0C] dark:hover:text-[#FFFFFF]',
-                          )}
-                        >
-                          <span>{m.label}</span>
-                          <span className="font-mono tabular-nums">({m.count})</span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </aside>
-      </div>
+                  <ul className="space-y-1 pl-2">
+                    {entry.months.map((m) => {
+                      const isSelected =
+                        yearFilter === entry.year && monthFilter === m.month;
+                      return (
+                        <li key={`${entry.year}-${m.month}`}>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateParams({
+                                tahun: String(entry.year),
+                                bulan: String(m.month),
+                              })
+                            }
+                            className={cn(
+                              'cursor-pointer w-full flex items-center justify-between text-left px-3 py-1.5 text-xs rounded-lg transition-colors',
+                              isSelected
+                                ? 'bg-[#5D2BFF] text-[#FFFFFF] dark:bg-[#EEFF73] dark:text-[#0A0A0C] font-extrabold'
+                                : 'text-[#5C5C66] dark:text-[#A1A1AA] hover:bg-[#F4F4F6] dark:hover:bg-[#141418] hover:text-[#0A0A0C] dark:hover:text-[#FFFFFF]',
+                            )}
+                          >
+                            <span>{m.label}</span>
+                            <span className="font-mono tabular-nums">
+                              ({m.count})
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </aside>
+        </div>
+      )}
     </PageContainer>
   );
 }

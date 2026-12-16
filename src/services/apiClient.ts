@@ -1,3 +1,5 @@
+import type { ApiPaginationMeta } from '../types/editorial';
+
 export type ApiMode = 'demo' | 'rest';
 
 export interface ApiClientConfig {
@@ -6,7 +8,13 @@ export interface ApiClientConfig {
   timeoutMs: number;
 }
 
+export type ApiQueryParams = Record<
+  string,
+  string | number | boolean | undefined | null
+>;
+
 export interface ApiRequestOptions {
+  params?: ApiQueryParams;
   signal?: AbortSignal;
   headers?: Record<string, string>;
   timeoutMs?: number;
@@ -16,6 +24,7 @@ export interface ApiErrorPayload {
   code: string;
   message: string;
   status: number;
+  fields?: Record<string, string>;
 }
 
 export interface ApiResponse<T> {
@@ -23,26 +32,69 @@ export interface ApiResponse<T> {
   status: number;
   mode: ApiMode;
   data: T;
+  meta?: ApiPaginationMeta;
   timestamp: string;
   error?: ApiErrorPayload;
 }
+
+export class ApiRequestError extends Error {
+  public readonly status: number;
+  public readonly code: string;
+  public readonly fields?: Record<string, string>;
+
+  constructor(
+    message: string,
+    status = 500,
+    code = 'NETWORK_ERROR',
+    fields?: Record<string, string>,
+  ) {
+    super(message);
+    this.name = 'ApiRequestError';
+    this.status = status;
+    this.code = code;
+    this.fields = fields;
+  }
+}
+
+const rawEnvMode =
+  typeof import.meta !== 'undefined' &&
+  import.meta.env &&
+  typeof import.meta.env.VITE_API_MODE === 'string'
+    ? import.meta.env.VITE_API_MODE.trim().toLowerCase()
+    : '';
 
 const envBaseUrl =
   typeof import.meta !== 'undefined' &&
   import.meta.env &&
   typeof import.meta.env.VITE_API_BASE_URL === 'string'
-    ? import.meta.env.VITE_API_BASE_URL
+    ? import.meta.env.VITE_API_BASE_URL.trim()
     : '';
 
+const resolvedMode: ApiMode =
+  rawEnvMode === 'demo'
+    ? 'demo'
+    : rawEnvMode === 'rest' || envBaseUrl.length > 0
+      ? 'rest'
+      : 'demo';
+
+const resolvedBaseUrl =
+  envBaseUrl.length > 0
+    ? envBaseUrl.replace(/\/+$/, '')
+    : 'http://localhost:4000/api/v1';
+
 export const API_CLIENT_CONFIG: ApiClientConfig = {
-  mode: 'demo',
-  baseUrl: envBaseUrl,
+  mode: resolvedMode,
+  baseUrl: resolvedBaseUrl,
   timeoutMs: 8000,
 };
 
+export function isRestApiMode(): boolean {
+  return API_CLIENT_CONFIG.mode === 'rest';
+}
+
 export function buildApiEndpoint(
   path: string,
-  params?: Record<string, string | number | boolean | undefined>,
+  params?: ApiQueryParams,
 ): string {
   const cleanBase = API_CLIENT_CONFIG.baseUrl.replace(/\/+$/, '');
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
@@ -54,7 +106,7 @@ export function buildApiEndpoint(
 
   const searchParams = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
-    if (value !== undefined && value !== '') {
+    if (value !== undefined && value !== null && value !== '') {
       searchParams.set(key, String(value));
     }
   }
@@ -66,12 +118,14 @@ export function buildApiEndpoint(
 export function createDemoApiResponse<T>(
   data: T,
   status = 200,
+  meta?: ApiPaginationMeta,
 ): ApiResponse<T> {
   return {
     ok: status >= 200 && status < 300,
     status,
     mode: 'demo',
     data,
+    ...(meta ? { meta } : {}),
     timestamp: new Date().toISOString(),
   };
 }
@@ -85,9 +139,211 @@ export async function resolveLocalRepository<T>(
   return Promise.resolve(createDemoApiResponse(result, 200));
 }
 
+function createAbortSignalWithTimeout(
+  timeoutMs: number,
+  externalSignal?: AbortSignal,
+): { signal: AbortSignal; cleanup: () => void; didTimeout: () => boolean } {
+  const controller = new AbortController();
+  let timedOut = false;
+
+  const timer = window.setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+
+  const onExternalAbort = () => {
+    controller.abort();
+  };
+
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      controller.abort();
+    } else {
+      externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+    }
+  }
+
+  return {
+    signal: controller.signal,
+    didTimeout: () => timedOut,
+    cleanup: () => {
+      window.clearTimeout(timer);
+      if (externalSignal) {
+        externalSignal.removeEventListener('abort', onExternalAbort);
+      }
+    },
+  };
+}
+
+async function request<T>(
+  method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE',
+  path: string,
+  body?: unknown,
+  options?: ApiRequestOptions,
+): Promise<ApiResponse<T>> {
+  const url = buildApiEndpoint(path, options?.params);
+  const timeoutMs = options?.timeoutMs ?? API_CLIENT_CONFIG.timeoutMs;
+  const { signal, cleanup, didTimeout } = createAbortSignalWithTimeout(
+    timeoutMs,
+    options?.signal,
+  );
+
+  const headers: Record<string, string> = {
+    Accept: 'application/json',
+    ...options?.headers,
+  };
+
+  let serializedBody: BodyInit | undefined;
+  if (body !== undefined) {
+    if (body instanceof FormData) {
+      serializedBody = body;
+    } else {
+      headers['Content-Type'] = 'application/json';
+      serializedBody = JSON.stringify(body);
+    }
+  }
+
+  try {
+    const response = await fetch(url, {
+      method,
+      credentials: 'include',
+      headers,
+      body: serializedBody,
+      signal,
+    });
+
+    const contentType = response.headers.get('content-type') ?? '';
+    let parsed: Partial<ApiResponse<T>> | null = null;
+    if (contentType.includes('application/json')) {
+      try {
+        parsed = (await response.json()) as Partial<ApiResponse<T>>;
+      } catch {
+        parsed = null;
+      }
+    }
+
+    if (parsed && typeof parsed.ok === 'boolean') {
+      return {
+        ok: parsed.ok,
+        status: parsed.status ?? response.status,
+        mode: parsed.mode ?? 'rest',
+        data: (parsed.data ?? null) as T,
+        ...(parsed.meta ? { meta: parsed.meta } : {}),
+        ...(parsed.error ? { error: parsed.error } : {}),
+        timestamp: parsed.timestamp ?? new Date().toISOString(),
+      };
+    }
+
+    if (response.ok) {
+      return {
+        ok: true,
+        status: response.status,
+        mode: 'rest',
+        data: (parsed ?? null) as T,
+        timestamp: new Date().toISOString(),
+      };
+    }
+
+    return {
+      ok: false,
+      status: response.status,
+      mode: 'rest',
+      data: null as T,
+      error: {
+        code: response.status === 429 ? 'RATE_LIMITED' : 'HTTP_ERROR',
+        message:
+          response.status === 429
+            ? 'Terlalu banyak permintaan. Silakan coba lagi beberapa saat lagi.'
+            : `Permintaan ke server gagal (HTTP ${response.status}).`,
+        status: response.status,
+      },
+      timestamp: new Date().toISOString(),
+    };
+  } catch (err) {
+    if (didTimeout()) {
+      return {
+        ok: false,
+        status: 408,
+        mode: 'rest',
+        data: null as T,
+        error: {
+          code: 'REQUEST_TIMEOUT',
+          message:
+            'Koneksi ke server redaksi melampaui batas waktu. Silakan coba lagi.',
+          status: 408,
+        },
+        timestamp: new Date().toISOString(),
+      };
+    }
+
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      throw err;
+    }
+
+    return {
+      ok: false,
+      status: 0,
+      mode: 'rest',
+      data: null as T,
+      error: {
+        code: 'NETWORK_ERROR',
+        message:
+          'Tidak dapat terhubung ke server API THE LENSA SMADA. Pastikan server backend aktif.',
+        status: 0,
+      },
+      timestamp: new Date().toISOString(),
+    };
+  } finally {
+    cleanup();
+  }
+}
+
+export function unwrapApiResponse<T>(res: ApiResponse<T>): T {
+  if (!res.ok) {
+    throw new ApiRequestError(
+      res.error?.message ?? 'Gagal memuat data dari server.',
+      res.error?.status ?? res.status,
+      res.error?.code ?? 'API_ERROR',
+      res.error?.fields,
+    );
+  }
+  return res.data;
+}
+
 export const apiClient = {
   config: API_CLIENT_CONFIG,
+  isRestMode: isRestApiMode,
   buildApiEndpoint,
   createDemoApiResponse,
   resolveLocalRepository,
+  get<T>(path: string, options?: ApiRequestOptions): Promise<ApiResponse<T>> {
+    return request<T>('GET', path, undefined, options);
+  },
+  post<T>(
+    path: string,
+    body?: unknown,
+    options?: ApiRequestOptions,
+  ): Promise<ApiResponse<T>> {
+    return request<T>('POST', path, body, options);
+  },
+  patch<T>(
+    path: string,
+    body?: unknown,
+    options?: ApiRequestOptions,
+  ): Promise<ApiResponse<T>> {
+    return request<T>('PATCH', path, body, options);
+  },
+  put<T>(
+    path: string,
+    body?: unknown,
+    options?: ApiRequestOptions,
+  ): Promise<ApiResponse<T>> {
+    return request<T>('PUT', path, body, options);
+  },
+  delete<T>(
+    path: string,
+    options?: ApiRequestOptions,
+  ): Promise<ApiResponse<T>> {
+    return request<T>('DELETE', path, undefined, options);
+  },
 };

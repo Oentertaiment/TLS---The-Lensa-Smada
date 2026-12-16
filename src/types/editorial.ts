@@ -57,7 +57,7 @@ export interface Article {
   isBreaking?: boolean;
   isFeatured?: boolean;
   isEditorsPick?: boolean;
-  isDemo: true;
+  isDemo: boolean;
 }
 
 export interface MultimediaItem {
@@ -72,7 +72,7 @@ export interface MultimediaItem {
   mediaUrl: string;
   alt: string;
   duration?: string;
-  isDemo: true;
+  isDemo: boolean;
 }
 
 export interface EditorialMember {
@@ -84,7 +84,7 @@ export interface EditorialMember {
   bio: string;
   photoUrl: string;
   photoAlt: string;
-  isDemo: true;
+  isDemo: boolean;
 }
 
 export interface CategoryMeta {
@@ -92,6 +92,59 @@ export interface CategoryMeta {
   label: CategoryLabel;
   description: string;
   accentLabel: string;
+}
+
+export interface CategoryWithCount extends CategoryMeta {
+  id?: string;
+  articleCount: number;
+}
+
+export interface ApiPaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface HomepagePayload {
+  breakingNews: Article[];
+  featuredHeadline: Article | null;
+  supportingHeadlines: Article[];
+  latestStories: Article[];
+  editorsPicks: Article[];
+  schoolSpotlight: Article[];
+  trendingNow: Article[];
+  achievements: Article[];
+  multimediaPreview: MultimediaItem[];
+  archiveSummary: ArchiveYearSummary[];
+}
+
+export interface ArticleDetailPayload {
+  article: Article;
+  relatedArticles: Article[];
+  sameCategoryArticles: Article[];
+}
+
+export type AuthAccessLevel = 'SUPER_ADMIN' | 'EDITOR' | 'CONTRIBUTOR';
+
+export interface AuthUser {
+  id: string;
+  username: string;
+  displayName: string;
+  editorialRole: EditorialRole;
+  accessLevel: AuthAccessLevel;
+}
+
+export interface AuthLoginResult {
+  success: boolean;
+  mode: 'rest' | 'demo';
+  message: string;
+  status?: number;
+  fields?: {
+    username?: string;
+    password?: string;
+  };
+  user?: AuthUser;
 }
 
 export interface NavItem {
@@ -112,11 +165,16 @@ export interface ArticleQueryParams {
   year?: number;
   month?: number;
   query?: string;
+  ids?: string[];
+  page?: number;
+  limit?: number;
 }
 
 export interface MultimediaQueryParams {
   category?: string;
   type?: 'all' | 'photo' | 'video';
+  page?: number;
+  limit?: number;
 }
 
 export interface ArchiveMonthSummary {

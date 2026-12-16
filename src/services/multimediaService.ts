@@ -1,6 +1,11 @@
 import { MULTIMEDIA_CATEGORIES, MULTIMEDIA_ITEMS } from '../data/multimedia';
-import type { MultimediaItem, MultimediaQueryParams } from '../types/editorial';
+import type {
+  ApiPaginationMeta,
+  MultimediaItem,
+  MultimediaQueryParams,
+} from '../types/editorial';
 import { tryParseDate } from '../utils/date';
+import { apiClient, unwrapApiResponse } from './apiClient';
 
 function getDocumentedTimestamp(item: MultimediaItem): number {
   const parsed = tryParseDate(item.documentedAt);
@@ -45,7 +50,68 @@ export function getMultimediaCategories(): string[] {
   return Array.from(unique);
 }
 
+export interface PaginatedMultimediaResult {
+  items: MultimediaItem[];
+  meta: ApiPaginationMeta;
+}
+
+export async function fetchMultimediaItems(
+  params: MultimediaQueryParams = {},
+  signal?: AbortSignal,
+): Promise<PaginatedMultimediaResult> {
+  const page = params.page ?? 1;
+  const limit = params.limit ?? 50;
+
+  if (!apiClient.isRestMode()) {
+    const all = getMultimediaItems(params);
+    const total = all.length;
+    const start = (page - 1) * limit;
+    return {
+      items: all.slice(start, start + limit),
+      meta: {
+        page,
+        limit,
+        total,
+        totalPages: total === 0 ? 0 : Math.ceil(total / limit),
+      },
+    };
+  }
+
+  const res = await apiClient.get<MultimediaItem[]>('/multimedia', {
+    signal,
+    params: {
+      type: params.type ?? 'all',
+      category: params.category,
+      page,
+      limit,
+    },
+  });
+
+  const items = unwrapApiResponse(res);
+  const meta: ApiPaginationMeta = res.meta ?? {
+    page,
+    limit,
+    total: items.length,
+    totalPages: items.length === 0 ? 0 : 1,
+  };
+  return { items, meta };
+}
+
+export async function fetchMultimediaCategories(
+  signal?: AbortSignal,
+): Promise<string[]> {
+  if (!apiClient.isRestMode()) {
+    return getMultimediaCategories();
+  }
+  const res = await apiClient.get<string[]>('/multimedia/categories', {
+    signal,
+  });
+  return unwrapApiResponse(res);
+}
+
 export const multimediaService = {
   getMultimediaItems,
   getMultimediaCategories,
+  fetchMultimediaItems,
+  fetchMultimediaCategories,
 };

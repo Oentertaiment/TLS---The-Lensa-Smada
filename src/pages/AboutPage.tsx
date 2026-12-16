@@ -10,9 +10,13 @@ import {
 } from 'lucide-react';
 import { TlsLogo } from '../components/brand/TlsLogo';
 import { Breadcrumb } from '../components/common/Breadcrumb';
+import { ErrorState } from '../components/common/ErrorState';
+import { LoadingState } from '../components/common/LoadingState';
 import { PageContainer } from '../components/layout/PageContainer';
 import { ROUTES } from '../data/navigation';
+import { useAsyncData } from '../hooks/useAsyncData';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { apiClient } from '../services/apiClient';
 import { editorialService } from '../services/editorialService';
 
 const EDITORIAL_GOALS = [
@@ -22,13 +26,44 @@ const EDITORIAL_GOALS = [
 ] as const;
 
 export function AboutPage() {
-  const about = editorialService.getAboutContent();
+  const {
+    data: about,
+    isLoading,
+    error,
+    retry,
+  } = useAsyncData((signal) => editorialService.fetchAboutContent(signal), []);
 
   useDocumentMeta({
     title: 'Tentang Kami — THE LENSA SMADA (TLS)',
-    description: about.summary,
+    description:
+      about?.summary ??
+      'Profil redaksi ekstrakurikuler jurnalistik THE LENSA SMADA (TLS).',
     canonicalPath: ROUTES.TENTANG_KAMI,
   });
+
+  if (isLoading && !about) {
+    return (
+      <PageContainer className="py-6 sm:py-8 space-y-6">
+        <Breadcrumb items={[{ label: 'Tentang Kami' }]} />
+        <LoadingState label="Memuat profil redaksi THE LENSA SMADA..." rows={5} />
+      </PageContainer>
+    );
+  }
+
+  if (error || !about) {
+    return (
+      <PageContainer className="py-6 sm:py-8 space-y-6">
+        <Breadcrumb items={[{ label: 'Tentang Kami' }]} />
+        <ErrorState
+          title="Gagal Memuat Halaman Tentang Kami"
+          message={error ?? 'Konten halaman tidak tersedia.'}
+          onRetry={retry}
+        />
+      </PageContainer>
+    );
+  }
+
+  const showDemoNotice = !apiClient.isRestMode() && Boolean(about.demoNotice);
 
   return (
     <PageContainer className="py-6 sm:py-8 space-y-8">
@@ -64,17 +99,19 @@ export function AboutPage() {
           </p>
         </div>
 
-        <aside
-          role="note"
-          aria-label="Keterangan Konten Demo"
-          className="tls-panel flex items-start gap-2.5 border-l-4 border-l-[#5D2BFF] dark:border-l-[#EEFF73] px-4 py-3 text-xs sm:text-sm text-[#0A0A0C] dark:text-[#FFFFFF]"
-        >
-          <Info
-            className="w-4 h-4 shrink-0 mt-0.5 text-[#5D2BFF] dark:text-[#EEFF73]"
-            aria-hidden="true"
-          />
-          <p>{about.demoNotice}</p>
-        </aside>
+        {showDemoNotice && (
+          <aside
+            role="note"
+            aria-label="Keterangan Konten Demo"
+            className="tls-panel flex items-start gap-2.5 border-l-4 border-l-[#5D2BFF] dark:border-l-[#EEFF73] px-4 py-3 text-xs sm:text-sm text-[#0A0A0C] dark:text-[#FFFFFF]"
+          >
+            <Info
+              className="w-4 h-4 shrink-0 mt-0.5 text-[#5D2BFF] dark:text-[#EEFF73]"
+              aria-hidden="true"
+            />
+            <p>{about.demoNotice}</p>
+          </aside>
+        )}
       </header>
 
       <section

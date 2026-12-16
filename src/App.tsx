@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { MainLayout } from './components/layout/MainLayout';
 import { ToastViewport } from './components/motion/ToastViewport';
+import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { AboutPage } from './pages/AboutPage';
 import { ArchivePage } from './pages/ArchivePage';
@@ -84,11 +85,13 @@ function RoutedApp() {
 export function App() {
   return (
     <ToastProvider>
-      <BrowserRouter>
-        <ScrollToTopOnRouteChange />
-        <RoutedApp />
-      </BrowserRouter>
-      <ToastViewport />
+      <AuthProvider>
+        <BrowserRouter>
+          <ScrollToTopOnRouteChange />
+          <RoutedApp />
+        </BrowserRouter>
+        <ToastViewport />
+      </AuthProvider>
     </ToastProvider>
   );
 }

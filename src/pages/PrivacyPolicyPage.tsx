@@ -1,9 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Database, Info, Lock, Shield } from 'lucide-react';
 import { Breadcrumb } from '../components/common/Breadcrumb';
+import { ErrorState } from '../components/common/ErrorState';
+import { LoadingState } from '../components/common/LoadingState';
 import { PageContainer } from '../components/layout/PageContainer';
 import { ROUTES } from '../data/navigation';
+import { useAsyncData } from '../hooks/useAsyncData';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { apiClient } from '../services/apiClient';
 import { editorialService } from '../services/editorialService';
 import { getIndonesianMonthName, getIsoYearMonth } from '../utils/date';
 
@@ -21,14 +25,45 @@ function formatPolicyUpdatedDate(isoDate: string): string {
 }
 
 export function PrivacyPolicyPage() {
-  const policy = editorialService.getPrivacyPolicy();
-  const formattedUpdatedAt = formatPolicyUpdatedDate(policy.updatedAt);
+  const {
+    data: policy,
+    isLoading,
+    error,
+    retry,
+  } = useAsyncData((signal) => editorialService.fetchPrivacyPolicy(signal), []);
 
   useDocumentMeta({
     title: 'Kebijakan Privasi — THE LENSA SMADA (TLS)',
-    description: policy.intro,
+    description:
+      policy?.intro ??
+      'Tata kelola data dan penyimpanan preferensi pembaca portal THE LENSA SMADA.',
     canonicalPath: ROUTES.KEBIJAKAN_PRIVASI,
   });
+
+  if (isLoading && !policy) {
+    return (
+      <PageContainer className="py-6 sm:py-8 space-y-6">
+        <Breadcrumb items={[{ label: 'Kebijakan Privasi' }]} />
+        <LoadingState label="Memuat kebijakan privasi..." rows={5} />
+      </PageContainer>
+    );
+  }
+
+  if (error || !policy) {
+    return (
+      <PageContainer className="py-6 sm:py-8 space-y-6">
+        <Breadcrumb items={[{ label: 'Kebijakan Privasi' }]} />
+        <ErrorState
+          title="Gagal Memuat Kebijakan Privasi"
+          message={error ?? 'Konten kebijakan privasi tidak tersedia.'}
+          onRetry={retry}
+        />
+      </PageContainer>
+    );
+  }
+
+  const formattedUpdatedAt = formatPolicyUpdatedDate(policy.updatedAt);
+  const showDemoNotice = !apiClient.isRestMode() && Boolean(policy.demoNotice);
 
   return (
     <PageContainer className="py-6 sm:py-8 space-y-8">
@@ -65,17 +100,19 @@ export function PrivacyPolicyPage() {
           {policy.intro}
         </p>
 
-        <aside
-          role="note"
-          aria-label="Keterangan Kebijakan Privasi Demo"
-          className="tls-panel flex items-start gap-2.5 border-l-4 border-l-[#5D2BFF] dark:border-l-[#EEFF73] px-4 py-3 text-xs sm:text-sm text-[#0A0A0C] dark:text-[#FFFFFF]"
-        >
-          <Info
-            className="w-4 h-4 shrink-0 mt-0.5 text-[#5D2BFF] dark:text-[#EEFF73]"
-            aria-hidden="true"
-          />
-          <p>{policy.demoNotice}</p>
-        </aside>
+        {showDemoNotice && (
+          <aside
+            role="note"
+            aria-label="Keterangan Kebijakan Privasi Demo"
+            className="tls-panel flex items-start gap-2.5 border-l-4 border-l-[#5D2BFF] dark:border-l-[#EEFF73] px-4 py-3 text-xs sm:text-sm text-[#0A0A0C] dark:text-[#FFFFFF]"
+          >
+            <Info
+              className="w-4 h-4 shrink-0 mt-0.5 text-[#5D2BFF] dark:text-[#EEFF73]"
+              aria-hidden="true"
+            />
+            <p>{policy.demoNotice}</p>
+          </aside>
+        )}
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -122,12 +159,11 @@ export function PrivacyPolicyPage() {
               Kunci localStorage yang Digunakan
             </h2>
             <p className="text-sm text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed">
-              Portal ini tidak memiliki basis data server, tidak menanamkan
-              cookie pelacakan, dan membatasi penggunaan{' '}
+              Portal membatasi penggunaan{' '}
               <code className="font-mono text-xs px-1.5 py-0.5 bg-[#FFFFFF] dark:bg-[#0A0A0C] border border-[#E6E6EA] dark:border-[#27272E] text-[#0A0A0C] dark:text-[#FFFFFF] rounded">
                 localStorage
               </code>{' '}
-              hanya pada dua kunci preferensi berikut:
+              hanya pada dua kunci preferensi pembaca berikut:
             </p>
 
             <ul className="space-y-3">
@@ -153,10 +189,9 @@ export function PrivacyPolicyPage() {
             </ul>
 
             <p className="text-xs text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed pt-2 border-t border-[#E6E6EA] dark:border-[#27272E]">
-              Tidak ada token autentikasi, data pribadi siswa, ataupun riwayat
-              formulir demo yang disimpan di{' '}
-              <code className="font-mono">localStorage</code> maupun dikirim ke
-              pihak ketiga.
+              Sesi login redaksi dikelola aman melalui cookie{' '}
+              <code className="font-mono">HttpOnly</code> tanpa menyimpan token
+              autentikasi di <code className="font-mono">localStorage</code>.
             </p>
           </section>
 

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Camera, Globe, Mail, MapPin, Share2 } from 'lucide-react';
+import { apiClient } from '../../services/apiClient';
 import { TlsLogo } from '../brand/TlsLogo';
 import { PageContainer } from './PageContainer';
 
@@ -45,6 +46,7 @@ const SOCIAL_PLACEHOLDERS = [
 ];
 
 export function Footer() {
+  const isRestMode = apiClient.isRestMode();
   return (
     <footer className="bg-[#0A0A0C] text-[#FFFFFF] border-t border-white/10 pb-[env(safe-area-inset-bottom,0px)]">
       <div className="tls-accent-rule h-[3px]" aria-hidden="true" />
@@ -114,7 +116,11 @@ export function Footer() {
                   className="w-4 h-4 mt-0.5 shrink-0 text-[#EEFF73]"
                   aria-hidden="true"
                 />
-                <span className="break-all text-white/90">redaksi@thelensa-smada.demo</span>
+                <span className="break-all text-white/90">
+                  {isRestMode
+                    ? 'redaksi@thelensa-smada.sch.id'
+                    : 'redaksi@thelensa-smada.demo'}
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin
@@ -122,8 +128,9 @@ export function Footer() {
                   aria-hidden="true"
                 />
                 <span>
-                  Ruang Redaksi Ekskul Jurnalistik, Gedung Utama SMA Negeri 2
-                  (Alamat Demo)
+                  {isRestMode
+                    ? 'Ruang Redaksi Ekskul Jurnalistik, Gedung Utama SMA Negeri 2'
+                    : 'Ruang Redaksi Ekskul Jurnalistik, Gedung Utama SMA Negeri 2 (Alamat Demo)'}
                 </span>
               </li>
             </ul>
@@ -156,8 +163,9 @@ export function Footer() {
             &copy; 2026 THE LENSA SMADA (TLS). Seluruh hak cipta dilindungi.
           </p>
           <p>
-            Edisi Demonstrasi Frontend — Konten artikel, foto, dan profil tim
-            merupakan materi sampel/demo.
+            {isRestMode
+              ? 'Portal Jurnalisme Resmi Ekstrakurikuler Jurnalistik SMA Negeri 2.'
+              : 'Edisi Demonstrasi Frontend — Konten artikel, foto, dan profil tim merupakan materi sampel/demo.'}
           </p>
         </div>
       </PageContainer>

@@ -1,18 +1,20 @@
 import { Link } from 'react-router-dom';
 import { Archive, ArrowRight } from 'lucide-react';
 import { ROUTES } from '../../data/navigation';
-import { articleService } from '../../services/articleService';
-import type { ArchiveYearSummary } from '../../types/editorial';
+import type { ArchiveYearSummary, Article } from '../../types/editorial';
 import { MaskedTextReveal } from '../motion/MaskedTextReveal';
 import { NumberPopIn } from '../motion/NumberPopIn';
 import { Tilt3D } from '../motion/Tilt3D';
 
 export interface ArchivePreviewSectionProps {
   summary: ArchiveYearSummary[];
+  showcaseArticle?: Article | null;
 }
 
-export function ArchivePreviewSection({ summary }: ArchivePreviewSectionProps) {
-  const showcaseArticle = articleService.getArticles({ sort: 'latest' })[0];
+export function ArchivePreviewSection({
+  summary,
+  showcaseArticle = null,
+}: ArchivePreviewSectionProps) {
 
   return (
     <section

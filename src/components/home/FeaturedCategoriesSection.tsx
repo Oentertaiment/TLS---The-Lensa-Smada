@@ -1,10 +1,13 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { CATEGORIES, MULTIMEDIA_META } from '../../data/categories';
 import { ROUTES } from '../../data/navigation';
-import { articleService } from '../../services/articleService';
-import { multimediaService } from '../../services/multimediaService';
+import type {
+  Article,
+  CategoryMeta,
+  MultimediaItem,
+} from '../../types/editorial';
 import { MaskedTextReveal } from '../motion/MaskedTextReveal';
 
 interface CategoryVisualTile {
@@ -15,35 +18,43 @@ interface CategoryVisualTile {
   imageAlt: string;
 }
 
-function buildCategoryTiles(): CategoryVisualTile[] {
-  const tiles: CategoryVisualTile[] = CATEGORIES.map((cat) => {
-    const firstArticle = articleService.getArticles({
-      categorySlug: cat.slug,
-      sort: 'latest',
-    })[0];
-    return {
-      slug: cat.slug,
-      label: cat.label,
-      path: `/${cat.slug}`,
-      imageUrl: firstArticle?.featuredImage.url ?? '/og-cover.svg',
-      imageAlt: firstArticle?.featuredImage.alt ?? `Ilustrasi rubrik ${cat.label}`,
-    };
-  });
-
-  const firstMedia = multimediaService.getMultimediaItems()[0];
-  tiles.push({
-    slug: 'multimedia',
-    label: MULTIMEDIA_META.label,
-    path: ROUTES.MULTIMEDIA,
-    imageUrl: firstMedia?.thumbnailUrl ?? '/og-cover.svg',
-    imageAlt: firstMedia?.alt ?? 'Galeri Multimedia THE LENSA SMADA',
-  });
-
-  return tiles;
+export interface FeaturedCategoriesSectionProps {
+  categories?: readonly CategoryMeta[];
+  articles?: readonly Article[];
+  multimediaItems?: readonly MultimediaItem[];
 }
 
-export function FeaturedCategoriesSection() {
-  const tiles = buildCategoryTiles();
+export function FeaturedCategoriesSection({
+  categories = CATEGORIES,
+  articles = [],
+  multimediaItems = [],
+}: FeaturedCategoriesSectionProps) {
+  const tiles = useMemo<CategoryVisualTile[]>(() => {
+    const sourceCategories = categories.length > 0 ? categories : CATEGORIES;
+    const mapped: CategoryVisualTile[] = sourceCategories.map((cat) => {
+      const firstArticle = articles.find((a) => a.categorySlug === cat.slug);
+      return {
+        slug: cat.slug,
+        label: cat.label,
+        path: `/${cat.slug}`,
+        imageUrl: firstArticle?.featuredImage.url || '/og-cover.svg',
+        imageAlt:
+          firstArticle?.featuredImage.alt || `Ilustrasi rubrik ${cat.label}`,
+      };
+    });
+
+    const firstMedia = multimediaItems[0];
+    mapped.push({
+      slug: 'multimedia',
+      label: MULTIMEDIA_META.label,
+      path: ROUTES.MULTIMEDIA,
+      imageUrl: firstMedia?.thumbnailUrl || '/og-cover.svg',
+      imageAlt: firstMedia?.alt || 'Galeri Multimedia THE LENSA SMADA',
+    });
+
+    return mapped;
+  }, [categories, articles, multimediaItems]);
+
   const [startIndex, setStartIndex] = useState(0);
 
   const visibleTiles = Array.from({ length: 4 }, (_, offset) =>

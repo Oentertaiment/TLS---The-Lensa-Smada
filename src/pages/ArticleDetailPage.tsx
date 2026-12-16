@@ -1,15 +1,18 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Calendar, Clock, Info, Tag, User } from 'lucide-react';
+import { Calendar, Clock, Eye, Info, Tag, User } from 'lucide-react';
 import { ArticleToolbar } from '../components/articles/ArticleToolbar';
 import { ReadingProgressBar } from '../components/articles/ReadingProgressBar';
 import { RelatedArticles } from '../components/articles/RelatedArticles';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { EmptyState } from '../components/common/EmptyState';
+import { ErrorState } from '../components/common/ErrorState';
+import { LoadingState } from '../components/common/LoadingState';
 import { PageContainer } from '../components/layout/PageContainer';
 import { MaskedTextReveal } from '../components/motion/MaskedTextReveal';
 import { ParallaxImage } from '../components/motion/ParallaxImage';
 import { getArticleDetailPath } from '../data/navigation';
+import { useAsyncData } from '../hooks/useAsyncData';
 import { useBookmarks } from '../hooks/useBookmarks';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useFontScale } from '../hooks/useFontScale';
@@ -127,22 +130,51 @@ export function ArticleDetailPage() {
     canDecrease,
   } = useFontScale();
 
-  const article: Article | null = useMemo(() => {
-    if (slug !== undefined) {
-      return articleService.getArticleBySlug(slug);
+  const {
+    data: detail,
+    isLoading,
+    error,
+    retry,
+    setData,
+  } = useAsyncData(
+    (signal) => articleService.fetchArticleDetail(slug, signal),
+    [slug],
+  );
+
+  const viewedSlugRef = useRef<string | null>(null);
+  const article = detail?.article ?? null;
+  const relatedArticles = detail?.relatedArticles ?? [];
+  const sameCategoryArticles = detail?.sameCategoryArticles ?? [];
+
+  useEffect(() => {
+    const activeSlug = article?.slug;
+    if (!activeSlug || viewedSlugRef.current === activeSlug) {
+      return;
     }
-    return articleService.getFeaturedHeadline();
-  }, [slug]);
+    viewedSlugRef.current = activeSlug;
 
-  const relatedArticles = useMemo(
-    () => (article ? articleService.getRelatedArticles(article, 3) : []),
-    [article],
-  );
+    let cancelled = false;
+    articleService
+      .incrementArticleViews(activeSlug)
+      .then((result) => {
+        if (cancelled || !result) return;
+        setData((prev) =>
+          prev && prev.article.slug === result.slug
+            ? {
+                ...prev,
+                article: { ...prev.article, views: result.views },
+              }
+            : prev,
+        );
+      })
+      .catch(() => {
+        // Non-blocking telemetry
+      });
 
-  const sameCategoryArticles = useMemo(
-    () => (article ? articleService.getSameCategoryArticles(article, 3) : []),
-    [article],
-  );
+    return () => {
+      cancelled = true;
+    };
+  }, [article?.slug, setData]);
 
   const safeOgImage = useMemo(() => {
     if (!article) {
@@ -150,7 +182,7 @@ export function ArticleDetailPage() {
     }
     return article.featuredImage.url.startsWith('data:')
       ? '/og-cover.svg'
-      : article.featuredImage.url;
+      : article.featuredImage.url || '/og-cover.svg';
   }, [article]);
 
   const shareUrl = useMemo(() => {
@@ -193,7 +225,9 @@ export function ArticleDetailPage() {
   useDocumentMeta({
     title: article
       ? `${article.title} — THE LENSA SMADA (TLS)`
-      : 'Artikel Tidak Ditemukan — THE LENSA SMADA (TLS)',
+      : isLoading
+        ? 'Memuat Artikel — THE LENSA SMADA (TLS)'
+        : 'Artikel Tidak Ditemukan — THE LENSA SMADA (TLS)',
     description: article
       ? article.subheadline || article.excerpt
       : 'Artikel yang Anda cari tidak tersedia atau telah dipindahkan di portal THE LENSA SMADA.',
@@ -208,6 +242,29 @@ export function ArticleDetailPage() {
         : '/artikel',
     jsonLd,
   });
+
+  if (isLoading && !detail) {
+    return (
+      <PageContainer className="py-6 sm:py-10 space-y-6">
+        <LoadingState label="Memuat artikel lengkap..." rows={6} />
+      </PageContainer>
+    );
+  }
+
+  if (error) {
+    return (
+      <PageContainer className="py-6 sm:py-10 space-y-6">
+        <Breadcrumb
+          items={[{ label: 'Berita', path: '/berita' }, { label: 'Artikel' }]}
+        />
+        <ErrorState
+          title="Gagal Memuat Artikel"
+          message={error}
+          onRetry={retry}
+        />
+      </PageContainer>
+    );
+  }
 
   if (!article) {
     return (
@@ -329,6 +386,14 @@ export function ArticleDetailPage() {
                 />
                 <span>{formatReadingTime(article.readingTimeMinutes)}</span>
               </span>
+
+              <span className="inline-flex items-center gap-1.5">
+                <Eye
+                  className="w-4 h-4 text-[#5D2BFF] dark:text-[#EEFF73]"
+                  aria-hidden="true"
+                />
+                <span>{article.views.toLocaleString('id-ID')} dibaca</span>
+              </span>
             </div>
           </header>
 
@@ -411,8 +476,8 @@ export function ArticleDetailPage() {
                   Catatan Sampel/Demo:
                 </strong>{' '}
                 Artikel, nama penulis, kutipan, dan ilustrasi di halaman ini
-                adalah materi demonstrasi editorial untuk kebutuhan uji coba
-                portal THE LENSA SMADA (TLS).
+                adalah materi sampel awal yang tersimpan pada basis data portal
+                THE LENSA SMADA (TLS).
               </p>
             </aside>
           )}
