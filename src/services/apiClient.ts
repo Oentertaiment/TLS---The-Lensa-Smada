@@ -82,10 +82,22 @@ const resolvedBaseUrl =
     ? envBaseUrl.replace(/\/+$/, '')
     : 'http://localhost:4000/api/v1';
 
+const rawTimeoutMs =
+  typeof import.meta !== 'undefined' &&
+  import.meta.env &&
+  typeof import.meta.env.VITE_API_TIMEOUT_MS === 'string'
+    ? Number.parseInt(import.meta.env.VITE_API_TIMEOUT_MS.trim(), 10)
+    : Number.NaN;
+
+const resolvedTimeoutMs =
+  Number.isFinite(rawTimeoutMs) && rawTimeoutMs >= 3000 && rawTimeoutMs <= 120000
+    ? rawTimeoutMs
+    : 30_000;
+
 export const API_CLIENT_CONFIG: ApiClientConfig = {
   mode: resolvedMode,
   baseUrl: resolvedBaseUrl,
-  timeoutMs: 8000,
+  timeoutMs: resolvedTimeoutMs,
 };
 
 export function isRestApiMode(): boolean {

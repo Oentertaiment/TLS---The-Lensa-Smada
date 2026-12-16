@@ -2,6 +2,7 @@ import {
   DeleteObjectCommand,
   HeadBucketCommand,
   HeadObjectCommand,
+  ListObjectsV2Command,
   PutObjectCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
@@ -153,7 +154,46 @@ export function createS3StorageClient(env: AppEnv): ObjectStorageClient {
           latencyMs: Date.now() - started,
           bucket,
         };
-      } catch (err) {
+      } catch (err: unknown) {
+        const statusCode =
+          typeof err === 'object' &&
+          err !== null &&
+          '$metadata' in err &&
+          typeof (err as { $metadata?: { httpStatusCode?: number } }).$metadata
+            ?.httpStatusCode === 'number'
+            ? (err as { $metadata: { httpStatusCode: number } }).$metadata
+                .httpStatusCode
+            : undefined;
+        const errName =
+          err instanceof Error ? err.name : '';
+
+        if (
+          statusCode === 405 ||
+          statusCode === 501 ||
+          errName === 'NotImplemented'
+        ) {
+          try {
+            await client.send(
+              new ListObjectsV2Command({ Bucket: bucket, MaxKeys: 1 }),
+            );
+            return {
+              ok: true,
+              latencyMs: Date.now() - started,
+              bucket,
+            };
+          } catch (fallbackErr: unknown) {
+            return {
+              ok: false,
+              latencyMs: Date.now() - started,
+              bucket,
+              error:
+                fallbackErr instanceof Error
+                  ? fallbackErr.message
+                  : 'Object storage connection error',
+            };
+          }
+        }
+
         return {
           ok: false,
           latencyMs: Date.now() - started,

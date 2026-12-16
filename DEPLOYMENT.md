@@ -8,10 +8,35 @@ Dokumen ini memandu langkah demi langkah untuk menayangkan portal berita **THE L
 
 | Komponen | Rekomendasi Layanan | Konfigurasi di Repo |
 | :--- | :--- | :--- |
-| **Database PostgreSQL 16** | Neon / Supabase Postgres | `backend/prisma/schema.prisma` |
-| **Object Storage (S3)** | Cloudflare R2 (zero egress fee) | Bucket publik + kebijakan CORS `PUT` |
-| **Backend REST API** | Railway / Render / Fly.io / VPS Docker | `backend/Dockerfile` |
-| **Frontend SPA** | Vercel / Cloudflare Pages | `vercel.json` & `public/_redirects` |
+| **Database PostgreSQL 16** | Supabase Postgres (Gratis) / Neon | `backend/prisma/schema.prisma` |
+| **Object Storage (S3)** | Supabase Storage S3 (Gratis, tanpa kartu kredit) / Cloudflare R2 | Bucket publik `tls-media` |
+| **Backend REST API** | Render Free Web Service (tanpa kartu kredit) / Railway / Fly.io | `backend/Dockerfile` |
+| **Frontend SPA** | Vercel Hobby (Gratis) / Cloudflare Pages | `vercel.json` & `public/_redirects` |
+
+---
+
+## Panduan Cepat Stack 100% Gratis (Tanpa Kartu Kredit)
+
+Jika Anda deploy memakai **GitHub + Supabase (Postgres & Storage S3) + Render Free + Vercel Free** (tanpa custom domain terlebih dahulu):
+
+1. **Supabase PostgreSQL (Wajib Session Pooler IPv4 untuk Render):**
+   - Di Supabase Dashboard → klik **Connect** → pilih **Session Pooler** (port `5432`, host `aws-0-<region>.pooler.supabase.com`). Connection string ini kompatibel IPv4 (untuk Render) sekaligus mendukung `prisma migrate deploy` tanpa error prepared statement.
+2. **Supabase Storage S3 (`tls-media`):**
+   - Buat bucket publik bernama `tls-media` di **Storage → New bucket** (centang **Public bucket**).
+   - Buka **Project Settings → Storage → S3 Access Keys** → buat access key baru, lalu gunakan nilai berikut di Render:
+     - `S3_ENDPOINT=https://<project-ref>.storage.supabase.co/storage/v1/s3`
+     - `S3_REGION=<region-project-supabase>` (mis. `ap-southeast-1`)
+     - `S3_BUCKET=tls-media`
+     - `S3_FORCE_PATH_STYLE=true` (**wajib `true`** untuk Supabase S3)
+     - `S3_PUBLIC_BASE_URL=https://<project-ref>.supabase.co/storage/v1/object/public/tls-media`
+3. **Render Free Web Service:**
+   - **Root Directory:** `backend` • **Runtime:** `Docker` • **Instance Type:** `Free` • **Health Check Path:** `/api/v1/health`.
+4. **Vercel Same-Origin Proxy (`/api/v1/*`) agar Cookie `HttpOnly` Tetap First-Party:**
+   - Tambahkan rewrite proxy di `vercel.json` **sebelum** catch-all SPA `/(.*) -> /index.html`:
+     - `/api/v1/:path*` → `https://<service-anda>.onrender.com/api/v1/:path*`
+     - `/sitemap.xml` → `https://<service-anda>.onrender.com/api/v1/sitemap.xml`
+   - Di Vercel Environment Variables set: `VITE_API_MODE=rest` dan `VITE_API_BASE_URL=/api/v1`.
+   - Di Render set `CORS_ALLOWED_ORIGINS=https://<app-anda>.vercel.app` dan `SITE_PUBLIC_URL=https://<app-anda>.vercel.app`.
 
 ---
 
