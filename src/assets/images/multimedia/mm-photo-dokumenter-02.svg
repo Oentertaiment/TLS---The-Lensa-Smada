@@ -1,0 +1,30 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto dokumentasi sampel: Ruang Arsip Majalah Cetak dan Kliping Pelajar">
+  <rect width="1200" height="800" fill="#EFEFEA"/>
+  <rect x="44" y="44" width="1112" height="712" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="2"/>
+  <rect x="76" y="76" width="1048" height="530" fill="#43131D"/>
+  <!-- Stacked archive folders & clippings -->
+  <rect x="160" y="148" width="260" height="340" fill="#F7F7F5" stroke="#C5A15B" stroke-width="3"/>
+  <rect x="188" y="176" width="90" height="24" fill="#641E2B"/>
+  <text x="233" y="193" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">2024</text>
+  <rect x="188" y="220" width="204" height="12" fill="#202124"/>
+  <rect x="188" y="246" width="180" height="10" fill="#777777"/>
+  <rect x="188" y="268" width="194" height="10" fill="#777777"/>
+  <rect x="470" y="148" width="260" height="340" fill="#FFFFFF" stroke="#C5A15B" stroke-width="3"/>
+  <rect x="498" y="176" width="90" height="24" fill="#641E2B"/>
+  <text x="543" y="193" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">2025</text>
+  <rect x="498" y="220" width="204" height="12" fill="#202124"/>
+  <rect x="498" y="246" width="180" height="10" fill="#777777"/>
+  <rect x="498" y="268" width="194" height="10" fill="#777777"/>
+  <rect x="780" y="148" width="260" height="340" fill="#202124" stroke="#C5A15B" stroke-width="3"/>
+  <rect x="808" y="176" width="90" height="24" fill="#C5A15B"/>
+  <text x="853" y="193" text-anchor="middle" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">2026</text>
+  <rect x="808" y="220" width="204" height="12" fill="#FFFFFF"/>
+  <rect x="808" y="246" width="180" height="10" fill="#F7F7F5" opacity="0.7"/>
+  <rect x="808" y="268" width="194" height="10" fill="#F7F7F5" opacity="0.7"/>
+  <text x="600" y="556" text-anchor="middle" fill="#C5A15B" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700">Digitalisasi Kliping &amp; Majalah Dinding Sekolah</text>
+  <!-- Footer -->
+  <rect x="76" y="626" width="190" height="32" fill="#202124"/>
+  <text x="171" y="647" text-anchor="middle" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">FOTO • DOKUMENTER</text>
+  <text x="290" y="648" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700">Koleksi Arsip Cetak Ekstrakurikuler (Ilustrasi Sampel)</text>
+  <text x="290" y="684" fill="#595959" font-family="Arial, Helvetica, sans-serif" font-size="15">Dokumentasi Tim Fotografi THE LENSA SMADA • Materi Demo</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto dokumentasi sampel: Wawancara Khusus Reporter TLS dengan Pengurus Perpustakaan">
+  <rect width="1200" height="800" fill="#EFEFEA"/>
+  <rect x="44" y="44" width="1112" height="712" fill="#FFFFFF" stroke="#202124" stroke-width="2"/>
+  <rect x="76" y="76" width="1048" height="530" fill="#F7F7F5" stroke="#D8D8D2" stroke-width="2"/>
+  <!-- Interview scene: two silhouettes + press microphone -->
+  <rect x="150" y="136" width="900" height="360" fill="#43131D"/>
+  <circle cx="380" cy="276" r="46" fill="#C5A15B"/>
+  <path d="M310 436 C310 364 344 338 380 338 C416 338 450 364 450 436 Z" fill="#641E2B" stroke="#C5A15B" stroke-width="2"/>
+  <circle cx="820" cy="276" r="46" fill="#EFEFEA"/>
+  <path d="M750 436 C750 364 784 338 820 338 C856 338 890 364 890 436 Z" fill="#202124" stroke="#FFFFFF" stroke-width="2"/>
+  <!-- Table & microphone -->
+  <rect x="260" y="436" width="680" height="24" fill="#C5A15B"/>
+  <rect x="592" y="340" width="16" height="96" fill="#FFFFFF"/>
+  <rect x="580" y="312" width="40" height="36" rx="8" fill="#641E2B" stroke="#C5A15B" stroke-width="2"/>
+  <text x="600" y="554" text-anchor="middle" fill="#641E2B" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700">Sesi Wawancara Liputan Khusus Redaksi TLS</text>
+  <!-- Footer -->
+  <rect x="76" y="626" width="210" height="32" fill="#641E2B"/>
+  <text x="181" y="647" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">FOTO • LIPUTAN KHUSUS</text>
+  <text x="310" y="648" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700">Dialog Fasilitas Literasi Bersama Narasumber (Ilustrasi Sampel)</text>
+  <text x="310" y="684" fill="#595959" font-family="Arial, Helvetica, sans-serif" font-size="15">Dokumentasi Tim Fotografi THE LENSA SMADA • Materi Demo</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi editorial rubrik Kegiatan Sekolah: Gerakan Sekolah Bersih dan Kebun Edukasi">
+  <rect width="1200" height="675" fill="#F7F7F5"/>
+  <rect x="48" y="48" width="1104" height="579" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="2"/>
+  <rect x="48" y="48" width="1104" height="12" fill="#641E2B"/>
+  <!-- Geometric greenhouse / eco pavilion illustration using TLS palette -->
+  <rect x="96" y="108" width="520" height="459" fill="#EFEFEA" stroke="#D8D8D2" stroke-width="2"/>
+  <polygon points="356,154 148,290 564,290" fill="#641E2B"/>
+  <polygon points="356,184 202,282 510,282" fill="#C5A15B" opacity="0.35"/>
+  <rect x="176" y="290" width="360" height="210" fill="#FFFFFF" stroke="#202124" stroke-width="2"/>
+  <line x1="296" y1="290" x2="296" y2="500" stroke="#D8D8D2" stroke-width="2"/>
+  <line x1="416" y1="290" x2="416" y2="500" stroke="#D8D8D2" stroke-width="2"/>
+  <!-- Stylized botanical leaf geometry in gold & maroon -->
+  <path d="M236 470 C236 390 278 352 296 340 C296 410 272 456 236 470 Z" fill="#641E2B"/>
+  <path d="M356 470 C356 380 398 340 416 328 C416 400 392 452 356 470 Z" fill="#C5A15B"/>
+  <path d="M476 470 C476 400 442 362 424 352 C424 416 446 456 476 470 Z" fill="#43131D"/>
+  <rect x="148" y="500" width="416" height="20" fill="#202124"/>
+  <!-- Right editorial summary -->
+  <rect x="656" y="108" width="448" height="459" fill="#FFFFFF"/>
+  <rect x="656" y="108" width="180" height="32" fill="#641E2B"/>
+  <text x="746" y="129" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5">KEGIATAN SEKOLAH</text>
+  <text x="656" y="204" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">Aksi Hijau &amp;</text>
+  <text x="656" y="246" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">Kebun Edukasi</text>
+  <line x1="656" y1="274" x2="1080" y2="274" stroke="#C5A15B" stroke-width="3"/>
+  <rect x="656" y="304" width="420" height="12" fill="#595959"/>
+  <rect x="656" y="328" width="380" height="12" fill="#777777"/>
+  <rect x="656" y="352" width="400" height="12" fill="#777777"/>
+  <rect x="656" y="410" width="204" height="110" fill="#F7F7F5" stroke="#D8D8D2" stroke-width="1.5"/>
+  <text x="680" y="454" fill="#641E2B" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700">12</text>
+  <text x="680" y="486" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">Kelas Terlibat</text>
+  <rect x="880" y="410" width="204" height="110" fill="#F7F7F5" stroke="#D8D8D2" stroke-width="1.5"/>
+  <text x="904" y="454" fill="#641E2B" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700">3 Pilar</text>
+  <text x="904" y="486" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">Pilah, Tanam, Rawat</text>
+  <text x="656" y="556" fill="#595959" font-family="Arial, Helvetica, sans-serif" font-size="13">Dokumentasi Ilustrasi TLS • Materi Sampel/Demo</text>
+</svg>

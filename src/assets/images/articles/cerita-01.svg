@@ -1,0 +1,34 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi editorial rubrik Cerita Siswa: Gerbang Pagi Sekolah dan Perjalanan Pelajar">
+  <rect width="1200" height="675" fill="#F7F7F5"/>
+  <rect x="48" y="48" width="1104" height="579" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="2"/>
+  <!-- Warm morning geometric sky & school gate -->
+  <rect x="84" y="84" width="660" height="507" fill="#EFEFEA"/>
+  <circle cx="584" cy="196" r="68" fill="#C5A15B"/>
+  <circle cx="584" cy="196" r="46" fill="#FFFFFF" opacity="0.5"/>
+  <!-- Architectural school gate & corridor -->
+  <rect x="136" y="256" width="120" height="270" fill="#641E2B"/>
+  <rect x="504" y="256" width="120" height="270" fill="#641E2B"/>
+  <rect x="116" y="232" width="528" height="36" fill="#43131D"/>
+  <rect x="256" y="268" width="248" height="28" fill="#C5A15B"/>
+  <text x="380" y="287" text-anchor="middle" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="2">SMA NEGERI 2</text>
+  <!-- Courtyard perspective path -->
+  <polygon points="310,526 450,526 540,591 220,591" fill="#202124"/>
+  <rect x="84" y="526" width="660" height="65" fill="#43131D" opacity="0.14"/>
+  <!-- Stylized student silhouettes -->
+  <circle cx="348" cy="402" r="16" fill="#202124"/>
+  <rect x="334" y="422" width="28" height="72" fill="#202124"/>
+  <circle cx="412" cy="408" r="15" fill="#641E2B"/>
+  <rect x="399" y="426" width="26" height="68" fill="#641E2B"/>
+  <!-- Right editorial feature text block -->
+  <rect x="780" y="84" width="336" height="507" fill="#641E2B"/>
+  <rect x="812" y="120" width="150" height="28" fill="#C5A15B"/>
+  <text x="887" y="139" text-anchor="middle" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">CERITA SISWA</text>
+  <text x="812" y="206" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">Catatan Pagi</text>
+  <text x="812" y="248" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">di Koridor</text>
+  <text x="812" y="290" fill="#C5A15B" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">Sekolah</text>
+  <line x1="812" y1="322" x2="1084" y2="322" stroke="#C5A15B" stroke-width="2"/>
+  <rect x="812" y="354" width="272" height="10" fill="#F7F7F5" opacity="0.85"/>
+  <rect x="812" y="378" width="230" height="10" fill="#F7F7F5" opacity="0.65"/>
+  <rect x="812" y="402" width="250" height="10" fill="#F7F7F5" opacity="0.65"/>
+  <text x="812" y="544" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">THE LENSA SMADA • SAMPEL</text>
+</svg>

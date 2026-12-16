@@ -1,0 +1,43 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi editorial rubrik Prestasi: Tim Robotika dan Inovasi Otomasi Sekolah">
+  <rect width="1200" height="675" fill="#F7F7F5"/>
+  <rect x="48" y="48" width="1104" height="579" fill="#FFFFFF" stroke="#202124" stroke-width="2"/>
+  <!-- Technical blueprint grid background on left -->
+  <rect x="84" y="84" width="580" height="507" fill="#202124"/>
+  <line x1="84" y1="168" x2="664" y2="168" stroke="#595959" stroke-width="1"/>
+  <line x1="84" y1="252" x2="664" y2="252" stroke="#595959" stroke-width="1"/>
+  <line x1="84" y1="336" x2="664" y2="336" stroke="#595959" stroke-width="1"/>
+  <line x1="84" y1="420" x2="664" y2="420" stroke="#595959" stroke-width="1"/>
+  <line x1="84" y1="504" x2="664" y2="504" stroke="#595959" stroke-width="1"/>
+  <line x1="200" y1="84" x2="200" y2="591" stroke="#595959" stroke-width="1"/>
+  <line x1="316" y1="84" x2="316" y2="591" stroke="#595959" stroke-width="1"/>
+  <line x1="432" y1="84" x2="432" y2="591" stroke="#595959" stroke-width="1"/>
+  <line x1="548" y1="84" x2="548" y2="591" stroke="#595959" stroke-width="1"/>
+  <!-- Circuit board & robotic sensor illustration -->
+  <rect x="234" y="216" width="280" height="240" fill="#43131D" stroke="#C5A15B" stroke-width="4"/>
+  <rect x="278" y="260" width="192" height="152" fill="#641E2B" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="374" cy="336" r="46" fill="#202124" stroke="#C5A15B" stroke-width="4"/>
+  <circle cx="374" cy="336" r="18" fill="#C5A15B"/>
+  <!-- Circuit traces -->
+  <path d="M234 276 H156 V210" stroke="#C5A15B" stroke-width="4"/>
+  <circle cx="156" cy="210" r="8" fill="#FFFFFF"/>
+  <path d="M234 396 H156 V470" stroke="#C5A15B" stroke-width="4"/>
+  <circle cx="156" cy="470" r="8" fill="#FFFFFF"/>
+  <path d="M514 276 H592 V210" stroke="#C5A15B" stroke-width="4"/>
+  <circle cx="592" cy="210" r="8" fill="#FFFFFF"/>
+  <path d="M514 396 H592 V470" stroke="#C5A15B" stroke-width="4"/>
+  <circle cx="592" cy="470" r="8" fill="#FFFFFF"/>
+  <!-- Right editorial panel -->
+  <rect x="704" y="84" width="412" height="507" fill="#F7F7F5" stroke="#D8D8D2" stroke-width="1.5"/>
+  <rect x="736" y="120" width="144" height="28" fill="#641E2B"/>
+  <text x="808" y="139" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="2">PRESTASI</text>
+  <text x="736" y="204" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700">Inovasi Robotika</text>
+  <text x="736" y="244" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700">&amp; Sensor Otomasi</text>
+  <line x1="736" y1="274" x2="1084" y2="274" stroke="#C5A15B" stroke-width="3"/>
+  <rect x="736" y="304" width="348" height="12" fill="#595959"/>
+  <rect x="736" y="328" width="310" height="12" fill="#777777"/>
+  <rect x="736" y="352" width="330" height="12" fill="#777777"/>
+  <rect x="736" y="424" width="348" height="126" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="1.5"/>
+  <text x="760" y="466" fill="#641E2B" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">KOMPETISI TEKNOLOGI PELAJAR</text>
+  <text x="760" y="498" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700">Purwarupa Pemantau Air</text>
+  <text x="760" y="528" fill="#595959" font-family="Arial, Helvetica, sans-serif" font-size="13">THE LENSA SMADA • Materi Sampel</text>
+</svg>

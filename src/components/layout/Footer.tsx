@@ -1,0 +1,166 @@
+import { Link } from 'react-router-dom';
+import { Camera, Globe, Mail, MapPin, Share2 } from 'lucide-react';
+import { TlsLogo } from '../brand/TlsLogo';
+import { PageContainer } from './PageContainer';
+
+const CATEGORY_LINKS = [
+  { label: 'Homepage', path: '/' },
+  { label: 'Berita', path: '/berita' },
+  { label: 'Kegiatan Sekolah', path: '/kegiatan-sekolah' },
+  { label: 'Prestasi', path: '/prestasi' },
+  { label: 'Cerita Siswa', path: '/cerita-siswa' },
+  { label: 'Opini', path: '/opini' },
+  { label: 'Multimedia', path: '/multimedia' },
+  { label: 'Arsip Digital', path: '/arsip' },
+];
+
+const EDITORIAL_LINKS = [
+  { label: 'Tentang Kami', path: '/tentang-kami' },
+  { label: 'Tim Redaksi', path: '/tim-redaksi' },
+  { label: 'Kontak', path: '/kontak' },
+  { label: 'Kebijakan Privasi', path: '/kebijakan-privasi' },
+  { label: 'Pedoman Redaksi', path: '/pedoman-redaksi' },
+  { label: 'Login', path: '/login' },
+];
+
+const SOCIAL_PLACEHOLDERS = [
+  {
+    label: 'Instagram THE LENSA SMADA (Placeholder Demo)',
+    shortLabel: 'IG',
+    href: '#kanal-instagram',
+    icon: Camera,
+  },
+  {
+    label: 'Portal Web THE LENSA SMADA (Placeholder Demo)',
+    shortLabel: 'WEB',
+    href: '#kanal-portal',
+    icon: Globe,
+  },
+  {
+    label: 'Kanal Bagikan THE LENSA SMADA (Placeholder Demo)',
+    shortLabel: 'SHARE',
+    href: '#kanal-bagikan',
+    icon: Share2,
+  },
+];
+
+export function Footer() {
+  return (
+    <footer className="bg-[#0A0A0C] text-[#FFFFFF] border-t border-white/10 pb-[env(safe-area-inset-bottom,0px)]">
+      <div className="tls-accent-rule h-[3px]" aria-hidden="true" />
+      <PageContainer className="py-10 sm:py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="space-y-4">
+            <Link
+              to="/"
+              aria-label="THE LENSA SMADA — Homepage"
+              className="inline-block"
+            >
+              <TlsLogo variant="dark" size="md" showTagline />
+            </Link>
+            <p className="text-xs font-extrabold uppercase tracking-wider text-[#EEFF73]">
+              Official Student Journalism Media.
+            </p>
+            <p className="text-sm leading-relaxed text-[#A1A1AA]">
+              Portal jurnalisme dan berita sekolah yang dikelola secara
+              profesional oleh ekstrakurikuler jurnalistik SMA Negeri 2 untuk
+              siswa, guru, orang tua, alumni, dan masyarakat luas.
+            </p>
+          </div>
+
+          <nav aria-label="Navigasi Footer Rubrik" className="space-y-3">
+            <h2 className="font-sans text-xs font-extrabold uppercase tracking-widest text-[#EEFF73] border-b border-white/15 pb-2">
+              Rubrik Utama
+            </h2>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+              {CATEGORY_LINKS.map((item) => (
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    className="text-white/90 hover:text-[#EEFF73] transition-colors inline-block py-0.5"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Navigasi Footer Redaksi" className="space-y-3">
+            <h2 className="font-sans text-xs font-extrabold uppercase tracking-widest text-[#EEFF73] border-b border-white/15 pb-2">
+              Redaksi &amp; Kebijakan
+            </h2>
+            <ul className="space-y-2 text-sm">
+              {EDITORIAL_LINKS.map((item) => (
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    className="text-white/90 hover:text-[#EEFF73] transition-colors inline-block py-0.5"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="space-y-3">
+            <h2 className="font-sans text-xs font-extrabold uppercase tracking-widest text-[#EEFF73] border-b border-white/15 pb-2">
+              Kontak Redaksi
+            </h2>
+            <ul className="space-y-2.5 text-sm text-[#A1A1AA]">
+              <li className="flex items-start gap-2.5">
+                <Mail
+                  className="w-4 h-4 mt-0.5 shrink-0 text-[#EEFF73]"
+                  aria-hidden="true"
+                />
+                <span className="break-all text-white/90">redaksi@thelensa-smada.demo</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin
+                  className="w-4 h-4 mt-0.5 shrink-0 text-[#5D2BFF]"
+                  aria-hidden="true"
+                />
+                <span>
+                  Ruang Redaksi Ekskul Jurnalistik, Gedung Utama SMA Negeri 2
+                  (Alamat Demo)
+                </span>
+              </li>
+            </ul>
+
+            <div className="pt-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#A1A1AA] mb-2">
+                Kanal Resmi
+              </p>
+              <div className="flex items-center gap-2">
+                {SOCIAL_PLACEHOLDERS.map((social) => {
+                  const Icon = social.icon;
+                  return (
+                    <a
+                      key={social.href}
+                      href={social.href}
+                      aria-label={social.label}
+                      className="tls-pressable cursor-pointer w-10 h-10 inline-flex items-center justify-center border border-white/20 hover:border-[#EEFF73] bg-[#141418] hover:bg-[#EEFF73] text-[#FFFFFF] hover:text-[#0A0A0C] rounded-full transition-all"
+                    >
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[#A1A1AA]">
+          <p>
+            &copy; 2026 THE LENSA SMADA (TLS). Seluruh hak cipta dilindungi.
+          </p>
+          <p>
+            Edisi Demonstrasi Frontend — Konten artikel, foto, dan profil tim
+            merupakan materi sampel/demo.
+          </p>
+        </div>
+      </PageContainer>
+    </footer>
+  );
+}

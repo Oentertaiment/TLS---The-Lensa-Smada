@@ -1,0 +1,51 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi editorial rubrik Berita: Forum Koordinasi Komite dan Orang Tua Siswa">
+  <rect width="1200" height="675" fill="#EFEFEA"/>
+  <rect x="60" y="52" width="1080" height="571" fill="#FFFFFF" stroke="#202124" stroke-width="2"/>
+  <rect x="60" y="52" width="380" height="571" fill="#641E2B"/>
+  <rect x="440" y="52" width="6" height="571" fill="#C5A15B"/>
+  <!-- Left maroon column -->
+  <rect x="96" y="96" width="120" height="30" fill="#43131D" stroke="#C5A15B" stroke-width="1"/>
+  <text x="156" y="116" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="2">BERITA</text>
+  <text x="96" y="182" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">Forum</text>
+  <text x="96" y="224" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">Sekolah</text>
+  <text x="96" y="266" fill="#C5A15B" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">&amp; Komite</text>
+  <line x1="96" y1="296" x2="380" y2="296" stroke="#C5A15B" stroke-width="2"/>
+  <text x="96" y="336" fill="#F7F7F5" font-family="Arial, Helvetica, sans-serif" font-size="16">Sinergi kalender akademik,</text>
+  <text x="96" y="362" fill="#F7F7F5" font-family="Arial, Helvetica, sans-serif" font-size="16">keselamatan lingkungan,</text>
+  <text x="96" y="388" fill="#F7F7F5" font-family="Arial, Helvetica, sans-serif" font-size="16">dan program pembinaan.</text>
+  <rect x="96" y="520" width="280" height="60" fill="#43131D"/>
+  <text x="116" y="556" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">TLS • EDISI SAMPEL</text>
+  <!-- Right auditorium seating & podium diagram -->
+  <rect x="496" y="100" width="592" height="330" fill="#F7F7F5" stroke="#D8D8D2" stroke-width="1.5"/>
+  <!-- Stage & podium -->
+  <rect x="650" y="136" width="284" height="24" fill="#202124"/>
+  <rect x="752" y="160" width="80" height="90" fill="#641E2B"/>
+  <rect x="742" y="152" width="100" height="12" fill="#C5A15B"/>
+  <circle cx="792" cy="128" r="18" fill="#43131D"/>
+  <!-- Three dialogue tables -->
+  <rect x="546" y="290" width="140" height="96" fill="#FFFFFF" stroke="#641E2B" stroke-width="2"/>
+  <circle cx="586" cy="272" r="14" fill="#595959"/>
+  <circle cx="646" cy="272" r="14" fill="#777777"/>
+  <rect x="722" y="290" width="140" height="96" fill="#FFFFFF" stroke="#641E2B" stroke-width="2"/>
+  <circle cx="762" cy="272" r="14" fill="#202124"/>
+  <circle cx="822" cy="272" r="14" fill="#595959"/>
+  <rect x="898" y="290" width="140" height="96" fill="#FFFFFF" stroke="#641E2B" stroke-width="2"/>
+  <circle cx="938" cy="272" r="14" fill="#777777"/>
+  <circle cx="998" cy="272" r="14" fill="#202124"/>
+  <!-- Bottom summary cards -->
+  <rect x="496" y="458" width="184" height="122" fill="#EFEFEA" stroke="#D8D8D2" stroke-width="1.5"/>
+  <rect x="516" y="480" width="44" height="6" fill="#641E2B"/>
+  <text x="516" y="514" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700">Akademik</text>
+  <rect x="516" y="532" width="136" height="8" fill="#777777"/>
+  <rect x="516" y="548" width="104" height="8" fill="#777777"/>
+  <rect x="700" y="458" width="184" height="122" fill="#EFEFEA" stroke="#D8D8D2" stroke-width="1.5"/>
+  <rect x="720" y="480" width="44" height="6" fill="#C5A15B"/>
+  <text x="720" y="514" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700">Kesiswaan</text>
+  <rect x="720" y="532" width="136" height="8" fill="#777777"/>
+  <rect x="720" y="548" width="112" height="8" fill="#777777"/>
+  <rect x="904" y="458" width="184" height="122" fill="#EFEFEA" stroke="#D8D8D2" stroke-width="1.5"/>
+  <rect x="924" y="480" width="44" height="6" fill="#202124"/>
+  <text x="924" y="514" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700">Lingkungan</text>
+  <rect x="924" y="532" width="136" height="8" fill="#777777"/>
+  <rect x="924" y="548" width="96" height="8" fill="#777777"/>
+</svg>

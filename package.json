@@ -1,0 +1,34 @@
+{
+  "name": "the-lensa-smada",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "test:e2e": "node e2e/run-e2e.mjs",
+    "test:e2e:smoke": "node e2e/run-e2e.mjs --smoke",
+    "test:e2e:tier1": "node e2e/run-e2e.mjs --tier=1",
+    "test:e2e:tier5": "node e2e/run-e2e.mjs --tier=5",
+    "test:e2e:build": "npm run build && node e2e/run-e2e.mjs",
+    "test:e2e:dev": "node e2e/run-e2e.mjs --mode=dev"
+  },
+  "dependencies": {
+    "lucide-react": "^1.81.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "playwright-core": "^1.65.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

@@ -1,0 +1,35 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi editorial rubrik Kegiatan Sekolah: Musyawarah Kerja OSIS dan MPK">
+  <rect width="1200" height="675" fill="#F7F7F5"/>
+  <rect x="52" y="52" width="1096" height="571" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="2"/>
+  <rect x="52" y="52" width="1096" height="14" fill="#641E2B"/>
+  <!-- Round table conference motif -->
+  <circle cx="380" cy="338" r="176" fill="#EFEFEA" stroke="#D8D8D2" stroke-width="2"/>
+  <circle cx="380" cy="338" r="108" fill="#641E2B"/>
+  <circle cx="380" cy="338" r="64" fill="#43131D" stroke="#C5A15B" stroke-width="3"/>
+  <text x="380" y="334" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700">FORUM</text>
+  <text x="380" y="358" text-anchor="middle" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">OSIS / MPK</text>
+  <!-- Seats around table -->
+  <circle cx="380" cy="142" r="20" fill="#202124"/>
+  <circle cx="518" cy="200" r="20" fill="#595959"/>
+  <circle cx="576" cy="338" r="20" fill="#202124"/>
+  <circle cx="518" cy="476" r="20" fill="#595959"/>
+  <circle cx="380" cy="534" r="20" fill="#202124"/>
+  <circle cx="242" cy="476" r="20" fill="#595959"/>
+  <circle cx="184" cy="338" r="20" fill="#202124"/>
+  <circle cx="242" cy="200" r="20" fill="#595959"/>
+  <!-- Right agenda panel -->
+  <rect x="652" y="108" width="444" height="458" fill="#F7F7F5" stroke="#D8D8D2" stroke-width="2"/>
+  <rect x="652" y="108" width="444" height="56" fill="#202124"/>
+  <text x="680" y="143" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="2">KEGIATAN SEKOLAH</text>
+  <text x="680" y="210" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700">Rencana Kerja Tahunan</text>
+  <text x="680" y="244" fill="#595959" font-family="Arial, Helvetica, sans-serif" font-size="16">Musyawarah Perwakilan Organisasi</text>
+  <line x1="680" y1="272" x2="1068" y2="272" stroke="#C5A15B" stroke-width="2"/>
+  <rect x="680" y="300" width="24" height="24" fill="#641E2B"/>
+  <rect x="720" y="306" width="320" height="12" fill="#202124"/>
+  <rect x="680" y="352" width="24" height="24" fill="#641E2B"/>
+  <rect x="720" y="358" width="280" height="12" fill="#202124"/>
+  <rect x="680" y="404" width="24" height="24" fill="#641E2B"/>
+  <rect x="720" y="410" width="300" height="12" fill="#202124"/>
+  <rect x="680" y="484" width="388" height="52" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="1.5"/>
+  <text x="874" y="516" text-anchor="middle" fill="#641E2B" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">THE LENSA SMADA • LIPUTAN SAMPEL</text>
+</svg>

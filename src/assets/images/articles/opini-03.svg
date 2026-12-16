@@ -1,0 +1,33 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi editorial rubrik Opini: Suara Pelajar, Etika Diskusi, dan Keseimbangan Argumen">
+  <rect width="1200" height="675" fill="#F7F7F5"/>
+  <rect x="48" y="48" width="1104" height="579" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="2"/>
+  <rect x="48" y="48" width="1104" height="14" fill="#641E2B"/>
+  <!-- Geometric megaphone + balanced scales -->
+  <rect x="96" y="104" width="520" height="476" fill="#EFEFEA" stroke="#D8D8D2" stroke-width="1.5"/>
+  <!-- Scales of fair argument -->
+  <rect x="348" y="180" width="16" height="250" fill="#202124"/>
+  <rect x="256" y="430" width="200" height="20" fill="#43131D"/>
+  <line x1="206" y1="210" x2="506" y2="210" stroke="#641E2B" stroke-width="8"/>
+  <circle cx="356" cy="180" r="18" fill="#C5A15B"/>
+  <!-- Left pan -->
+  <line x1="216" y1="210" x2="176" y2="310" stroke="#595959" stroke-width="2"/>
+  <line x1="216" y1="210" x2="256" y2="310" stroke="#595959" stroke-width="2"/>
+  <path d="M160 310 H272 L254 342 H178 Z" fill="#641E2B"/>
+  <!-- Right pan -->
+  <line x1="496" y1="210" x2="456" y2="310" stroke="#595959" stroke-width="2"/>
+  <line x1="496" y1="210" x2="536" y2="310" stroke="#595959" stroke-width="2"/>
+  <path d="M440 310 H552 L534 342 H458 Z" fill="#C5A15B"/>
+  <text x="356" y="510" text-anchor="middle" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700">Etika Diskusi &amp; Keberimbangan</text>
+  <!-- Right editorial card -->
+  <rect x="652" y="104" width="452" height="476" fill="#43131D"/>
+  <rect x="688" y="144" width="120" height="28" fill="#C5A15B"/>
+  <text x="748" y="163" text-anchor="middle" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="2">OPINI</text>
+  <text x="688" y="230" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">Menjaga Ruang</text>
+  <text x="688" y="272" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">Pendapat Siswa</text>
+  <text x="688" y="314" fill="#C5A15B" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700">Santun &amp; Berbasis Fakta</text>
+  <line x1="688" y1="344" x2="1068" y2="344" stroke="#C5A15B" stroke-width="2"/>
+  <rect x="688" y="376" width="380" height="10" fill="#F7F7F5" opacity="0.85"/>
+  <rect x="688" y="400" width="340" height="10" fill="#F7F7F5" opacity="0.65"/>
+  <rect x="688" y="424" width="360" height="10" fill="#F7F7F5" opacity="0.65"/>
+  <text x="688" y="534" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">THE LENSA SMADA • ESAI SAMPEL</text>
+</svg>

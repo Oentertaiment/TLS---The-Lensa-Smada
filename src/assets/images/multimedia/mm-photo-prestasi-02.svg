@@ -1,0 +1,23 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto dokumentasi sampel: Uji Lapangan Purwarupa Robotika Pemantau Air">
+  <rect width="1200" height="800" fill="#F7F7F5"/>
+  <rect x="44" y="44" width="1112" height="712" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="2"/>
+  <rect x="76" y="76" width="1048" height="530" fill="#202124"/>
+  <!-- Workbench and robotic rover geometry -->
+  <rect x="148" y="410" width="904" height="28" fill="#43131D"/>
+  <rect x="380" y="264" width="380" height="120" fill="#641E2B" stroke="#C5A15B" stroke-width="3"/>
+  <rect x="430" y="204" width="140" height="60" fill="#EFEFEA"/>
+  <circle cx="468" cy="234" r="14" fill="#202124"/>
+  <circle cx="532" cy="234" r="14" fill="#C5A15B"/>
+  <circle cx="444" cy="396" r="36" fill="#C5A15B" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="570" cy="396" r="36" fill="#C5A15B" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="696" cy="396" r="36" fill="#C5A15B" stroke="#FFFFFF" stroke-width="4"/>
+  <!-- Sensor signal arcs -->
+  <path d="M620 220 C650 190 690 190 720 220" stroke="#C5A15B" stroke-width="4" fill="none"/>
+  <path d="M640 245 C658 228 682 228 700 245" stroke="#FFFFFF" stroke-width="3" fill="none"/>
+  <text x="600" y="520" text-anchor="middle" fill="#F7F7F5" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700">Uji Purwarupa Sensor Tim Robotika SMADA</text>
+  <!-- Footer -->
+  <rect x="76" y="626" width="170" height="32" fill="#C5A15B"/>
+  <text x="161" y="647" text-anchor="middle" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">FOTO • PRESTASI</text>
+  <text x="272" y="648" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700">Laboratorium Teknik dan Otomasi Pelajar (Ilustrasi Foto Sampel)</text>
+  <text x="272" y="684" fill="#595959" font-family="Arial, Helvetica, sans-serif" font-size="15">Dokumentasi Tim Fotografi THE LENSA SMADA • Materi Demo</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi editorial rubrik Cerita Siswa: Sudut Baca Senja dan Klub Buku Pelajar">
+  <rect width="1200" height="675" fill="#43131D"/>
+  <rect x="48" y="48" width="1104" height="579" fill="#F7F7F5"/>
+  <rect x="48" y="48" width="1104" height="12" fill="#C5A15B"/>
+  <!-- Open book & desk lamp geometry -->
+  <rect x="108" y="108" width="984" height="356" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="2"/>
+  <!-- Left open book pages -->
+  <path d="M180 220 Q310 194 420 228 V408 Q310 378 180 408 Z" fill="#EFEFEA" stroke="#202124" stroke-width="2.5"/>
+  <path d="M660 220 Q530 194 420 228 V408 Q530 378 660 408 Z" fill="#F7F7F5" stroke="#202124" stroke-width="2.5"/>
+  <line x1="420" y1="228" x2="420" y2="408" stroke="#641E2B" stroke-width="4"/>
+  <rect x="216" y="256" width="164" height="8" fill="#595959"/>
+  <rect x="216" y="278" width="144" height="8" fill="#777777"/>
+  <rect x="216" y="300" width="156" height="8" fill="#777777"/>
+  <rect x="216" y="322" width="130" height="8" fill="#777777"/>
+  <rect x="460" y="256" width="164" height="8" fill="#595959"/>
+  <rect x="460" y="278" width="150" height="8" fill="#777777"/>
+  <rect x="460" y="300" width="164" height="8" fill="#641E2B"/>
+  <rect x="460" y="322" width="128" height="8" fill="#777777"/>
+  <!-- Bookmark ribbon -->
+  <polygon points="500,224 522,224 522,300 511,286 500,300" fill="#641E2B"/>
+  <!-- Right quote & tea cup silhouette -->
+  <rect x="720" y="148" width="332" height="276" fill="#641E2B"/>
+  <text x="748" y="206" fill="#C5A15B" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700">&#8220;</text>
+  <text x="748" y="246" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700">Satu halaman setiap</text>
+  <text x="748" y="278" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700">sore membuka ruang</text>
+  <text x="748" y="310" fill="#C5A15B" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700">dialog antarangkatan.</text>
+  <line x1="748" y1="348" x2="1012" y2="348" stroke="#C5A15B" stroke-width="2"/>
+  <text x="748" y="380" fill="#F7F7F5" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">KLUB BACA SENJA • SAMPEL</text>
+  <!-- Bottom bar -->
+  <rect x="108" y="488" width="984" height="96" fill="#202124"/>
+  <rect x="136" y="514" width="12" height="44" fill="#C5A15B"/>
+  <text x="168" y="534" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700">Cerita Siswa: Ruang Hening di Sudut Baca Sore</text>
+  <text x="168" y="560" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">THE LENSA SMADA • POTRET PELAJAR</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi editorial rubrik Berita: Buletin Digital dan Papan Informasi Terpadu">
+  <rect width="1200" height="675" fill="#202124"/>
+  <rect x="48" y="48" width="1104" height="579" fill="#F7F7F5"/>
+  <rect x="48" y="48" width="1104" height="72" fill="#43131D"/>
+  <rect x="80" y="72" width="24" height="24" fill="#C5A15B"/>
+  <text x="120" y="91" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2">BULETIN INFORMASI SEKOLAH</text>
+  <text x="1120" y="91" text-anchor="end" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">RUBRIK BERITA</text>
+  <!-- Bulletin board modular grid -->
+  <rect x="80" y="152" width="320" height="432" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="2"/>
+  <rect x="80" y="152" width="320" height="10" fill="#641E2B"/>
+  <rect x="108" y="190" width="264" height="160" fill="#641E2B"/>
+  <rect x="132" y="218" width="120" height="14" fill="#C5A15B"/>
+  <rect x="132" y="248" width="216" height="12" fill="#FFFFFF"/>
+  <rect x="132" y="272" width="180" height="12" fill="#FFFFFF" opacity="0.75"/>
+  <rect x="132" y="308" width="88" height="22" fill="#43131D" stroke="#C5A15B" stroke-width="1"/>
+  <rect x="108" y="378" width="264" height="16" fill="#202124"/>
+  <rect x="108" y="408" width="220" height="12" fill="#595959"/>
+  <rect x="108" y="432" width="250" height="12" fill="#777777"/>
+  <rect x="108" y="456" width="200" height="12" fill="#777777"/>
+  <rect x="108" y="510" width="264" height="44" fill="#EFEFEA"/>
+  <!-- Center calendar / schedule card -->
+  <rect x="432" y="152" width="336" height="204" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="2"/>
+  <rect x="432" y="152" width="336" height="42" fill="#EFEFEA" stroke="#D8D8D2" stroke-width="1"/>
+  <text x="456" y="179" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700">Agenda Pekan Ini</text>
+  <rect x="456" y="216" width="56" height="48" fill="#641E2B"/>
+  <text x="484" y="247" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">01</text>
+  <rect x="528" y="222" width="212" height="12" fill="#202124"/>
+  <rect x="528" y="244" width="160" height="10" fill="#777777"/>
+  <rect x="456" y="284" width="56" height="48" fill="#C5A15B"/>
+  <text x="484" y="315" text-anchor="middle" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">02</text>
+  <rect x="528" y="290" width="196" height="12" fill="#202124"/>
+  <rect x="528" y="312" width="144" height="10" fill="#777777"/>
+  <!-- Bottom center alert strip -->
+  <rect x="432" y="380" width="336" height="204" fill="#641E2B"/>
+  <rect x="460" y="408" width="110" height="24" fill="#C5A15B"/>
+  <text x="515" y="425" text-anchor="middle" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">PENGUMUMAN</text>
+  <text x="460" y="468" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700">Kanal Informasi Satu</text>
+  <text x="460" y="498" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700">Pintu Warga Sekolah</text>
+  <rect x="460" y="524" width="260" height="8" fill="#F7F7F5" opacity="0.7"/>
+  <rect x="460" y="544" width="210" height="8" fill="#F7F7F5" opacity="0.5"/>
+  <!-- Right editorial signal card -->
+  <rect x="800" y="152" width="320" height="432" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="2"/>
+  <circle cx="960" cy="300" r="96" fill="#EFEFEA" stroke="#641E2B" stroke-width="4"/>
+  <circle cx="960" cy="300" r="64" fill="#641E2B"/>
+  <circle cx="960" cy="300" r="28" fill="#C5A15B"/>
+  <rect x="832" y="438" width="256" height="14" fill="#202124"/>
+  <rect x="860" y="466" width="200" height="10" fill="#595959"/>
+  <text x="960" y="542" text-anchor="middle" fill="#641E2B" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1">THE LENSA SMADA • SAMPEL</text>
+</svg>

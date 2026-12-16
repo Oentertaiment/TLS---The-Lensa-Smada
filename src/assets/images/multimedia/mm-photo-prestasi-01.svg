@@ -1,0 +1,21 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto dokumentasi sampel: Penyerahan Piala Juara Olimpiade Sains Pelajar">
+  <rect width="1200" height="800" fill="#202124"/>
+  <rect x="44" y="44" width="1112" height="712" fill="#FFFFFF"/>
+  <rect x="76" y="76" width="1048" height="530" fill="#641E2B"/>
+  <!-- Podium & geometric trophy -->
+  <rect x="480" y="430" width="240" height="176" fill="#43131D" stroke="#C5A15B" stroke-width="3"/>
+  <rect x="260" y="480" width="220" height="126" fill="#202124"/>
+  <rect x="720" y="500" width="220" height="106" fill="#202124"/>
+  <!-- Cup silhouette -->
+  <path d="M530 200 H670 L648 310 C642 340 618 358 600 358 C582 358 558 340 552 310 Z" fill="#C5A15B"/>
+  <rect x="586" y="358" width="28" height="44" fill="#C5A15B"/>
+  <rect x="548" y="402" width="104" height="28" fill="#FFFFFF"/>
+  <text x="600" y="518" text-anchor="middle" fill="#C5A15B" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="700">1</text>
+  <text x="370" y="552" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">2</text>
+  <text x="830" y="564" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700">3</text>
+  <!-- Footer -->
+  <rect x="76" y="626" width="170" height="32" fill="#C5A15B"/>
+  <text x="161" y="647" text-anchor="middle" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">FOTO • PRESTASI</text>
+  <text x="272" y="648" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700">Penganugerahan Medali Kompetisi Sains (Ilustrasi Foto Sampel)</text>
+  <text x="272" y="684" fill="#595959" font-family="Arial, Helvetica, sans-serif" font-size="15">Dokumentasi Tim Fotografi THE LENSA SMADA • Materi Demo</text>
+</svg>

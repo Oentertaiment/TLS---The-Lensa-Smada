@@ -1,0 +1,36 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Infografis sampel perkembangan partisipasi klub literasi dan kunjungan perpustakaan">
+  <rect width="1200" height="675" fill="#F7F7F5"/>
+  <rect x="44" y="44" width="1112" height="587" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="2"/>
+  <rect x="44" y="44" width="1112" height="72" fill="#641E2B"/>
+  <text x="80" y="88" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700">Infografis Literasi &amp; Kunjungan Baca (Data Sampel)</text>
+  <text x="1120" y="88" text-anchor="end" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">VISUAL REDAKSI TLS</text>
+  <!-- Bar chart axes -->
+  <line x1="120" y1="480" x2="760" y2="480" stroke="#202124" stroke-width="3"/>
+  <line x1="120" y1="180" x2="120" y2="480" stroke="#202124" stroke-width="3"/>
+  <line x1="120" y1="380" x2="760" y2="380" stroke="#D8D8D2" stroke-width="1"/>
+  <line x1="120" y1="280" x2="760" y2="280" stroke="#D8D8D2" stroke-width="1"/>
+  <line x1="120" y1="180" x2="760" y2="180" stroke="#D8D8D2" stroke-width="1"/>
+  <!-- Bars -->
+  <rect x="168" y="340" width="76" height="140" fill="#777777"/>
+  <text x="206" y="510" text-anchor="middle" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">Triwulan I</text>
+  <text x="206" y="328" text-anchor="middle" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">42%</text>
+  <rect x="304" y="290" width="76" height="190" fill="#595959"/>
+  <text x="342" y="510" text-anchor="middle" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">Triwulan II</text>
+  <text x="342" y="278" text-anchor="middle" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">58%</text>
+  <rect x="440" y="240" width="76" height="240" fill="#C5A15B"/>
+  <text x="478" y="510" text-anchor="middle" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">Triwulan III</text>
+  <text x="478" y="228" text-anchor="middle" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">74%</text>
+  <rect x="576" y="196" width="76" height="284" fill="#641E2B"/>
+  <text x="614" y="510" text-anchor="middle" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">Triwulan IV</text>
+  <text x="614" y="184" text-anchor="middle" fill="#641E2B" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">86%</text>
+  <!-- Right legend / highlights -->
+  <rect x="804" y="168" width="312" height="360" fill="#EFEFEA" stroke="#D8D8D2" stroke-width="1.5"/>
+  <text x="832" y="212" fill="#641E2B" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5">RINGKASAN SAMPEL</text>
+  <text x="832" y="264" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">+44 Poin</text>
+  <text x="832" y="294" fill="#595959" font-family="Arial, Helvetica, sans-serif" font-size="14">Pertumbuhan sesi diskusi buku</text>
+  <line x1="832" y1="322" x2="1088" y2="322" stroke="#C5A15B" stroke-width="2"/>
+  <text x="832" y="366" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700">3 Sudut Baca</text>
+  <text x="832" y="396" fill="#595959" font-family="Arial, Helvetica, sans-serif" font-size="14">Terintegrasi katalog digital</text>
+  <rect x="832" y="446" width="256" height="52" fill="#43131D"/>
+  <text x="960" y="477" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">CATATAN: ILUSTRASI DEMO</text>
+</svg>

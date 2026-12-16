@@ -1,0 +1,23 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Poster video dokumentasi sampel: Dokumenter Mini Sejarah Perpustakaan SMADA">
+  <rect width="1200" height="800" fill="#EFEFEA"/>
+  <rect x="44" y="44" width="1112" height="712" fill="#FFFFFF" stroke="#202124" stroke-width="2"/>
+  <rect x="76" y="76" width="1048" height="530" fill="#202124"/>
+  <rect x="116" y="116" width="968" height="450" fill="#43131D" stroke="#FFFFFF" stroke-width="2"/>
+  <!-- Film strip framing accent -->
+  <rect x="116" y="116" width="968" height="24" fill="#202124"/>
+  <rect x="116" y="542" width="968" height="24" fill="#202124"/>
+  <rect x="148" y="158" width="160" height="34" fill="#202124" stroke="#C5A15B" stroke-width="1.5"/>
+  <circle cx="172" cy="175" r="6" fill="#C5A15B"/>
+  <text x="238" y="180" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">VIDEO REKAMAN</text>
+  <rect x="940" y="158" width="112" height="34" fill="#202124"/>
+  <text x="996" y="180" text-anchor="middle" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">02:54</text>
+  <circle cx="600" cy="322" r="68" fill="#202124" stroke="#C5A15B" stroke-width="4"/>
+  <polygon points="582,288 642,322 582,356" fill="#FFFFFF"/>
+  <text x="600" y="446" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700">Dokumenter Mini: Sudut Baca dari Masa ke Masa</text>
+  <text x="600" y="484" text-anchor="middle" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">POSTER VIDEO DOKUMENTER • MATERI DEMO</text>
+  <!-- Footer -->
+  <rect x="76" y="626" width="210" height="32" fill="#202124"/>
+  <text x="181" y="647" text-anchor="middle" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">VIDEO • DOKUMENTER</text>
+  <text x="310" y="648" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700">Arsip Visual Kehidupan Sekolah (02:54)</text>
+  <text x="310" y="684" fill="#595959" font-family="Arial, Helvetica, sans-serif" font-size="15">Tim Videografi THE LENSA SMADA • Pratinjau Lokal Tanpa Embed Eksternal</text>
+</svg>

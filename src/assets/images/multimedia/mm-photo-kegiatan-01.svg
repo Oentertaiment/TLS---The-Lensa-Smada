@@ -1,0 +1,26 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto dokumentasi sampel: Upacara Pembukaan Pekan Literasi dan Seni SMADA">
+  <rect width="1200" height="800" fill="#EFEFEA"/>
+  <rect x="44" y="44" width="1112" height="712" fill="#FFFFFF" stroke="#202124" stroke-width="2"/>
+  <rect x="76" y="76" width="1048" height="530" fill="#43131D"/>
+  <!-- Architectural ceremony courtyard -->
+  <rect x="76" y="420" width="1048" height="186" fill="#202124"/>
+  <rect x="196" y="160" width="808" height="260" fill="#641E2B" stroke="#C5A15B" stroke-width="3"/>
+  <rect x="588" y="96" width="14" height="324" fill="#C5A15B"/>
+  <rect x="602" y="106" width="130" height="84" fill="#FFFFFF"/>
+  <rect x="602" y="106" width="130" height="42" fill="#641E2B" stroke="#C5A15B" stroke-width="2"/>
+  <!-- Geometric student formation rows -->
+  <circle cx="280" cy="468" r="14" fill="#F7F7F5"/>
+  <circle cx="330" cy="468" r="14" fill="#C5A15B"/>
+  <circle cx="380" cy="468" r="14" fill="#F7F7F5"/>
+  <circle cx="430" cy="468" r="14" fill="#C5A15B"/>
+  <circle cx="770" cy="468" r="14" fill="#F7F7F5"/>
+  <circle cx="820" cy="468" r="14" fill="#C5A15B"/>
+  <circle cx="870" cy="468" r="14" fill="#F7F7F5"/>
+  <circle cx="920" cy="468" r="14" fill="#C5A15B"/>
+  <text x="600" y="316" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">Pembukaan Pekan Literasi</text>
+  <!-- Photo caption footer -->
+  <rect x="76" y="626" width="170" height="32" fill="#641E2B"/>
+  <text x="161" y="647" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">FOTO • KEGIATAN</text>
+  <text x="272" y="648" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700">Lapangan Utama Kampus SMADA (Ilustrasi Foto Sampel)</text>
+  <text x="272" y="684" fill="#595959" font-family="Arial, Helvetica, sans-serif" font-size="15">Dokumentasi Tim Fotografi THE LENSA SMADA • Materi Demo</text>
+</svg>

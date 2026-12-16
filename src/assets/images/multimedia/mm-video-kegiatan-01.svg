@@ -1,0 +1,25 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Poster video dokumentasi sampel: Sorotan Festival Literasi dan Seni SMADA">
+  <rect width="1200" height="800" fill="#202124"/>
+  <rect x="44" y="44" width="1112" height="712" fill="#43131D" stroke="#C5A15B" stroke-width="2"/>
+  <!-- 16:9 Video stage frame -->
+  <rect x="76" y="76" width="1048" height="530" fill="#202124" stroke="#641E2B" stroke-width="3"/>
+  <rect x="116" y="116" width="968" height="450" fill="#641E2B"/>
+  <!-- Stylized stage light rays -->
+  <polygon points="600,116 340,566 860,566" fill="#C5A15B" opacity="0.22"/>
+  <!-- Top left VIDEO REC badge & top right timecode -->
+  <rect x="148" y="148" width="160" height="34" fill="#202124" stroke="#C5A15B" stroke-width="1.5"/>
+  <circle cx="172" cy="165" r="6" fill="#C5A15B"/>
+  <text x="238" y="170" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">VIDEO REKAMAN</text>
+  <rect x="940" y="148" width="112" height="34" fill="#202124"/>
+  <text x="996" y="170" text-anchor="middle" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">03:42</text>
+  <!-- Center play-frame icon -->
+  <circle cx="600" cy="328" r="68" fill="#202124" stroke="#C5A15B" stroke-width="4"/>
+  <polygon points="582,294 642,328 582,362" fill="#FFFFFF"/>
+  <text x="600" y="454" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700">Sorotan Festival Literasi &amp; Seni</text>
+  <text x="600" y="492" text-anchor="middle" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">POSTER VIDEO DOKUMENTASI • MATERI DEMO</text>
+  <!-- Footer -->
+  <rect x="76" y="626" width="190" height="32" fill="#C5A15B"/>
+  <text x="171" y="647" text-anchor="middle" fill="#202124" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">VIDEO • KEGIATAN</text>
+  <text x="290" y="648" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700">Kilas Balik Agenda Tahunan Sekolah (03:42)</text>
+  <text x="290" y="684" fill="#EFEFEA" font-family="Arial, Helvetica, sans-serif" font-size="15">Tim Videografi THE LENSA SMADA • Pratinjau Lokal Tanpa Embed Eksternal</text>
+</svg>

@@ -1,0 +1,190 @@
+import { Link } from 'react-router-dom';
+import { Database, Info, Lock, Shield } from 'lucide-react';
+import { Breadcrumb } from '../components/common/Breadcrumb';
+import { PageContainer } from '../components/layout/PageContainer';
+import { ROUTES } from '../data/navigation';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { editorialService } from '../services/editorialService';
+import { getIndonesianMonthName, getIsoYearMonth } from '../utils/date';
+
+function formatPolicyUpdatedDate(isoDate: string): string {
+  const ym = getIsoYearMonth(isoDate);
+  const dayMatch = /^\d{4}-\d{2}-(\d{2})/.exec(isoDate.trim());
+  if (ym && dayMatch && dayMatch[1] !== undefined) {
+    const day = Number.parseInt(dayMatch[1], 10);
+    const monthName = getIndonesianMonthName(ym.month);
+    if (Number.isFinite(day) && monthName) {
+      return `${day} ${monthName} ${ym.year}`;
+    }
+  }
+  return isoDate;
+}
+
+export function PrivacyPolicyPage() {
+  const policy = editorialService.getPrivacyPolicy();
+  const formattedUpdatedAt = formatPolicyUpdatedDate(policy.updatedAt);
+
+  useDocumentMeta({
+    title: 'Kebijakan Privasi — THE LENSA SMADA (TLS)',
+    description: policy.intro,
+    canonicalPath: ROUTES.KEBIJAKAN_PRIVASI,
+  });
+
+  return (
+    <PageContainer className="py-6 sm:py-8 space-y-8">
+      <Breadcrumb items={[{ label: 'Kebijakan Privasi' }]} />
+
+      <header className="tls-card relative overflow-hidden p-6 sm:p-7 space-y-4">
+        <span
+          aria-hidden="true"
+          className="tls-accent-rule absolute top-0 left-0 right-0 h-[3px]"
+        />
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-[#5D2BFF] dark:text-[#EEFF73]">
+            <Shield className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em]">
+              {policy.subtitle}
+            </p>
+          </div>
+          <p className="text-xs text-[#5C5C66] dark:text-[#A1A1AA]">
+            Pembaruan terakhir:{' '}
+            <time
+              dateTime={policy.updatedAt}
+              className="font-bold text-[#0A0A0C] dark:text-[#FFFFFF]"
+            >
+              {formattedUpdatedAt}
+            </time>
+          </p>
+        </div>
+
+        <h1 className="font-sans text-3xl sm:text-4xl font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]">
+          {policy.title}
+        </h1>
+
+        <p className="max-w-3xl text-sm sm:text-base text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed">
+          {policy.intro}
+        </p>
+
+        <aside
+          role="note"
+          aria-label="Keterangan Kebijakan Privasi Demo"
+          className="tls-panel flex items-start gap-2.5 border-l-4 border-l-[#5D2BFF] dark:border-l-[#EEFF73] px-4 py-3 text-xs sm:text-sm text-[#0A0A0C] dark:text-[#FFFFFF]"
+        >
+          <Info
+            className="w-4 h-4 shrink-0 mt-0.5 text-[#5D2BFF] dark:text-[#EEFF73]"
+            aria-hidden="true"
+          />
+          <p>{policy.demoNotice}</p>
+        </aside>
+      </header>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-7 space-y-4">
+          {policy.sections.map((section) => (
+            <section
+              key={section.id}
+              id={section.id}
+              aria-labelledby={`privacy-section-${section.id}`}
+              className="scroll-mt-24 tls-card p-6 space-y-2.5"
+            >
+              <h2
+                id={`privacy-section-${section.id}`}
+                className="font-sans text-lg sm:text-xl font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]"
+              >
+                {section.title}
+              </h2>
+              <p className="text-sm sm:text-base text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed">
+                {section.body}
+              </p>
+            </section>
+          ))}
+        </div>
+
+        <aside
+          aria-labelledby="privacy-storage-heading"
+          className="lg:col-span-5 space-y-4"
+        >
+          <section className="tls-panel relative overflow-hidden p-6 space-y-4">
+            <span
+              aria-hidden="true"
+              className="tls-accent-rule absolute top-0 left-0 right-0 h-[3px]"
+            />
+            <div className="flex items-center gap-2 text-[#5D2BFF] dark:text-[#EEFF73]">
+              <Database className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span className="text-xs font-extrabold uppercase tracking-[0.12em]">
+                Transparansi Penyimpanan Lokal
+              </span>
+            </div>
+            <h2
+              id="privacy-storage-heading"
+              className="font-sans text-xl font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]"
+            >
+              Kunci localStorage yang Digunakan
+            </h2>
+            <p className="text-sm text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed">
+              Portal ini tidak memiliki basis data server, tidak menanamkan
+              cookie pelacakan, dan membatasi penggunaan{' '}
+              <code className="font-mono text-xs px-1.5 py-0.5 bg-[#FFFFFF] dark:bg-[#0A0A0C] border border-[#E6E6EA] dark:border-[#27272E] text-[#0A0A0C] dark:text-[#FFFFFF] rounded">
+                localStorage
+              </code>{' '}
+              hanya pada dua kunci preferensi berikut:
+            </p>
+
+            <ul className="space-y-3">
+              {policy.storageKeys.map((item) => (
+                <li
+                  key={item.key}
+                  className="tls-card p-4 space-y-1.5 rounded-xl"
+                >
+                  <div className="flex items-center gap-2">
+                    <Lock
+                      className="w-3.5 h-3.5 shrink-0 text-[#5D2BFF] dark:text-[#EEFF73]"
+                      aria-hidden="true"
+                    />
+                    <code className="font-mono text-xs sm:text-sm font-bold text-[#5D2BFF] dark:text-[#EEFF73] break-all">
+                      {item.key}
+                    </code>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed">
+                    {item.purpose}
+                  </p>
+                </li>
+              ))}
+            </ul>
+
+            <p className="text-xs text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed pt-2 border-t border-[#E6E6EA] dark:border-[#27272E]">
+              Tidak ada token autentikasi, data pribadi siswa, ataupun riwayat
+              formulir demo yang disimpan di{' '}
+              <code className="font-mono">localStorage</code> maupun dikirim ke
+              pihak ketiga.
+            </p>
+          </section>
+
+          <div className="tls-card p-5 space-y-3">
+            <h3 className="font-sans text-base font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]">
+              Pertanyaan Terkait Privasi &amp; Etika
+            </h3>
+            <p className="text-xs sm:text-sm text-[#5C5C66] dark:text-[#A1A1AA]">
+              Lihat standar publikasi kami atau hubungi tim redaksi untuk
+              klarifikasi lebih lanjut.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                to={ROUTES.PEDOMAN_REDAKSI}
+                className="tls-btn-primary tls-pressable cursor-pointer inline-flex items-center px-4 py-2 min-h-[44px] text-xs font-extrabold uppercase tracking-wider rounded-full"
+              >
+                Pedoman Redaksi
+              </Link>
+              <Link
+                to={ROUTES.KONTAK}
+                className="tls-btn-outline tls-pressable cursor-pointer inline-flex items-center px-4 py-2 min-h-[44px] text-xs font-extrabold uppercase tracking-wider rounded-full"
+              >
+                Kontak Redaksi
+              </Link>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </PageContainer>
+  );
+}

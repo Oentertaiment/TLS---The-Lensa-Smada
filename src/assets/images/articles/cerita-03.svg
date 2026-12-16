@@ -1,0 +1,26 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi editorial rubrik Cerita Siswa: Latihan Senja Ekstrakurikuler Seni dan Musik">
+  <rect width="1200" height="675" fill="#202124"/>
+  <rect x="48" y="48" width="1104" height="579" fill="#FFFFFF"/>
+  <rect x="48" y="48" width="1104" height="310" fill="#43131D"/>
+  <!-- Acoustic / rhythm geometric waves -->
+  <circle cx="320" cy="204" r="110" fill="#641E2B" stroke="#C5A15B" stroke-width="3"/>
+  <circle cx="320" cy="204" r="68" fill="#202124" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="320" cy="204" r="24" fill="#C5A15B"/>
+  <!-- Equalizer / rehearsal rhythm bars -->
+  <rect x="520" y="210" width="24" height="90" fill="#C5A15B"/>
+  <rect x="564" y="160" width="24" height="140" fill="#FFFFFF"/>
+  <rect x="608" y="130" width="24" height="170" fill="#C5A15B"/>
+  <rect x="652" y="180" width="24" height="120" fill="#FFFFFF"/>
+  <rect x="696" y="145" width="24" height="155" fill="#641E2B" stroke="#C5A15B" stroke-width="2"/>
+  <rect x="740" y="195" width="24" height="105" fill="#FFFFFF"/>
+  <rect x="784" y="155" width="24" height="145" fill="#C5A15B"/>
+  <rect x="828" y="215" width="24" height="85" fill="#FFFFFF"/>
+  <rect x="872" y="170" width="24" height="130" fill="#C5A15B"/>
+  <rect x="916" y="200" width="24" height="100" fill="#FFFFFF"/>
+  <!-- Lower editorial section -->
+  <rect x="96" y="396" width="1008" height="190" fill="#F7F7F5" stroke="#D8D8D2" stroke-width="2"/>
+  <rect x="132" y="428" width="150" height="28" fill="#641E2B"/>
+  <text x="207" y="447" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">CERITA SISWA</text>
+  <text x="132" y="500" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700">Di Balik Latihan Senja Ekstrakurikuler</text>
+  <text x="132" y="538" fill="#595959" font-family="Arial, Helvetica, sans-serif" font-size="16">Dedikasi, disiplin waktu, dan kebersamaan pelajar selepas jam pelajaran.</text>
+</svg>

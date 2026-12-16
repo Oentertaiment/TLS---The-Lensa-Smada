@@ -1,0 +1,22 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Poster video dokumentasi sampel: Profil Tim Robotika dan Olimpiade Sains SMADA">
+  <rect width="1200" height="800" fill="#202124"/>
+  <rect x="44" y="44" width="1112" height="712" fill="#F7F7F5"/>
+  <rect x="76" y="76" width="1048" height="530" fill="#202124"/>
+  <rect x="116" y="116" width="968" height="450" fill="#43131D" stroke="#C5A15B" stroke-width="2"/>
+  <!-- Technical accent bars -->
+  <rect x="148" y="148" width="160" height="34" fill="#202124" stroke="#C5A15B" stroke-width="1.5"/>
+  <circle cx="172" cy="165" r="6" fill="#C5A15B"/>
+  <text x="238" y="170" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">VIDEO REKAMAN</text>
+  <rect x="940" y="148" width="112" height="34" fill="#202124"/>
+  <text x="996" y="170" text-anchor="middle" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">04:15</text>
+  <!-- Play icon -->
+  <circle cx="600" cy="322" r="68" fill="#641E2B" stroke="#C5A15B" stroke-width="4"/>
+  <polygon points="582,288 642,322 582,356" fill="#FFFFFF"/>
+  <text x="600" y="446" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700">Di Balik Persiapan Tim Olimpiade &amp; Robotika</text>
+  <text x="600" y="484" text-anchor="middle" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">POSTER VIDEO PRESTASI • MATERI DEMO</text>
+  <!-- Footer -->
+  <rect x="76" y="626" width="190" height="32" fill="#641E2B"/>
+  <text x="171" y="647" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">VIDEO • PRESTASI</text>
+  <text x="290" y="648" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700">Wawancara Peraih Medali &amp; Inovator Muda (04:15)</text>
+  <text x="290" y="684" fill="#595959" font-family="Arial, Helvetica, sans-serif" font-size="15">Tim Videografi THE LENSA SMADA • Pratinjau Lokal Tanpa Embed Eksternal</text>
+</svg>

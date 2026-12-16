@@ -1,0 +1,11 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="THE LENSA SMADA (TLS)">
+  <rect width="64" height="64" fill="#43131D" />
+  <rect x="0" y="0" width="64" height="3" fill="#C5A15B" />
+  <rect x="0" y="61" width="64" height="3" fill="#C5A15B" />
+  <rect x="5" y="21" width="16" height="22" fill="#641E2B" stroke="#C5A15B" stroke-width="1" />
+  <rect x="24" y="21" width="16" height="22" fill="#641E2B" stroke="#C5A15B" stroke-width="1" />
+  <rect x="43" y="21" width="16" height="22" fill="#641E2B" stroke="#C5A15B" stroke-width="1" />
+  <text x="13" y="37" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="800">T</text>
+  <text x="32" y="37" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="800">L</text>
+  <text x="51" y="37" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="800">S</text>
+</svg>

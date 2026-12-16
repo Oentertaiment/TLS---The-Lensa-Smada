@@ -1,0 +1,28 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto dokumentasi sampel: Pameran Majalah Dinding dan Karya Fotografi Pelajar">
+  <rect width="1200" height="800" fill="#F7F7F5"/>
+  <rect x="44" y="44" width="1112" height="712" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="2"/>
+  <rect x="76" y="76" width="1048" height="530" fill="#EFEFEA"/>
+  <!-- Exhibition display boards -->
+  <rect x="132" y="136" width="280" height="380" fill="#FFFFFF" stroke="#202124" stroke-width="3"/>
+  <rect x="156" y="164" width="232" height="150" fill="#641E2B"/>
+  <rect x="156" y="336" width="232" height="14" fill="#202124"/>
+  <rect x="156" y="364" width="188" height="10" fill="#777777"/>
+  <rect x="156" y="386" width="210" height="10" fill="#777777"/>
+  <rect x="460" y="136" width="280" height="380" fill="#FFFFFF" stroke="#641E2B" stroke-width="3"/>
+  <rect x="484" y="164" width="232" height="150" fill="#43131D"/>
+  <circle cx="600" cy="239" r="46" fill="#C5A15B"/>
+  <rect x="484" y="336" width="232" height="14" fill="#202124"/>
+  <rect x="484" y="364" width="196" height="10" fill="#777777"/>
+  <rect x="788" y="136" width="280" height="380" fill="#FFFFFF" stroke="#202124" stroke-width="3"/>
+  <rect x="812" y="164" width="232" height="150" fill="#202124"/>
+  <rect x="836" y="194" width="184" height="90" fill="#C5A15B" opacity="0.85"/>
+  <rect x="812" y="336" width="232" height="14" fill="#202124"/>
+  <rect x="812" y="364" width="174" height="10" fill="#777777"/>
+  <rect x="76" y="544" width="1048" height="62" fill="#43131D"/>
+  <text x="600" y="582" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700">Pameran Karya Jurnalistik &amp; Fotografi Siswa</text>
+  <!-- Footer -->
+  <rect x="76" y="626" width="170" height="32" fill="#641E2B"/>
+  <text x="161" y="647" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">FOTO • KEGIATAN</text>
+  <text x="272" y="648" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700">Koridor Pameran Ekstrakurikuler (Ilustrasi Foto Sampel)</text>
+  <text x="272" y="684" fill="#595959" font-family="Arial, Helvetica, sans-serif" font-size="15">Dokumentasi Tim Fotografi THE LENSA SMADA • Materi Demo</text>
+</svg>

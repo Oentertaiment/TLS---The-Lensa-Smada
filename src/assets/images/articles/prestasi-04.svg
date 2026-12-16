@@ -1,0 +1,28 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi editorial rubrik Prestasi: Penghargaan Riset Ilmiah Remaja dan Guru Pembina">
+  <rect width="1200" height="675" fill="#202124"/>
+  <rect x="52" y="52" width="1096" height="571" fill="#F7F7F5"/>
+  <!-- Certificate & microscope geometry -->
+  <rect x="104" y="104" width="600" height="467" fill="#FFFFFF" stroke="#641E2B" stroke-width="4"/>
+  <rect x="124" y="124" width="560" height="427" fill="none" stroke="#C5A15B" stroke-width="2"/>
+  <rect x="264" y="164" width="280" height="32" fill="#641E2B"/>
+  <text x="404" y="185" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="2">PIAGAM RISET ILMIAH</text>
+  <text x="404" y="256" text-anchor="middle" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">Karya Tulis Ilmiah</text>
+  <text x="404" y="298" text-anchor="middle" fill="#595959" font-family="Georgia, 'Times New Roman', serif" font-size="22">Pelajar &amp; Pembina Riset</text>
+  <line x1="204" y1="336" x2="604" y2="336" stroke="#C5A15B" stroke-width="2"/>
+  <rect x="204" y="366" width="400" height="10" fill="#777777"/>
+  <rect x="234" y="390" width="340" height="10" fill="#777777"/>
+  <!-- Gold seal -->
+  <circle cx="404" cy="472" r="44" fill="#C5A15B"/>
+  <circle cx="404" cy="472" r="30" fill="#641E2B"/>
+  <polygon points="384,504 374,548 404,532 434,548 424,504" fill="#641E2B"/>
+  <!-- Right lab / research card -->
+  <rect x="740" y="104" width="356" height="467" fill="#43131D"/>
+  <!-- Stylized geometric microscope / flask -->
+  <rect x="888" y="184" width="32" height="110" transform="rotate(-22 888 184)" fill="#C5A15B"/>
+  <rect x="854" y="318" width="128" height="18" fill="#FFFFFF"/>
+  <rect x="830" y="352" width="176" height="24" fill="#C5A15B"/>
+  <path d="M952 246 C996 276 998 334 964 352" stroke="#F7F7F5" stroke-width="10" fill="none"/>
+  <text x="918" y="446" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700">Riset Terapan</text>
+  <text x="918" y="480" text-anchor="middle" fill="#C5A15B" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">BIOFILTER LINGKUNGAN</text>
+  <text x="918" y="534" text-anchor="middle" fill="#F7F7F5" font-family="Arial, Helvetica, sans-serif" font-size="12">THE LENSA SMADA • SAMPEL</text>
+</svg>

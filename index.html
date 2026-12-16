@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>THE LENSA SMADA (TLS) — Stories • Facts • Perspectives</title>
+    <meta
+      name="description"
+      content="THE LENSA SMADA (TLS) — Official Student Journalism Media. Portal berita dan jurnalisme sekolah SMA Negeri 2: Stories • Facts • Perspectives."
+    />
+    <meta property="og:site_name" content="THE LENSA SMADA" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="THE LENSA SMADA (TLS) — Official Student Journalism Media."
+    />
+    <meta
+      property="og:description"
+      content="Portal berita, cerita siswa, prestasi, opini, dan dokumentasi multimedia resmi ekstrakurikuler jurnalistik THE LENSA SMADA."
+    />
+    <meta property="og:image" content="/og-cover.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta id="tls-theme-color" name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0C" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('tls_theme');
+          var themeMeta = document.getElementById('tls-theme-color');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+            if (themeMeta) themeMeta.setAttribute('content', '#0A0A0C');
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+            if (themeMeta) themeMeta.setAttribute('content', '#FFFFFF');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

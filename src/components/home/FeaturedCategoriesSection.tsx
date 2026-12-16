@@ -1,0 +1,135 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { CATEGORIES, MULTIMEDIA_META } from '../../data/categories';
+import { ROUTES } from '../../data/navigation';
+import { articleService } from '../../services/articleService';
+import { multimediaService } from '../../services/multimediaService';
+import { MaskedTextReveal } from '../motion/MaskedTextReveal';
+
+interface CategoryVisualTile {
+  slug: string;
+  label: string;
+  path: string;
+  imageUrl: string;
+  imageAlt: string;
+}
+
+function buildCategoryTiles(): CategoryVisualTile[] {
+  const tiles: CategoryVisualTile[] = CATEGORIES.map((cat) => {
+    const firstArticle = articleService.getArticles({
+      categorySlug: cat.slug,
+      sort: 'latest',
+    })[0];
+    return {
+      slug: cat.slug,
+      label: cat.label,
+      path: `/${cat.slug}`,
+      imageUrl: firstArticle?.featuredImage.url ?? '/og-cover.svg',
+      imageAlt: firstArticle?.featuredImage.alt ?? `Ilustrasi rubrik ${cat.label}`,
+    };
+  });
+
+  const firstMedia = multimediaService.getMultimediaItems()[0];
+  tiles.push({
+    slug: 'multimedia',
+    label: MULTIMEDIA_META.label,
+    path: ROUTES.MULTIMEDIA,
+    imageUrl: firstMedia?.thumbnailUrl ?? '/og-cover.svg',
+    imageAlt: firstMedia?.alt ?? 'Galeri Multimedia THE LENSA SMADA',
+  });
+
+  return tiles;
+}
+
+export function FeaturedCategoriesSection() {
+  const tiles = buildCategoryTiles();
+  const [startIndex, setStartIndex] = useState(0);
+
+  const visibleTiles = Array.from({ length: 4 }, (_, offset) =>
+    tiles[(startIndex + offset) % tiles.length],
+  ).filter((tile): tile is CategoryVisualTile => Boolean(tile));
+
+  const handlePrev = () => {
+    setStartIndex((prev) => (prev - 1 + tiles.length) % tiles.length);
+  };
+
+  const handleNext = () => {
+    setStartIndex((prev) => (prev + 1) % tiles.length);
+  };
+
+  return (
+    <section aria-labelledby="featured-categories-heading" className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-1">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#5D2BFF] dark:text-[#EEFF73]">
+            Rubrik Utama
+          </p>
+          <h2
+            id="featured-categories-heading"
+            className="font-sans text-3xl sm:text-4xl font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]"
+          >
+            <MaskedTextReveal>Featured Categories</MaskedTextReveal>
+          </h2>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Kategori sebelumnya"
+            className="tls-pressable cursor-pointer w-10 h-10 rounded-full border border-[#D1D1D9] dark:border-[#3A3A44] bg-[#F4F4F6] dark:bg-[#141418] text-[#0A0A0C] dark:text-[#FFFFFF] hover:border-[#0A0A0C] dark:hover:border-[#EEFF73] inline-flex items-center justify-center transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Kategori berikutnya"
+            className="tls-pressable cursor-pointer w-10 h-10 rounded-full bg-[#0A0A0C] dark:bg-[#EEFF73] text-[#FFFFFF] dark:text-[#0A0A0C] hover:bg-[#5D2BFF] dark:hover:bg-[#FFFFFF] inline-flex items-center justify-center transition-colors"
+          >
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
+        {visibleTiles.map((tile, idx) => (
+          <Link
+            key={tile.slug}
+            to={tile.path}
+            className="group tls-card-lift relative aspect-square rounded-2xl overflow-hidden border border-[#E6E6EA] dark:border-[#27272E] bg-[#0A0A0C]"
+          >
+            <img
+              src={tile.imageUrl}
+              alt={tile.imageAlt}
+              width={800}
+              height={800}
+              loading="lazy"
+              className="tls-img-zoom w-full h-full object-cover opacity-85"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#0A0A0C]/90 via-[#0A0A0C]/20 to-transparent"
+            />
+            <div className="absolute inset-x-0 bottom-0 p-4 flex items-center justify-between gap-2">
+              <span
+                className={
+                  idx === 0
+                    ? 'font-sans text-sm sm:text-base font-black uppercase tracking-wider text-[#EEFF73]'
+                    : 'font-sans text-sm sm:text-base font-black uppercase tracking-wider text-[#FFFFFF] group-hover:text-[#EEFF73] transition-colors'
+                }
+              >
+                {tile.label}
+              </span>
+              <ArrowRight
+                className="tls-arrow-nudge w-4 h-4 text-[#FFFFFF] opacity-80"
+                aria-hidden="true"
+              />
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}

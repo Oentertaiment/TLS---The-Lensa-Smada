@@ -1,0 +1,43 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi editorial rubrik Kegiatan Sekolah: Lokakarya Jurnalistik dan Fotografi Siswa">
+  <rect width="1200" height="675" fill="#202124"/>
+  <rect x="44" y="44" width="1112" height="587" fill="#EFEFEA"/>
+  <!-- Camera viewfinder & press notepad motif -->
+  <rect x="88" y="92" width="600" height="491" fill="#FFFFFF" stroke="#202124" stroke-width="2"/>
+  <rect x="88" y="92" width="600" height="44" fill="#641E2B"/>
+  <text x="116" y="120" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="2">LOKAKARYA JURNALISTIK PELAJAR</text>
+  <!-- Camera lens graphic -->
+  <circle cx="388" cy="316" r="142" fill="#202124"/>
+  <circle cx="388" cy="316" r="118" fill="#43131D" stroke="#C5A15B" stroke-width="4"/>
+  <circle cx="388" cy="316" r="76" fill="#202124" stroke="#777777" stroke-width="3"/>
+  <circle cx="388" cy="316" r="34" fill="#641E2B"/>
+  <circle cx="412" cy="292" r="12" fill="#FFFFFF" opacity="0.7"/>
+  <!-- Viewfinder corner ticks -->
+  <path d="M136 196 V164 H176" stroke="#641E2B" stroke-width="4"/>
+  <path d="M640 196 V164 H600" stroke="#641E2B" stroke-width="4"/>
+  <path d="M136 446 V478 H176" stroke="#641E2B" stroke-width="4"/>
+  <path d="M640 446 V478 H600" stroke="#641E2B" stroke-width="4"/>
+  <text x="388" y="538" text-anchor="middle" fill="#202124" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700">Teknik Reportase &amp; Foto Berita</text>
+  <!-- Right press notepad -->
+  <rect x="724" y="92" width="388" height="491" fill="#F7F7F5" stroke="#202124" stroke-width="2"/>
+  <rect x="724" y="92" width="388" height="28" fill="#43131D"/>
+  <!-- Spiral rings -->
+  <circle cx="772" cy="92" r="8" fill="#C5A15B"/>
+  <circle cx="824" cy="92" r="8" fill="#C5A15B"/>
+  <circle cx="876" cy="92" r="8" fill="#C5A15B"/>
+  <circle cx="928" cy="92" r="8" fill="#C5A15B"/>
+  <circle cx="980" cy="92" r="8" fill="#C5A15B"/>
+  <circle cx="1032" cy="92" r="8" fill="#C5A15B"/>
+  <text x="760" y="168" fill="#641E2B" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5">CATATAN LAPANGAN</text>
+  <line x1="760" y1="196" x2="1076" y2="196" stroke="#C5A15B" stroke-width="2"/>
+  <line x1="760" y1="240" x2="1076" y2="240" stroke="#D8D8D2" stroke-width="2"/>
+  <line x1="760" y1="284" x2="1076" y2="284" stroke="#D8D8D2" stroke-width="2"/>
+  <line x1="760" y1="328" x2="1076" y2="328" stroke="#D8D8D2" stroke-width="2"/>
+  <line x1="760" y1="372" x2="1076" y2="372" stroke="#D8D8D2" stroke-width="2"/>
+  <line x1="760" y1="416" x2="1076" y2="416" stroke="#D8D8D2" stroke-width="2"/>
+  <rect x="760" y="216" width="240" height="12" fill="#202124"/>
+  <rect x="760" y="260" width="280" height="12" fill="#595959"/>
+  <rect x="760" y="304" width="210" height="12" fill="#595959"/>
+  <rect x="760" y="348" width="260" height="12" fill="#777777"/>
+  <rect x="760" y="468" width="316" height="80" fill="#641E2B"/>
+  <text x="918" y="514" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700">5W + 1H • Verifikasi Fakta</text>
+</svg>
