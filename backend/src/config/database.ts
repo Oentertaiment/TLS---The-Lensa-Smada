@@ -20,8 +20,14 @@ export function normalizeServerlessDatabaseUrl(
       return databaseUrl;
     }
 
+    if (
+      (parsed.hostname.includes('pooler.supabase.com') || parsed.port === '6543') &&
+      !parsed.searchParams.has('pgbouncer')
+    ) {
+      parsed.searchParams.set('pgbouncer', 'true');
+    }
     if (!parsed.searchParams.has('connection_limit')) {
-      parsed.searchParams.set('connection_limit', '2');
+      parsed.searchParams.set('connection_limit', '3');
     }
     if (!parsed.searchParams.has('pool_timeout')) {
       parsed.searchParams.set('pool_timeout', '20');

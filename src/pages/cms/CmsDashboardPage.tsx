@@ -43,54 +43,126 @@ export function CmsDashboardPage() {
 
   const { data, isLoading, error, retry } = useAsyncData(
     async (signal) => {
-      const [
-        draftRes,
-        reviewRes,
-        publishedRes,
-        archivedRes,
-        recentRes,
-        multimediaRes,
-        mediaRes,
-        inboxRes,
-      ] = await Promise.all([
-        adminService.listAdminArticles({ status: 'DRAFT', limit: 1 }, signal),
-        adminService.listAdminArticles(
-          { status: 'IN_REVIEW', limit: 1 },
-          signal,
-        ),
-        adminService.listAdminArticles(
-          { status: 'PUBLISHED', limit: 1 },
-          signal,
-        ),
-        adminService.listAdminArticles(
-          { status: 'ARCHIVED', limit: 1 },
-          signal,
-        ),
-        adminService.listAdminArticles({ page: 1, limit: 6 }, signal),
-        adminService.listAdminMultimedia({ limit: 1 }, signal),
-        adminService.listMediaAssets({ limit: 1 }, signal),
-        isEditorOrAdmin
-          ? adminService.listAdminContactMessages(
-              { status: 'NEW', limit: 1 },
+      // Jalankan secara bertahap (sequential) agar tidak membanjiri
+      // pool koneksi serverless Supabase & tetap tangguh jika salah satu metrik gagal.
+      const safeTotal = async (
+        run: () => Promise<{ meta: { total: number } }>,
+      ): Promise<number> => {
+        const result = await run();
+        return result.meta.total;
+      };
+
+      const errors: string[] = [];
+      const tryRun = async <T,>(
+        label: string,
+        run: () => Promise<T>,
+        fallback: T,
+      ): Promise<T> => {
+        try {
+          return await run();
+        } catch (err) {
+          errors.push(
+            `${label}: ${err instanceof Error ? err.message : 'gagal dimuat'}`,
+          );
+          return fallback;
+        }
+      };
+
+      const draftCount = await tryRun(
+        'Draft',
+        () =>
+          safeTotal(() =>
+            adminService.listAdminArticles({ status: 'DRAFT', limit: 1 }, signal),
+          ),
+        0,
+      );
+      const reviewCount = await tryRun(
+        'Review',
+        () =>
+          safeTotal(() =>
+            adminService.listAdminArticles(
+              { status: 'IN_REVIEW', limit: 1 },
               signal,
-            )
-          : Promise.resolve(null),
-      ]);
+            ),
+          ),
+        0,
+      );
+      const publishedCount = await tryRun(
+        'Terbit',
+        () =>
+          safeTotal(() =>
+            adminService.listAdminArticles(
+              { status: 'PUBLISHED', limit: 1 },
+              signal,
+            ),
+          ),
+        0,
+      );
+      const archivedCount = await tryRun(
+        'Arsip',
+        () =>
+          safeTotal(() =>
+            adminService.listAdminArticles(
+              { status: 'ARCHIVED', limit: 1 },
+              signal,
+            ),
+          ),
+        0,
+      );
+      const recentRes = await tryRun(
+        'Naskah Terbaru',
+        () => adminService.listAdminArticles({ page: 1, limit: 6 }, signal),
+        { items: [], meta: { page: 1, limit: 6, total: 0, totalPages: 1 } },
+      );
+      const multimediaCount = await tryRun(
+        'Multimedia',
+        () =>
+          safeTotal(() =>
+            adminService.listAdminMultimedia({ limit: 1 }, signal),
+          ),
+        0,
+      );
+      const mediaCount = await tryRun(
+        'Pustaka Media',
+        () =>
+          safeTotal(() => adminService.listMediaAssets({ limit: 1 }, signal)),
+        0,
+      );
+      const newMessages = isEditorOrAdmin
+        ? await tryRun(
+            'Pesan Masuk',
+            () =>
+              safeTotal(() =>
+                adminService.listAdminContactMessages(
+                  { status: 'NEW', limit: 1 },
+                  signal,
+                ),
+              ),
+            0,
+          )
+        : null;
+
+      // Hanya tampilkan error penuh jika semua panggilan utama gagal.
+      if (errors.length >= (isEditorOrAdmin ? 8 : 7)) {
+        throw new Error(errors[0] ?? 'Terjadi kesalahan saat memuat dasbor.');
+      }
 
       return {
         counts: {
-          DRAFT: draftRes.meta.total,
-          IN_REVIEW: reviewRes.meta.total,
-          PUBLISHED: publishedRes.meta.total,
-          ARCHIVED: archivedRes.meta.total,
-          multimedia: multimediaRes.meta.total,
-          media: mediaRes.meta.total,
-          newMessages: inboxRes?.meta.total ?? null,
+          DRAFT: draftCount,
+          IN_REVIEW: reviewCount,
+          PUBLISHED: publishedCount,
+          ARCHIVED: archivedCount,
+          multimedia: multimediaCount,
+          media: mediaCount,
+          newMessages,
         },
         recentArticles: recentRes.items,
+        partialWarning: errors.length > 0 ? errors.join(' • ') : null,
       };
     },
     [isEditorOrAdmin],
+    { pollIntervalMs: 60_000 },
   );
 
   return (
