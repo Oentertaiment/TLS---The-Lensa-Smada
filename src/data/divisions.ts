@@ -136,6 +136,7 @@ export const JURNALIS_DIVISIONS_LIST: readonly JurnalisDivisionMeta[] = [
     positions: [
       { title: 'Ketua', tier: 'lead' },
       { title: 'Sekretaris', tier: 'core' },
+      { title: 'Anggota', tier: 'member' },
     ],
     accentHex: '#F59E0B',
     badgeBgClass: 'bg-[#F59E0B]',

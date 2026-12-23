@@ -13,6 +13,8 @@ export type ApiQueryParams = Record<
   string | number | boolean | undefined | null
 >;
 
+import { notifyLiveContentUpdated } from '../utils/liveSync';
+
 export interface ApiRequestOptions {
   params?: ApiQueryParams;
   signal?: AbortSignal;
@@ -219,6 +221,7 @@ async function request<T>(
     const response = await fetch(url, {
       method,
       credentials: 'include',
+      cache: method === 'GET' ? 'no-store' : 'default',
       headers,
       body: serializedBody,
       signal,
@@ -235,6 +238,9 @@ async function request<T>(
     }
 
     if (parsed && typeof parsed.ok === 'boolean') {
+      if (parsed.ok && method !== 'GET' && !path.startsWith('/auth/')) {
+        notifyLiveContentUpdated(path);
+      }
       return {
         ok: parsed.ok,
         status: parsed.status ?? response.status,
@@ -247,6 +253,9 @@ async function request<T>(
     }
 
     if (response.ok) {
+      if (method !== 'GET' && !path.startsWith('/auth/')) {
+        notifyLiveContentUpdated(path);
+      }
       return {
         ok: true,
         status: response.status,

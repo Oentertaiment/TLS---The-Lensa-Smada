@@ -276,7 +276,7 @@ export function LoginPage() {
               <span>Kembali ke Homepage</span>
             </Link>
             <span className="text-xs uppercase tracking-widest text-[#EEFF73] font-extrabold">
-              Portal Redaksi
+              Portal Pengelola Web
             </span>
           </div>
         </header>
@@ -312,7 +312,7 @@ export function LoginPage() {
 
               <div className="space-y-1">
                 <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#5D2BFF]">
-                  Akses Anggota Redaksi
+                  Akses Pengelola Web
                 </p>
                 <h1
                   id="tls-login-heading"
@@ -501,7 +501,7 @@ export function LoginPage() {
                           ? 'tls-login-username-error'
                           : undefined
                       }
-                      placeholder="Masukkan nama pengguna redaksi"
+                      placeholder="Masukkan nama pengguna pengelola web"
                       className={cn(
                         'w-full min-h-[44px] px-3.5 py-2 text-base bg-[#FFFFFF] text-[#0A0A0C] border rounded-xl placeholder:text-[#5C5C66]/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5D2BFF]',
                         fieldErrors.username
@@ -607,7 +607,7 @@ export function LoginPage() {
 
               <div className="mt-5 pt-4 border-t border-[#E6E6EA] flex items-center justify-between gap-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#5C5C66]">
-                  {isRestMode ? 'Akun Internal Redaksi' : 'Mode Simulasi Demo'}
+                  {isRestMode ? 'Akun Internal Pengelola Web' : 'Mode Simulasi Demo'}
                 </span>
                 <Link
                   to={ROUTES.HOME}
