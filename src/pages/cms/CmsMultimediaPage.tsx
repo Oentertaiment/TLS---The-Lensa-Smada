@@ -457,7 +457,11 @@ export function CmsMultimediaPage() {
                   className="tls-btn-outline cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold"
                 >
                   <Film className="w-3.5 h-3.5" />
-                  <span>Pilih Aset Utama</span>
+                  <span>
+                    {form.type === 'video'
+                      ? 'Pilih / Unggah Video'
+                      : 'Pilih / Unggah Foto'}
+                  </span>
                 </button>
               </div>
             </div>
@@ -579,7 +583,7 @@ export function CmsMultimediaPage() {
           pickerTarget === 'thumbnail'
             ? 'Pilih / Unggah Thumbnail Multimedia'
             : form.type === 'video'
-              ? 'Pilih Aset Video (Unggah video di Pustaka Media)'
+              ? 'Pilih / Unggah Video Multimedia (MP4 / WebM)'
               : 'Pilih / Unggah Foto Multimedia'
         }
         filterKind={
@@ -588,7 +592,8 @@ export function CmsMultimediaPage() {
             : 'multimedia_photo'
         }
         uploadKind="multimedia_photo"
-        allowUpload={!(pickerTarget === 'media' && form.type === 'video')}
+        allowUpload={true}
+        videoUploadMode={pickerTarget === 'media' && form.type === 'video'}
         selectedId={
           pickerTarget === 'thumbnail'
             ? form.thumbnailAssetId

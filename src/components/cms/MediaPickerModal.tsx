@@ -1,5 +1,5 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
-import { Check, Loader2, Upload, X } from 'lucide-react';
+import { Check, Film, Loader2, Upload, X } from 'lucide-react';
 import {
   adminService,
   type ImageUploadKind,
@@ -15,6 +15,8 @@ export interface MediaPickerModalProps {
   filterKind?: MediaKind;
   uploadKind?: ImageUploadKind;
   allowUpload?: boolean;
+  /** When true (or when filterKind === 'multimedia_video'), enables direct MP4/WebM video upload. */
+  videoUploadMode?: boolean;
   selectedId?: string | null;
   onSelect: (asset: MediaAsset) => void;
   onClose: () => void;
@@ -26,6 +28,7 @@ export function MediaPickerModal({
   filterKind,
   uploadKind = 'article_cover',
   allowUpload = true,
+  videoUploadMode,
   selectedId,
   onSelect,
   onClose,
@@ -34,9 +37,11 @@ export function MediaPickerModal({
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState<number | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [showAllKinds, setShowAllKinds] = useState(false);
 
+  const isVideoMode = videoUploadMode ?? filterKind === 'multimedia_video';
   const effectiveKind = showAllKinds ? undefined : filterKind;
 
   useEffect(() => {
@@ -80,17 +85,27 @@ export function MediaPickerModal({
 
     setUploadError(null);
     setIsUploading(true);
+    setUploadProgress(isVideoMode ? 0 : null);
     try {
-      const created = await adminService.uploadImageMedia(file, uploadKind);
+      const created = isVideoMode
+        ? await adminService.uploadVideoMedia(file, (pct) =>
+            setUploadProgress(pct),
+          )
+        : await adminService.uploadImageMedia(file, uploadKind);
       setAssets((prev) => [created, ...prev]);
       onSelect(created);
       onClose();
     } catch (err: unknown) {
       setUploadError(
-        err instanceof Error ? err.message : 'Gagal mengunggah gambar.',
+        err instanceof Error
+          ? err.message
+          : isVideoMode
+            ? 'Gagal mengunggah video. Pastikan format MP4/WebM dan ukuran maksimal 50 MB.'
+            : 'Gagal mengunggah gambar.',
       );
     } finally {
       setIsUploading(false);
+      setUploadProgress(null);
     }
   };
 
@@ -144,17 +159,33 @@ export function MediaPickerModal({
               {isUploading ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                  <span>Mengunggah...</span>
+                  <span>
+                    {uploadProgress !== null
+                      ? `Mengunggah Video... ${uploadProgress}%`
+                      : 'Mengunggah...'}
+                  </span>
                 </>
               ) : (
                 <>
-                  <Upload className="w-4 h-4" aria-hidden="true" />
-                  <span>Unggah Gambar Baru</span>
+                  {isVideoMode ? (
+                    <Film className="w-4 h-4" aria-hidden="true" />
+                  ) : (
+                    <Upload className="w-4 h-4" aria-hidden="true" />
+                  )}
+                  <span>
+                    {isVideoMode
+                      ? 'Unggah Video Baru (MP4/WebM)'
+                      : 'Unggah Gambar Baru'}
+                  </span>
                 </>
               )}
               <input
                 type="file"
-                accept="image/jpeg,image/png,image/webp"
+                accept={
+                  isVideoMode
+                    ? 'video/mp4,video/webm'
+                    : 'image/jpeg,image/png,image/webp'
+                }
                 className="sr-only"
                 disabled={isUploading}
                 onChange={(e) => void handleUploadChange(e)}
@@ -162,6 +193,20 @@ export function MediaPickerModal({
             </label>
           )}
         </div>
+
+        {isUploading && uploadProgress !== null && (
+          <div className="mx-5 mt-3 space-y-1">
+            <div className="h-2 rounded-full bg-[#E6E6EA] dark:bg-[#27272E] overflow-hidden">
+              <div
+                className="h-full bg-[#5D2BFF] dark:bg-[#EEFF73] transition-[width] duration-150"
+                style={{ width: `${uploadProgress}%` }}
+              />
+            </div>
+            <p className="text-[11px] font-bold text-[#5C5C66] dark:text-[#A1A1AA] tabular-nums">
+              Mengunggah video ke penyimpanan: {uploadProgress}% (maks. 50 MB)
+            </p>
+          </div>
+        )}
 
         {uploadError && (
           <div
@@ -179,7 +224,9 @@ export function MediaPickerModal({
             <ErrorState message={error} showHomeLink={false} />
           ) : assets.length === 0 ? (
             <p className="text-sm text-center py-8 text-[#5C5C66] dark:text-[#A1A1AA]">
-              Belum ada aset media pada kategori ini. Unggah gambar baru di atas.
+              {isVideoMode
+                ? 'Belum ada aset video pada kategori ini. Unggah video MP4/WebM baru di atas.'
+                : 'Belum ada aset media pada kategori ini. Unggah gambar baru di atas.'}
             </p>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
@@ -203,8 +250,9 @@ export function MediaPickerModal({
                   >
                     <div className="relative aspect-video bg-[#F4F4F6] dark:bg-[#141418] overflow-hidden">
                       {isVideo ? (
-                        <div className="w-full h-full flex items-center justify-center text-xs font-black uppercase text-[#5D2BFF] dark:text-[#EEFF73]">
-                          VIDEO ({asset.mimeType.replace('video/', '')})
+                        <div className="w-full h-full flex flex-col items-center justify-center gap-1 text-xs font-black uppercase text-[#5D2BFF] dark:text-[#EEFF73]">
+                          <Film className="w-5 h-5" aria-hidden="true" />
+                          <span>VIDEO ({asset.mimeType.replace('video/', '')})</span>
                         </div>
                       ) : (
                         <img
