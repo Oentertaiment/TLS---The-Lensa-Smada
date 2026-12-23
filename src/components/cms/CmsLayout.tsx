@@ -171,7 +171,7 @@ export function CmsLayout() {
             >
               <TlsLogo variant="dark" size="sm" />
               <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-[#5D2BFF] text-[10px] font-black uppercase tracking-widest text-[#FFFFFF]">
-                Ruang Redaksi
+                Ruang Web
               </span>
             </Link>
           </div>

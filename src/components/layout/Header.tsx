@@ -391,11 +391,11 @@ export function Header() {
               <div className="inline-flex items-center gap-1.5">
                 <Link
                   to={ROUTES.REDAKSI}
-                  title="Buka Ruang Redaksi (CMS)"
+                  title="Buka Ruang Web (CMS)"
                   className="tls-pressable cursor-pointer inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-black uppercase tracking-[0.06em] rounded-full bg-[#EEFF73] text-[#0A0A0C] hover:bg-[#FFFFFF] whitespace-nowrap"
                 >
                   <LayoutDashboard className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Ruang Redaksi</span>
+                  <span>Ruang Web</span>
                 </Link>
                 <Link
                   to={ROUTES.LOGIN}
@@ -527,7 +527,7 @@ export function Header() {
                     className="tls-pressable inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full bg-[#EEFF73] text-[#0A0A0C] font-extrabold uppercase tracking-wider"
                   >
                     <LayoutDashboard className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Ruang Redaksi</span>
+                    <span>Ruang Web</span>
                   </Link>
                   <button
                     type="button"

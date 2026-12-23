@@ -147,7 +147,7 @@ export async function login(
     success: true,
     mode: 'rest',
     status: res.status,
-    message: `Selamat datang kembali, ${res.data.user.displayName}. Sesi redaksi Anda aktif.`,
+    message: `Selamat datang kembali, ${res.data.user.displayName.trim().toLowerCase() === 'ketua jurnalistik' ? 'Pengelola Website' : res.data.user.displayName}. Sesi website Anda aktif.`,
     user: res.data.user,
   };
 }

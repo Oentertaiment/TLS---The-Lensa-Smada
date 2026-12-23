@@ -85,10 +85,20 @@ const LOGIN_SCOPED_STYLES = `
 `;
 
 const ACCESS_LEVEL_LABELS: Record<string, string> = {
-  SUPER_ADMIN: 'Super Admin Redaksi',
-  EDITOR: 'Editor Redaksi',
-  CONTRIBUTOR: 'Kontributor Redaksi',
+  SUPER_ADMIN: 'Super Admin Web',
+  EDITOR: 'Editor Web',
+  CONTRIBUTOR: 'Kontributor Web',
 };
+
+const ROLE_DISPLAY_LABELS: Record<string, string> = {
+  'Pemimpin Ekskul Jurnalistik': 'Pengelola Web',
+};
+
+function formatDisplayName(name: string): string {
+  return name.trim().toLowerCase() === 'ketua jurnalistik'
+    ? 'Pengelola Website'
+    : name;
+}
 
 export function LoginPage() {
   const isRestMode = apiClient.isRestMode();
@@ -366,11 +376,11 @@ export function LoginPage() {
                       </span>
                       <div className="space-y-1 min-w-0">
                         <p className="text-sm font-bold text-[#14532D]">
-                          Sesi Redaksi Aktif
+                          Sesi Website Aktif
                         </p>
                         <p className="text-xs sm:text-sm text-[#166534] leading-relaxed">
                           {statusMessage ??
-                            `Anda sedang masuk sebagai ${user.displayName}.`}
+                            `Anda sedang masuk sebagai ${formatDisplayName(user.displayName)}.`}
                         </p>
                       </div>
                     </div>
@@ -379,7 +389,7 @@ export function LoginPage() {
                       <div>
                         <dt className="text-[#5C5C66]">Nama Tampilan</dt>
                         <dd className="font-bold text-[#0A0A0C] break-words">
-                          {user.displayName}
+                          {formatDisplayName(user.displayName)}
                         </dd>
                       </div>
                       <div>
@@ -389,9 +399,10 @@ export function LoginPage() {
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-[#5C5C66]">Peran Redaksi</dt>
+                        <dt className="text-[#5C5C66]">Peran Pengelola Web</dt>
                         <dd className="font-bold text-[#5D2BFF]">
-                          {user.editorialRole}
+                          {ROLE_DISPLAY_LABELS[user.editorialRole] ??
+                            user.editorialRole}
                         </dd>
                       </div>
                       <div>
@@ -411,7 +422,7 @@ export function LoginPage() {
                     />
                     <p>
                       Sesi dilindungi cookie <code className="font-mono">HttpOnly</code>{' '}
-                      dan terhubung penuh ke Ruang Redaksi (CMS) THE LENSA SMADA.
+                      dan terhubung penuh ke Ruang Web (CMS) THE LENSA SMADA.
                     </p>
                   </div>
 
@@ -421,7 +432,7 @@ export function LoginPage() {
                       className="tls-pressable cursor-pointer flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] bg-[#5D2BFF] hover:bg-[#0A0A0C] text-[#FFFFFF] text-xs font-extrabold uppercase tracking-wider transition-all rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5D2BFF]"
                     >
                       <LayoutDashboard className="w-4 h-4" aria-hidden="true" />
-                      <span>Ruang Redaksi</span>
+                      <span>Ruang Web</span>
                     </Link>
                     <Link
                       to={ROUTES.HOME}
