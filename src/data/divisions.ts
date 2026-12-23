@@ -207,3 +207,18 @@ export function resolveMemberPositionLabel(member: EditorialMember): string {
   if (roleStr === 'Anggota tim') return 'Anggota';
   return roleStr;
 }
+
+const ROLE_DISPLAY_LABEL_MAP: Record<string, string> = {
+  'Pemimpin Ekskul Jurnalistik': 'Pengelola Web (INTI)',
+  Redaktur: 'REDAKTUR',
+  Editor: 'EDITOR',
+  Reporter: 'REPORTER',
+  Fotografer: 'DOKUMENTER — Foto',
+  Videografer: 'DOKUMENTER — Video',
+  Desainer: 'DOKUMENTER — Desain',
+  'Anggota tim': 'Anggota (INTI / PEMBINA)',
+};
+
+export function formatEditorialRoleLabel(role: string): string {
+  return ROLE_DISPLAY_LABEL_MAP[role] ?? role;
+}

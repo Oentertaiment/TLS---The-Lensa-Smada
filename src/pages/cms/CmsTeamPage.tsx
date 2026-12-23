@@ -12,6 +12,7 @@ import { EmptyState } from '../../components/common/EmptyState';
 import { ErrorState } from '../../components/common/ErrorState';
 import { LoadingState } from '../../components/common/LoadingState';
 import { useToast } from '../../context/ToastContext';
+import { formatEditorialRoleLabel } from '../../data/divisions';
 import { EDITORIAL_ROLE_ORDER } from '../../data/team';
 import { useAsyncData } from '../../hooks/useAsyncData';
 import {
@@ -274,7 +275,7 @@ export function CmsTeamPage() {
                 >
                   {EDITORIAL_ROLE_ORDER.map((r) => (
                     <option key={r} value={r}>
-                      {r}
+                      {formatEditorialRoleLabel(r)}
                     </option>
                   ))}
                 </select>
