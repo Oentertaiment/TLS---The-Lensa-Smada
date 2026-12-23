@@ -328,7 +328,7 @@ export function LoginPage() {
                   id="tls-login-heading"
                   className="font-sans text-2xl sm:text-3xl font-black uppercase text-[#0A0A0C]"
                 >
-                  {isAuthenticated ? 'Status Akun Redaksi' : 'Login'}
+                  {isAuthenticated ? 'Account Status' : 'Login'}
                 </h1>
               </div>
 
