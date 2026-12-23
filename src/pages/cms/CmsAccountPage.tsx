@@ -113,13 +113,13 @@ export function CmsAccountPage() {
           className="tls-accent-rule absolute top-0 left-0 right-0 h-[3px]"
         />
         <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#5D2BFF] dark:text-[#EEFF73]">
-          Keamanan Akun Redaksi
+          Keamanan Akun Pengelola
         </p>
         <h1 className="font-sans text-2xl sm:text-3xl font-black uppercase mt-1">
           Profil &amp; Ganti Password
         </h1>
         <p className="text-xs text-[#5C5C66] dark:text-[#A1A1AA] mt-1">
-          Autentikasi Ruang Redaksi menggunakan username + password dengan
+          Autentikasi Ruang Web menggunakan username + password dengan
           cookie sesi HTTP-only yang aman.
         </p>
       </header>
@@ -150,10 +150,12 @@ export function CmsAccountPage() {
           </div>
           <div className="tls-panel p-3.5">
             <dt className="text-[11px] font-extrabold uppercase tracking-wider text-[#5C5C66] dark:text-[#A1A1AA]">
-              Peran Redaksi
+              Peran Pengelola Web
             </dt>
             <dd className="font-bold text-[#0A0A0C] dark:text-[#FFFFFF] mt-1">
-              {user?.editorialRole ?? '-'}
+              {user?.editorialRole === 'Pemimpin Ekskul Jurnalistik'
+                ? 'Pengelola Web'
+                : (user?.editorialRole ?? '-')}
             </dd>
           </div>
           <div className="tls-panel p-3.5">

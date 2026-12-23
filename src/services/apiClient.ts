@@ -290,7 +290,7 @@ async function request<T>(
         error: {
           code: 'REQUEST_TIMEOUT',
           message:
-            'Koneksi ke server redaksi melampaui batas waktu. Silakan coba lagi.',
+            'Koneksi ke server melampaui batas waktu. Silakan coba lagi.',
           status: 408,
         },
         timestamp: new Date().toISOString(),

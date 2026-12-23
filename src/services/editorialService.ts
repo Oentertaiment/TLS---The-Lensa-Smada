@@ -241,7 +241,7 @@ export async function submitContactMessage(
       message: isRateLimited
         ? (res.error?.message ??
           'Batas pengiriman pesan tercapai (maks. 5 pesan per 15 menit). Silakan coba lagi nanti.')
-        : (res.error?.message ?? 'Gagal mengirim pesan ke redaksi. Silakan coba lagi.'),
+        : (res.error?.message ?? 'Gagal mengirim pesan. Silakan coba lagi.'),
       ...(Object.keys(fieldErrors).length > 0 ? { errors: fieldErrors } : {}),
     };
   }
@@ -252,7 +252,7 @@ export async function submitContactMessage(
     status: res.status,
     message:
       res.data?.message ??
-      `Terima kasih, ${payload.name.trim()}. Pesan Anda telah diterima oleh meja redaksi THE LENSA SMADA.`,
+      `Terima kasih, ${payload.name.trim()}. Pesan Anda telah diterima oleh tim pengelola THE LENSA SMADA.`,
     submittedAt: res.data?.submittedAt ?? res.timestamp,
   };
 }

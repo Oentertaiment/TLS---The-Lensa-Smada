@@ -36,8 +36,8 @@ export function CmsDashboardPage() {
     user?.accessLevel === 'SUPER_ADMIN' || user?.accessLevel === 'EDITOR';
 
   useDocumentMeta({
-    title: 'Ringkasan Ruang Redaksi — THE LENSA SMADA (TLS)',
-    description: 'Dasbor ringkasan editorial THE LENSA SMADA.',
+    title: 'Ringkasan Ruang Web — THE LENSA SMADA (TLS)',
+    description: 'Dasbor ringkasan pengelolaan website THE LENSA SMADA.',
     canonicalPath: ROUTES.REDAKSI,
   });
 
@@ -102,7 +102,10 @@ export function CmsDashboardPage() {
         />
         <div className="space-y-1">
           <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#5D2BFF] dark:text-[#EEFF73]">
-            Ruang Redaksi • {user?.editorialRole}
+            Ruang Web •{' '}
+            {user?.editorialRole === 'Pemimpin Ekskul Jurnalistik'
+              ? 'Pengelola Web'
+              : user?.editorialRole}
           </p>
           <h1 className="font-sans text-2xl sm:text-3xl font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]">
             Halo, {user?.displayName}
@@ -125,17 +128,17 @@ export function CmsDashboardPage() {
 
       {error ? (
         <ErrorState
-          title="Gagal Memuat Ringkasan Redaksi"
+          title="Gagal Memuat Ringkasan Website"
           message={error}
           onRetry={retry}
           showHomeLink={false}
         />
       ) : isLoading || !data ? (
-        <LoadingState label="Memuat ringkasan statistik redaksi..." rows={4} />
+        <LoadingState label="Memuat ringkasan statistik website..." rows={4} />
       ) : (
         <>
           <section
-            aria-label="Statistik Artikel dan Redaksi"
+            aria-label="Statistik Artikel dan Website"
             className="grid grid-cols-2 lg:grid-cols-4 gap-4"
           >
             <div className="tls-card p-5 space-y-2">

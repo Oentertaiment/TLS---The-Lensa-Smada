@@ -998,7 +998,7 @@ export function CmsArticlesPage() {
                       }))
                     }
                   />
-                  <span>Pilihan Redaksi</span>
+                  <span>Pilihan Jurnalis</span>
                 </label>
               </div>
             )}
@@ -1114,7 +1114,7 @@ export function CmsArticlesPage() {
           showHomeLink={false}
         />
       ) : isLoading && !data ? (
-        <LoadingState label="Memuat daftar artikel redaksi..." rows={5} />
+        <LoadingState label="Memuat daftar artikel website..." rows={5} />
       ) : !data || data.items.length === 0 ? (
         <EmptyState
           title="Belum Ada Artikel"
@@ -1331,7 +1331,7 @@ export function CmsArticlesPage() {
                     }))
                   }
                 />
-                <span>Masukkan ke Pilihan Redaksi</span>
+                <span>Masukkan ke Pilihan Jurnalis</span>
               </label>
             </div>
 

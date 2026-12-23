@@ -41,7 +41,7 @@ export function Header() {
     showToast({
       tone: 'info',
       title: 'Berhasil Keluar',
-      description: 'Sesi redaksi Anda telah diakhiri.',
+      description: 'Sesi website Anda telah diakhiri.',
     });
   };
 
@@ -408,7 +408,7 @@ export function Header() {
                 <button
                   type="button"
                   onClick={() => void handleHeaderLogout()}
-                  aria-label="Keluar dari akun redaksi"
+                  aria-label="Keluar dari akun pengelola"
                   title="Keluar"
                   className="tls-pressable cursor-pointer hidden sm:inline-flex items-center justify-center px-3 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-black uppercase tracking-[0.08em] rounded-full border border-white/30 text-white/90 hover:border-[#EEFF73] hover:text-[#EEFF73]"
                 >

@@ -44,12 +44,12 @@ const ACCESS_LEVELS: readonly {
   {
     value: 'EDITOR',
     label: 'EDITOR',
-    hint: 'Publikasi artikel, multimedia, tim redaksi, pesan, & halaman',
+    hint: 'Publikasi artikel, multimedia, tim jurnalis, pesan, & halaman',
   },
   {
     value: 'SUPER_ADMIN',
     label: 'SUPER_ADMIN',
-    hint: 'Akses penuh termasuk manajemen akun redaksi',
+    hint: 'Akses penuh termasuk manajemen akun pengelola',
   },
 ];
 
@@ -180,7 +180,7 @@ export function CmsUsersPage() {
       const created = await adminService.createAdminUser(payload);
       showToast({
         tone: 'success',
-        title: 'Akun Redaksi Dibuat',
+        title: 'Akun Pengelola Dibuat',
         description: `@${created.username} (${created.editorialRole}) siap digunakan.`,
       });
       setCreateOpen(false);
@@ -191,7 +191,7 @@ export function CmsUsersPage() {
         setCreateFieldErrors(err.fields);
       }
       setCreateError(
-        err instanceof Error ? err.message : 'Gagal membuat akun redaksi.',
+        err instanceof Error ? err.message : 'Gagal membuat akun pengelola.',
       );
     } finally {
       setIsCreating(false);
@@ -227,14 +227,14 @@ export function CmsUsersPage() {
           : '';
       showToast({
         tone: 'success',
-        title: 'Akun Redaksi Diperbarui',
+        title: 'Akun Pengelola Diperbarui',
         description: `@${updated.username} berhasil disimpan.${revokedNote}`,
       });
       setEditForm(null);
       retry();
     } catch (err: unknown) {
       setEditError(
-        err instanceof Error ? err.message : 'Gagal memperbarui akun redaksi.',
+        err instanceof Error ? err.message : 'Gagal memperbarui akun pengelola.',
       );
     } finally {
       setIsUpdating(false);
@@ -260,7 +260,7 @@ export function CmsUsersPage() {
         tone: 'info',
         title: nextActive ? 'Akun Diaktifkan' : 'Akun Dinonaktifkan',
         description: nextActive
-          ? `@${target.username} dapat masuk kembali ke Ruang Redaksi.`
+          ? `@${target.username} dapat masuk kembali ke Ruang Web.`
           : `@${target.username} dinonaktifkan dan sesi aktifnya dicabut.`,
       });
       retry();
@@ -290,10 +290,10 @@ export function CmsUsersPage() {
             Khusus SUPER_ADMIN • Username &amp; Password
           </p>
           <h1 className="font-sans text-2xl sm:text-3xl font-black uppercase">
-            Manajemen Akun Redaksi
+            Manajemen Akun Pengelola
           </h1>
           <p className="text-xs text-[#5C5C66] dark:text-[#A1A1AA] mt-1">
-            Kelola akun internal redaksi, peran struktural (8 peran resmi TLS),
+            Kelola akun internal pengelola web, peran struktural TLS,
             level akses CMS, serta reset password.
           </p>
         </div>
@@ -303,19 +303,19 @@ export function CmsUsersPage() {
           className="tls-btn-primary tls-pressable cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full text-xs font-extrabold uppercase tracking-wider"
         >
           <Plus className="w-4 h-4" />
-          <span>Buat Akun Redaksi</span>
+          <span>Buat Akun Pengelola</span>
         </button>
       </header>
 
       {/* Form Buat Akun Baru */}
       {createOpen && (
         <section
-          aria-label="Form Buat Akun Redaksi Baru"
+          aria-label="Form Buat Akun Pengelola Baru"
           className="tls-card p-5 sm:p-6 space-y-4 border-2 border-[#5D2BFF]/40"
         >
           <div className="flex items-center justify-between border-b border-[#E6E6EA] dark:border-[#27272E] pb-3">
             <h2 className="font-sans text-lg font-black uppercase">
-              Buat Akun Redaksi Baru
+              Buat Akun Pengelola Baru
             </h2>
             <button
               type="button"
@@ -385,7 +385,7 @@ export function CmsUsersPage() {
                   onChange={(e) =>
                     setCreateForm((p) => ({ ...p, displayName: e.target.value }))
                   }
-                  placeholder="Nama lengkap anggota redaksi"
+                  placeholder="Nama lengkap pengelola web"
                   className="w-full min-h-[42px] px-3 text-sm bg-[#FFFFFF] dark:bg-[#0A0A0C] border border-[#D1D1D9] dark:border-[#3A3A44] rounded-xl"
                 />
                 {createFieldErrors.displayName && (
@@ -445,7 +445,7 @@ export function CmsUsersPage() {
                   htmlFor="new-user-role"
                   className="block text-xs font-extrabold uppercase"
                 >
-                  Peran Redaksi (8 Peran Resmi) *
+                  Peran Pengelola Web *
                 </label>
                 <select
                   id="new-user-role"
@@ -501,7 +501,7 @@ export function CmsUsersPage() {
                   setCreateForm((p) => ({ ...p, isActive: e.target.checked }))
                 }
               />
-              <span>Akun langsung aktif dan dapat masuk ke Ruang Redaksi</span>
+              <span>Akun langsung aktif dan dapat masuk ke Ruang Web</span>
             </label>
 
             <div className="flex justify-end gap-2 pt-3 border-t border-[#E6E6EA] dark:border-[#27272E]">
@@ -528,7 +528,7 @@ export function CmsUsersPage() {
       {/* Form Edit & Reset Password */}
       {editForm && (
         <section
-          aria-label="Form Edit Akun Redaksi"
+          aria-label="Form Edit Akun Pengelola"
           className="tls-card p-5 sm:p-6 space-y-4 border-2 border-[#5D2BFF]/40"
         >
           <div className="flex items-center justify-between border-b border-[#E6E6EA] dark:border-[#27272E] pb-3">
@@ -590,7 +590,7 @@ export function CmsUsersPage() {
                   htmlFor="edit-user-role"
                   className="block text-xs font-extrabold uppercase"
                 >
-                  Peran Redaksi *
+                  Peran Pengelola Web *
                 </label>
                 <select
                   id="edit-user-role"
@@ -730,18 +730,18 @@ export function CmsUsersPage() {
       {/* Daftar Akun */}
       {error ? (
         <ErrorState
-          title="Gagal Memuat Daftar Akun Redaksi"
+          title="Gagal Memuat Daftar Akun Pengelola"
           message={error}
           onRetry={retry}
           showHomeLink={false}
         />
       ) : isLoading && !data ? (
-        <LoadingState label="Memuat akun redaksi..." rows={4} />
+        <LoadingState label="Memuat akun pengelola..." rows={4} />
       ) : !data || data.length === 0 ? (
         <EmptyState
-          title="Belum Ada Akun Redaksi"
-          description="Buat akun redaksi baru untuk memberi akses ke Ruang Redaksi."
-          actionLabel="Buat Akun Redaksi"
+          title="Belum Ada Akun Pengelola"
+          description="Buat akun pengelola baru untuk memberi akses ke Ruang Web."
+          actionLabel="Buat Akun Pengelola"
           onAction={openCreateForm}
         />
       ) : (

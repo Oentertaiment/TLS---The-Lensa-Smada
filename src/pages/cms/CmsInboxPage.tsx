@@ -86,7 +86,7 @@ export function CmsInboxPage() {
           Formulir Kontak Publik
         </p>
         <h1 className="font-sans text-2xl sm:text-3xl font-black uppercase">
-          Kotak Masuk Pesan Redaksi
+          Kotak Masuk Pesan Pembaca
         </h1>
       </header>
 

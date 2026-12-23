@@ -60,7 +60,7 @@ const CMS_NAV_ITEMS: readonly CmsNavItem[] = [
     allowedLevels: ['SUPER_ADMIN', 'EDITOR', 'CONTRIBUTOR'],
   },
   {
-    label: 'Tim Redaksi',
+    label: 'Tim Jurnalis',
     path: ROUTES.REDAKSI_TIM,
     icon: Users,
     allowedLevels: ['SUPER_ADMIN', 'EDITOR'],
@@ -78,7 +78,7 @@ const CMS_NAV_ITEMS: readonly CmsNavItem[] = [
     allowedLevels: ['SUPER_ADMIN', 'EDITOR'],
   },
   {
-    label: 'Akun Redaksi',
+    label: 'Akun Pengelola',
     path: ROUTES.REDAKSI_PENGGUNA,
     icon: Shield,
     allowedLevels: ['SUPER_ADMIN'],
@@ -97,6 +97,10 @@ const ACCESS_BADGE_LABELS: Record<AuthAccessLevel, string> = {
   CONTRIBUTOR: 'Kontributor',
 };
 
+function formatRoleBadge(role: string): string {
+  return role === 'Pemimpin Ekskul Jurnalistik' ? 'Pengelola Web' : role;
+}
+
 export function CmsLayout() {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
@@ -112,14 +116,14 @@ export function CmsLayout() {
     await logout();
     showToast({
       tone: 'info',
-      title: 'Keluar dari Ruang Redaksi',
+      title: 'Keluar dari Ruang Web',
       description: 'Sesi Anda telah dicabut dengan aman.',
     });
     navigate(ROUTES.LOGIN, { replace: true });
   };
 
   const renderNavLinks = (onNavigate?: () => void) => (
-    <nav aria-label="Navigasi Ruang Redaksi" className="space-y-1">
+    <nav aria-label="Navigasi Ruang Web" className="space-y-1">
       {visibleNavItems.map((item) => {
         const Icon = item.icon;
         return (
@@ -221,7 +225,7 @@ export function CmsLayout() {
                 {user.displayName}
               </p>
               <p className="text-[#5D2BFF] dark:text-[#EEFF73] font-bold">
-                {user.editorialRole} • {ACCESS_BADGE_LABELS[user.accessLevel]}
+                {formatRoleBadge(user.editorialRole)} • {ACCESS_BADGE_LABELS[user.accessLevel]}
               </p>
             </div>
           )}
@@ -246,7 +250,7 @@ export function CmsLayout() {
                 {user.displayName}
               </p>
               <p className="text-xs font-semibold text-[#5C5C66] dark:text-[#A1A1AA]">
-                {user.editorialRole}
+                {formatRoleBadge(user.editorialRole)}
               </p>
             </div>
           )}

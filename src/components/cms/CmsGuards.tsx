@@ -14,7 +14,7 @@ export function RequireAuth({ children }: { children?: ReactNode }) {
     return (
       <div className="min-h-screen bg-[#F7F7FA] dark:bg-[#0A0A0C] flex items-center justify-center p-6">
         <div className="w-full max-w-md">
-          <LoadingState label="Memverifikasi sesi Ruang Redaksi..." rows={3} />
+          <LoadingState label="Memverifikasi sesi Ruang Web..." rows={3} />
         </div>
       </div>
     );
@@ -64,7 +64,10 @@ export function RequireAccessLevel({
               </strong>
               . Akun Anda saat ini masuk sebagai{' '}
               <strong className="text-[#0A0A0C] dark:text-[#FFFFFF]">
-                {user?.editorialRole ?? 'Redaksi'} ({user?.accessLevel ?? '-'})
+                {user?.editorialRole === 'Pemimpin Ekskul Jurnalistik'
+                  ? 'Pengelola Web'
+                  : (user?.editorialRole ?? 'Pengelola Web')}{' '}
+                ({user?.accessLevel ?? '-'})
               </strong>
               .
             </p>
@@ -73,7 +76,7 @@ export function RequireAccessLevel({
                 to={ROUTES.REDAKSI}
                 className="tls-btn-primary tls-pressable cursor-pointer inline-flex items-center px-5 py-2.5 min-h-[44px] text-xs font-extrabold uppercase tracking-wider rounded-full"
               >
-                Kembali ke Ringkasan Redaksi
+                Kembali ke Ringkasan Web
               </Link>
             </div>
           </div>

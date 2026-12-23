@@ -84,7 +84,7 @@ function ScrollToTopOnRouteChange() {
 function CmsFallback() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <LoadingState label="Memuat ruang redaksi..." rows={4} />
+      <LoadingState label="Memuat ruang web..." rows={4} />
     </div>
   );
 }

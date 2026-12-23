@@ -18,7 +18,7 @@ import { cn } from '../../utils/cn';
 
 const PAGE_TABS: ReadonlyArray<{ slug: SitePageSlug; label: string }> = [
   { slug: 'tentang-kami', label: 'Tentang Kami' },
-  { slug: 'pedoman-redaksi', label: 'Pedoman Redaksi' },
+  { slug: 'pedoman-redaksi', label: 'Pedoman Jurnalis' },
   { slug: 'kebijakan-privasi', label: 'Kebijakan Privasi' },
   { slug: 'kontak-info', label: 'Info Kontak' },
 ];
@@ -233,7 +233,7 @@ export function CmsPagesEditorPage() {
 
               <div className="space-y-1">
                 <label className="block text-xs font-extrabold uppercase">
-                  Visi Redaksi
+                  Visi Jurnalistik
                 </label>
                 <textarea
                   rows={2}
@@ -593,7 +593,7 @@ export function CmsPagesEditorPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="block text-xs font-extrabold uppercase">
-                    Surel Redaksi
+                    Surel Resmi
                   </label>
                   <input
                     type="email"

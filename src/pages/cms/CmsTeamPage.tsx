@@ -96,7 +96,7 @@ export function CmsTeamPage() {
       ...prev,
       photoAssetId: asset.id,
       photoPreviewUrl: asset.publicUrl,
-      photoAlt: prev.photoAlt || `Potret ${prev.name || 'anggota redaksi'}`,
+      photoAlt: prev.photoAlt || `Potret ${prev.name || 'anggota jurnalis'}`,
     }));
   };
 
@@ -203,7 +203,7 @@ export function CmsTeamPage() {
             Struktur 8 Peran Resmi
           </p>
           <h1 className="font-sans text-2xl sm:text-3xl font-black uppercase">
-            Manajemen Tim Redaksi
+            Manajemen Tim Jurnalis
           </h1>
         </div>
         <button
@@ -260,7 +260,7 @@ export function CmsTeamPage() {
 
               <div className="space-y-1">
                 <label className="block text-xs font-extrabold uppercase">
-                  Peran Redaksi (8 Peran Resmi) *
+                  Peran / Divisi Jurnalis *
                 </label>
                 <select
                   value={form.role}
@@ -390,7 +390,7 @@ export function CmsTeamPage() {
                   setForm((p) => ({ ...p, isActive: e.target.checked }))
                 }
               />
-              <span>Tampilkan di halaman publik Tim Redaksi (Aktif)</span>
+              <span>Tampilkan di halaman publik Tim Jurnalis (Aktif)</span>
             </label>
 
             <div className="flex justify-end gap-2 pt-3 border-t border-[#E6E6EA] dark:border-[#27272E]">
@@ -416,17 +416,17 @@ export function CmsTeamPage() {
 
       {error ? (
         <ErrorState
-          title="Gagal Memuat Tim Redaksi"
+          title="Gagal Memuat Tim Jurnalis"
           message={error}
           onRetry={retry}
           showHomeLink={false}
         />
       ) : isLoading && !data ? (
-        <LoadingState label="Memuat daftar tim redaksi..." rows={4} />
+        <LoadingState label="Memuat daftar tim jurnalis..." rows={4} />
       ) : !data || data.length === 0 ? (
         <EmptyState
           title="Belum Ada Anggota Tim"
-          description="Tambahkan anggota redaksi untuk ditampilkan pada halaman publik."
+          description="Tambahkan anggota jurnalis untuk ditampilkan pada halaman publik."
           actionLabel="Tambah Anggota"
           onAction={openCreate}
         />
@@ -499,7 +499,7 @@ export function CmsTeamPage() {
 
       <MediaPickerModal
         open={pickerOpen}
-        title="Pilih / Unggah Foto Potret Tim Redaksi"
+        title="Pilih / Unggah Foto Potret Tim Jurnalis"
         filterKind="team_avatar"
         uploadKind="team_avatar"
         selectedId={form.photoAssetId}
