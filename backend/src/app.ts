@@ -24,6 +24,8 @@ import { publicArticlesRoutes } from './modules/articles/articles.routes.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 import { adminContactRoutes } from './modules/contact/contact.admin.routes.js';
 import { publicContactRoutes } from './modules/contact/contact.routes.js';
+import { adminEngagementRoutes } from './modules/engagement/engagement.admin.routes.js';
+import { publicEngagementRoutes } from './modules/engagement/engagement.routes.js';
 import { healthRoutes } from './modules/health/health.routes.js';
 import { MAX_IMAGE_SIZE_BYTES } from './modules/media/media.processor.js';
 import { mediaRoutes } from './modules/media/media.routes.js';
@@ -230,6 +232,7 @@ export async function buildApp(
       await v1.register(healthRoutes);
       await v1.register(authRoutes, { prefix: '/auth' });
       await v1.register(publicArticlesRoutes);
+      await v1.register(publicEngagementRoutes);
       await v1.register(archiveRoutes);
       await v1.register(publicMultimediaRoutes);
       await v1.register(publicTeamRoutes);
@@ -241,6 +244,7 @@ export async function buildApp(
       await v1.register(
         async (admin) => {
           await admin.register(adminArticlesRoutes);
+          await admin.register(adminEngagementRoutes);
           await admin.register(adminMultimediaRoutes);
           await admin.register(adminTeamRoutes);
           await admin.register(adminContactRoutes);

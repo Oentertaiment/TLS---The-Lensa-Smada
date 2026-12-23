@@ -1,15 +1,17 @@
-import { ARTICLES } from '../data/articles';
 import type {
   ArchiveMonthSummary,
   ArchiveYearSummary,
+  Article,
 } from '../types/editorial';
 import { getIndonesianMonthName, getIsoYearMonth } from '../utils/date';
 import { apiClient, unwrapApiResponse } from './apiClient';
 
-export function getArchiveSummary(): ArchiveYearSummary[] {
+export function buildArchiveSummaryFromArticles(
+  articles: readonly Article[],
+): ArchiveYearSummary[] {
   const yearMap = new Map<number, Map<number, number>>();
 
-  for (const article of ARTICLES) {
+  for (const article of articles) {
     const ym = getIsoYearMonth(article.publishedAt);
     if (!ym) {
       continue;
@@ -58,15 +60,12 @@ export function getArchiveSummary(): ArchiveYearSummary[] {
   return summary;
 }
 
-export function getArchiveYears(): number[] {
-  return getArchiveSummary().map((entry) => entry.year);
-}
-
 export async function fetchArchiveSummary(
   signal?: AbortSignal,
 ): Promise<ArchiveYearSummary[]> {
   if (!apiClient.isRestMode()) {
-    return getArchiveSummary();
+    const { ARTICLES } = await import('../data/articles');
+    return buildArchiveSummaryFromArticles(ARTICLES);
   }
   const res = await apiClient.get<ArchiveYearSummary[]>('/archive/summary', {
     signal,
@@ -75,7 +74,6 @@ export async function fetchArchiveSummary(
 }
 
 export const archiveService = {
-  getArchiveSummary,
-  getArchiveYears,
+  buildArchiveSummaryFromArticles,
   fetchArchiveSummary,
 };

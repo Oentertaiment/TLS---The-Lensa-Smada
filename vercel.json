@@ -20,6 +20,14 @@
       "destination": "/api/index.mjs?__tls_path=/api/v1/sitemap.xml"
     },
     {
+      "source": "/rss.xml",
+      "destination": "/api/index.mjs?__tls_path=/api/v1/rss.xml"
+    },
+    {
+      "source": "/og/:slug",
+      "destination": "/api/index.mjs?__tls_path=/api/v1/og/:slug"
+    },
+    {
       "source": "/artikel/:slug",
       "destination": "/api/index.mjs?__tls_og_slug=:slug"
     },

@@ -49,6 +49,15 @@ function removeJsonLdScript(): void {
   }
 }
 
+function removeRobotsMeta(): void {
+  const existing = document.head.querySelector<HTMLMetaElement>(
+    'meta[name="robots"][data-tls-noindex="true"]',
+  );
+  if (existing) {
+    existing.remove();
+  }
+}
+
 export function useDocumentMeta(config: DocumentMetaConfig): void {
   const {
     title,
@@ -57,6 +66,7 @@ export function useDocumentMeta(config: DocumentMetaConfig): void {
     ogImage = DEFAULT_OG_IMAGE,
     canonicalPath,
     jsonLd = null,
+    noindex = false,
   } = config;
 
   const serializedJsonLd = jsonLd ? JSON.stringify(jsonLd) : null;
@@ -87,6 +97,21 @@ export function useDocumentMeta(config: DocumentMetaConfig): void {
 
     upsertCanonicalLink(resolvedCanonical);
 
+    if (noindex) {
+      let robots = document.head.querySelector<HTMLMetaElement>(
+        'meta[name="robots"][data-tls-noindex="true"]',
+      );
+      if (!robots) {
+        robots = document.createElement('meta');
+        robots.setAttribute('name', 'robots');
+        robots.setAttribute('data-tls-noindex', 'true');
+        document.head.appendChild(robots);
+      }
+      robots.setAttribute('content', 'noindex, nofollow');
+    } else {
+      removeRobotsMeta();
+    }
+
     if (serializedJsonLd) {
       let script = document.getElementById(
         JSON_LD_SCRIPT_ID,
@@ -104,6 +129,15 @@ export function useDocumentMeta(config: DocumentMetaConfig): void {
 
     return () => {
       removeJsonLdScript();
+      removeRobotsMeta();
     };
-  }, [title, description, ogType, ogImage, canonicalPath, serializedJsonLd]);
+  }, [
+    title,
+    description,
+    ogType,
+    ogImage,
+    canonicalPath,
+    serializedJsonLd,
+    noindex,
+  ]);
 }

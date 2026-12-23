@@ -100,14 +100,25 @@ export function ArchivePage() {
   const categoryFilter = parseValidCategory(searchParams.get('kategori'));
   const rawQuery = searchParams.get('q') ?? '';
   const [queryInput, setQueryInput] = useState(() => rawQuery);
+  const [debouncedQuery, setDebouncedQuery] = useState(() => rawQuery.trim());
   const [editorsPickOnly, setEditorsPickOnly] = useState(false);
-  const query = queryInput.trim();
+  const debounceTimerRef = useRef<number | null>(null);
+  const query = debouncedQuery;
 
   useEffect(() => {
     if (navigationType !== 'REPLACE') {
       setQueryInput(rawQuery);
+      setDebouncedQuery(rawQuery.trim());
     }
   }, [navigationType, rawQuery]);
+
+  useEffect(() => {
+    return () => {
+      if (debounceTimerRef.current !== null) {
+        window.clearTimeout(debounceTimerRef.current);
+      }
+    };
+  }, []);
 
   const {
     data: summaryData,
@@ -197,7 +208,12 @@ export function ArchivePage() {
   };
 
   const resetFilters = () => {
+    if (debounceTimerRef.current !== null) {
+      window.clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
     setQueryInput('');
+    setDebouncedQuery('');
     setEditorsPickOnly(false);
     const empty = new URLSearchParams();
     latestSearchParamsRef.current = empty;
@@ -273,8 +289,13 @@ export function ArchivePage() {
 
   const handleQuerySubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (debounceTimerRef.current !== null) {
+      window.clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
     const trimmed = queryInput.trim();
     setQueryInput(trimmed);
+    setDebouncedQuery(trimmed);
     updateParams({ q: trimmed });
   };
 
@@ -397,7 +418,15 @@ export function ArchivePage() {
                 onChange={(event) => {
                   const nextVal = event.target.value;
                   setQueryInput(nextVal);
-                  updateParams({ q: nextVal.trim() }, true);
+                  if (debounceTimerRef.current !== null) {
+                    window.clearTimeout(debounceTimerRef.current);
+                  }
+                  debounceTimerRef.current = window.setTimeout(() => {
+                    debounceTimerRef.current = null;
+                    const trimmed = nextVal.trim();
+                    setDebouncedQuery(trimmed);
+                    updateParams({ q: trimmed }, true);
+                  }, 300);
                 }}
                 placeholder="Judul, topik, penulis..."
                 className="flex-1 min-w-0 min-h-[44px] px-3 text-sm bg-transparent text-[#0A0A0C] dark:text-[#FFFFFF] placeholder:text-[#5C5C66] dark:placeholder:text-[#A1A1AA] focus:outline-none"

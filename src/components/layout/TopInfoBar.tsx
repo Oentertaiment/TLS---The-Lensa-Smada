@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Moon, Search, Sun, X } from 'lucide-react';
-import { useToast } from '../../context/ToastContext';
 import { useTheme } from '../../hooks/useTheme';
 import { formatIndonesianDate } from '../../utils/date';
 import { SearchBar } from '../common/SearchBar';
@@ -18,7 +17,6 @@ function formatLocalIsoDate(date: Date): string {
 
 export function TopInfoBar() {
   const { theme, toggleTheme } = useTheme();
-  const { showToast } = useToast();
   const { pathname, search } = useLocation();
   const [searchOpen, setSearchOpen] = useState(false);
   const searchToggleBtnRef = useRef<HTMLButtonElement>(null);
@@ -87,16 +85,7 @@ export function TopInfoBar() {
 
             <button
               type="button"
-              onClick={() => {
-                const nextTheme = theme === 'dark' ? 'light' : 'dark';
-                toggleTheme();
-                showToast({
-                  tone: 'info',
-                  title: nextTheme === 'dark' ? 'Mode Gelap Aktif' : 'Mode Terang Aktif',
-                  description: 'Preferensi tampilan tersimpan di peramban Anda.',
-                  durationMs: 2400,
-                });
-              }}
+              onClick={toggleTheme}
               aria-label={
                 theme === 'dark'
                   ? 'Aktifkan mode terang'

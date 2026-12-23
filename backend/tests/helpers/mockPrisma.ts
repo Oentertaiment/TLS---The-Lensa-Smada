@@ -2,12 +2,14 @@ import crypto from 'node:crypto';
 import type {
   AccessLevel,
   ArticleStatus,
+  CommentStatus,
   ContactMessageStatus,
   EditorialRole,
   MediaKind,
   MultimediaStatus,
   MultimediaType,
   PrismaClient,
+  ReactionKind,
 } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import {
@@ -177,6 +179,26 @@ interface AuditLogRow {
   createdAt: Date;
 }
 
+interface ArticleReactionRow {
+  id: string;
+  articleId: string;
+  kind: ReactionKind;
+  voterHash: string;
+  createdAt: Date;
+}
+
+interface ArticleCommentRow {
+  id: string;
+  articleId: string;
+  authorName: string;
+  authorLabel: string | null;
+  body: string;
+  status: CommentStatus;
+  ipHash: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 function genId(prefix: string): string {
   return `${prefix}_${crypto.randomBytes(6).toString('hex')}`;
 }
@@ -249,6 +271,8 @@ export async function createMockPrismaClient(): Promise<{
   const contactMessages: ContactMessageRow[] = [];
   const sitePages: SitePageRow[] = [];
   const auditLogs: AuditLogRow[] = [];
+  const articleReactions: ArticleReactionRow[] = [];
+  const articleComments: ArticleCommentRow[] = [];
 
   const now = new Date();
   const baseUrl = 'http://localhost:9000/tls-media';
@@ -468,6 +492,11 @@ export async function createMockPrismaClient(): Promise<{
         )
           return true;
         if (clause.excerpt && matchStringFilter(a.excerpt, clause.excerpt))
+          return true;
+        if (
+          clause.authorName &&
+          matchStringFilter(a.authorName, clause.authorName)
+        )
           return true;
         if (clause.articleTags) {
           const someTag = (
@@ -1119,6 +1148,152 @@ export async function createMockPrismaClient(): Promise<{
         };
         auditLogs.push(row);
         return row;
+      },
+    },
+
+    articleReaction: {
+      findMany: async ({
+        where,
+      }: {
+        where?: { articleId?: string; kind?: ReactionKind; voterHash?: string };
+      } = {}) =>
+        articleReactions.filter((r) => {
+          if (where?.articleId && r.articleId !== where.articleId) return false;
+          if (where?.kind && r.kind !== where.kind) return false;
+          if (where?.voterHash && r.voterHash !== where.voterHash) return false;
+          return true;
+        }),
+      findFirst: async ({
+        where,
+      }: {
+        where?: { articleId?: string; kind?: ReactionKind; voterHash?: string };
+      } = {}) =>
+        articleReactions.find((r) => {
+          if (where?.articleId && r.articleId !== where.articleId) return false;
+          if (where?.kind && r.kind !== where.kind) return false;
+          if (where?.voterHash && r.voterHash !== where.voterHash) return false;
+          return true;
+        }) ?? null,
+      create: async ({ data }: { data: Partial<ArticleReactionRow> }) => {
+        const row: ArticleReactionRow = {
+          id: genId('rxn'),
+          articleId: data.articleId!,
+          kind: data.kind!,
+          voterHash: data.voterHash!,
+          createdAt: new Date(),
+        };
+        articleReactions.push(row);
+        return row;
+      },
+      delete: async ({ where }: { where: { id: string } }) => {
+        const idx = articleReactions.findIndex((r) => r.id === where.id);
+        return articleReactions.splice(idx, 1)[0];
+      },
+    },
+
+    articleComment: {
+      findMany: async ({
+        where,
+        skip,
+        take,
+        include,
+      }: {
+        where?: {
+          articleId?: string;
+          status?: CommentStatus;
+          OR?: Array<Record<string, unknown>>;
+        };
+        skip?: number;
+        take?: number;
+        include?: { article?: unknown };
+      } = {}) => {
+        let filtered = articleComments.filter((c) => {
+          if (where?.articleId && c.articleId !== where.articleId) return false;
+          if (where?.status && c.status !== where.status) return false;
+          if (Array.isArray(where?.OR)) {
+            const matched = where.OR.some((clause) => {
+              if (
+                clause.authorName &&
+                matchStringFilter(c.authorName, clause.authorName)
+              )
+                return true;
+              if (clause.body && matchStringFilter(c.body, clause.body))
+                return true;
+              return false;
+            });
+            if (!matched) return false;
+          }
+          return true;
+        });
+        filtered = [...filtered].sort(
+          (a, b) => b.createdAt.getTime() - a.createdAt.getTime(),
+        );
+        if (skip !== undefined) filtered = filtered.slice(skip);
+        if (take !== undefined) filtered = filtered.slice(0, take);
+        if (include?.article) {
+          return filtered.map((c) => {
+            const art = articles.find((a) => a.id === c.articleId)!;
+            return {
+              ...c,
+              article: { id: art.id, slug: art.slug, title: art.title },
+            };
+          });
+        }
+        return filtered;
+      },
+      findUnique: async ({ where }: { where: { id: string } }) =>
+        articleComments.find((c) => c.id === where.id) ?? null,
+      count: async ({
+        where,
+      }: {
+        where?: {
+          articleId?: string;
+          status?: CommentStatus;
+          OR?: Array<Record<string, unknown>>;
+        };
+      } = {}) =>
+        articleComments.filter((c) => {
+          if (where?.articleId && c.articleId !== where.articleId) return false;
+          if (where?.status && c.status !== where.status) return false;
+          if (Array.isArray(where?.OR)) {
+            return where.OR.some(
+              (clause) =>
+                (clause.authorName &&
+                  matchStringFilter(c.authorName, clause.authorName)) ||
+                (clause.body && matchStringFilter(c.body, clause.body)),
+            );
+          }
+          return true;
+        }).length,
+      create: async ({ data }: { data: Partial<ArticleCommentRow> }) => {
+        const row: ArticleCommentRow = {
+          id: genId('cmt'),
+          articleId: data.articleId!,
+          authorName: data.authorName!,
+          authorLabel: data.authorLabel ?? null,
+          body: data.body!,
+          status: data.status ?? 'APPROVED',
+          ipHash: data.ipHash!,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        };
+        articleComments.push(row);
+        return row;
+      },
+      update: async ({
+        where,
+        data,
+      }: {
+        where: { id: string };
+        data: Partial<ArticleCommentRow>;
+      }) => {
+        const target = articleComments.find((c) => c.id === where.id)!;
+        Object.assign(target, data, { updatedAt: new Date() });
+        return target;
+      },
+      delete: async ({ where }: { where: { id: string } }) => {
+        const idx = articleComments.findIndex((c) => c.id === where.id);
+        return articleComments.splice(idx, 1)[0];
       },
     },
   };

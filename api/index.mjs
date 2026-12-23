@@ -1,8 +1,18 @@
 import fs from 'node:fs';
 import { buildApp } from '../backend/dist/app.js';
+import { getPrismaClient } from '../backend/dist/config/database.js';
+import { loadEnv } from '../backend/dist/config/env.js';
 
 let appPromise = null;
+let cachedEnv = null;
 let cachedIndexHtml = null;
+
+function getEnv() {
+  if (!cachedEnv) {
+    cachedEnv = loadEnv();
+  }
+  return cachedEnv;
+}
 
 function getApp() {
   if (!appPromise) {
@@ -65,7 +75,7 @@ function injectOpenGraphTags(template, meta) {
 
   let html = template.replace(
     /<title>[\s\S]*?<\/title>/i,
-    `<title>${titleEsc}</title>`,
+    () => `<title>${titleEsc}</title>`,
   );
 
   const replacements = [
@@ -124,7 +134,14 @@ function injectOpenGraphTags(template, meta) {
   ];
 
   for (const [pattern, replacement] of replacements) {
-    html = html.replace(pattern, replacement);
+    html = html.replace(pattern, () => replacement);
+  }
+
+  if (meta.noindex) {
+    html = html.replace(
+      /<\/head>/i,
+      () => '    <meta name="robots" content="noindex, nofollow" />\n  </head>',
+    );
   }
 
   return html;
@@ -140,15 +157,19 @@ async function handleArticleOgHtml(req, res, rawSlug) {
   }
 
   let html = template;
+  let statusCode = 200;
+  let foundArticle = false;
+
   try {
-    const app = await getApp();
+    const env = getEnv();
+    const prisma = getPrismaClient(env.DATABASE_URL);
     const siteOrigin = (
-      app.env?.SITE_PUBLIC_URL || 'https://tls-the-lensa-smada.vercel.app'
+      env.SITE_PUBLIC_URL || 'https://tls-the-lensa-smada.vercel.app'
     ).replace(/\/+$/, '');
     const normalizedSlug = decodeURIComponent(rawSlug).trim().toLowerCase();
 
     if (normalizedSlug) {
-      const article = await app.prisma.article.findFirst({
+      const article = await prisma.article.findFirst({
         where: {
           slug: normalizedSlug,
           status: 'PUBLISHED',
@@ -170,11 +191,12 @@ async function handleArticleOgHtml(req, res, rawSlug) {
       });
 
       if (article) {
+        foundArticle = true;
         const candidates = [
           article.featuredImage?.ogVariantUrl,
           article.featuredImage?.publicUrl,
         ];
-        let imageUrl = `${siteOrigin}/og-cover.png`;
+        let imageUrl = `${siteOrigin}/api/v1/og/${encodeURIComponent(article.slug)}.png`;
         for (const candidate of candidates) {
           if (
             typeof candidate === 'string' &&
@@ -198,17 +220,45 @@ async function handleArticleOgHtml(req, res, rawSlug) {
           imageAlt: article.featuredImageAlt || article.title,
           ogType: 'article',
         });
+      } else {
+        statusCode = 404;
+        html = injectOpenGraphTags(template, {
+          title: 'Artikel Tidak Ditemukan — THE LENSA SMADA (TLS)',
+          description:
+            'Artikel yang Anda cari tidak tersedia atau telah dipindahkan di portal THE LENSA SMADA.',
+          url: `${siteOrigin}/artikel/${encodeURIComponent(normalizedSlug)}`,
+          imageUrl: `${siteOrigin}/og-cover.png`,
+          imageType: 'image/png',
+          imageAlt: 'THE LENSA SMADA (TLS)',
+          ogType: 'website',
+          noindex: true,
+        });
       }
+    } else {
+      statusCode = 404;
+      html = injectOpenGraphTags(template, {
+        title: 'Artikel Tidak Ditemukan — THE LENSA SMADA (TLS)',
+        description:
+          'Artikel yang Anda cari tidak tersedia di portal THE LENSA SMADA.',
+        url: `${siteOrigin}/artikel`,
+        imageUrl: `${siteOrigin}/og-cover.png`,
+        imageType: 'image/png',
+        imageAlt: 'THE LENSA SMADA (TLS)',
+        ogType: 'website',
+        noindex: true,
+      });
     }
   } catch {
     // Fallback gracefully to static SPA template if DB query fails
   }
 
-  res.statusCode = 200;
+  res.statusCode = statusCode;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader(
     'Cache-Control',
-    'public, max-age=0, s-maxage=60, stale-while-revalidate=300',
+    foundArticle
+      ? 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600'
+      : 'public, max-age=0, s-maxage=30',
   );
   if (req.method === 'HEAD') {
     res.end();
@@ -235,6 +285,8 @@ export default async function handler(req, res) {
     req.url = qs ? `${forwardedPath}?${qs}` : forwardedPath;
   } else if (parsed.pathname === '/sitemap.xml') {
     req.url = '/api/v1/sitemap.xml';
+  } else if (parsed.pathname === '/rss.xml') {
+    req.url = '/api/v1/rss.xml';
   }
 
   const app = await getApp();

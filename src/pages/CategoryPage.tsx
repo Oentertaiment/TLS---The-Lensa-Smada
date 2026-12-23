@@ -21,13 +21,16 @@ import type {
   CategorySlug,
 } from '../types/editorial';
 
-const PAGE_SIZE = 2;
+const REST_PAGE_SIZE = 9;
+const DEMO_PAGE_SIZE = 2;
 
 export interface CategoryPageProps {
   categorySlug: CategorySlug;
 }
 
 export function CategoryPage({ categorySlug }: CategoryPageProps) {
+  const isRestMode = apiClient.isRestMode();
+  const pageSize = isRestMode ? REST_PAGE_SIZE : DEMO_PAGE_SIZE;
   const fallbackMeta = CATEGORY_MAP[categorySlug];
 
   const [timeRange, setTimeRange] = useState<ArticleTimeRange>('all');
@@ -97,16 +100,15 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
   };
 
   const filtered = articlesResult?.items ?? [];
-  const hasDemoItems =
-    !apiClient.isRestMode() || filtered.some((item) => item.isDemo);
+  const hasDemoItems = !isRestMode && filtered.some((item) => item.isDemo);
 
   const featured = filtered[0];
   const secondary = filtered.slice(1);
-  const totalPages = Math.max(1, Math.ceil(secondary.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(secondary.length / pageSize));
   const safePage = Math.min(currentPage, totalPages);
   const effectiveTotalPages = extraLoadedCount > 0 ? safePage : totalPages;
-  const startIdx = (safePage - 1) * PAGE_SIZE;
-  const endIdx = startIdx + PAGE_SIZE + extraLoadedCount;
+  const startIdx = (safePage - 1) * pageSize;
+  const endIdx = startIdx + pageSize + extraLoadedCount;
   const pagedSecondary = secondary.slice(startIdx, endIdx);
   const hasMore = endIdx < secondary.length;
   const shownSecondaryCount = Math.min(endIdx, secondary.length) - startIdx;
@@ -205,7 +207,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
                     setExtraLoadedCount(0);
                   }}
                   onLoadMore={() =>
-                    setExtraLoadedCount((prev) => prev + PAGE_SIZE)
+                    setExtraLoadedCount((prev) => prev + pageSize)
                   }
                   hasMore={hasMore}
                   loadMoreLabel="Muat Lebih Banyak"

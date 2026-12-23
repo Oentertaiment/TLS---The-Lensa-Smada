@@ -29,14 +29,66 @@ export const safeUrlSchema = z
     message: 'URL harus menggunakan protokol http/https atau path relatif aman.',
   });
 
+const ALLOWED_EMBED_HOSTS = new Set([
+  'youtube.com',
+  'www.youtube.com',
+  'm.youtube.com',
+  'youtu.be',
+  'www.youtube-nocookie.com',
+  'youtube-nocookie.com',
+  'instagram.com',
+  'www.instagram.com',
+]);
+
+export function isSafeEmbedUrl(
+  url: string,
+  embedType?: 'youtube' | 'instagram',
+): boolean {
+  const trimmed = url.trim();
+  if (!trimmed || FORBIDDEN_PROTOCOL_RE.test(trimmed)) {
+    return false;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return false;
+    }
+    const host = parsed.hostname.toLowerCase();
+    if (!ALLOWED_EMBED_HOSTS.has(host)) {
+      return false;
+    }
+    if (embedType === 'youtube') {
+      return host.includes('youtube') || host === 'youtu.be';
+    }
+    if (embedType === 'instagram') {
+      return host.includes('instagram.com');
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export const articleBlockSchema = z
   .object({
-    type: z.enum(['paragraph', 'heading', 'subheading', 'blockquote', 'image']),
+    type: z.enum([
+      'paragraph',
+      'heading',
+      'subheading',
+      'blockquote',
+      'image',
+      'list',
+      'embed',
+    ]),
     text: z.string().trim().max(10_000).optional(),
     imageUrl: safeUrlSchema.optional(),
     imageAlt: z.string().trim().max(300).optional(),
     caption: z.string().trim().max(1000).optional(),
     credit: z.string().trim().max(200).optional(),
+    ordered: z.boolean().optional(),
+    items: z.array(z.string().trim().min(1).max(1000)).max(40).optional(),
+    embedType: z.enum(['youtube', 'instagram']).optional(),
+    embedUrl: z.string().trim().max(2048).optional(),
   })
   .superRefine((block, ctx) => {
     if (block.type === 'image') {
@@ -45,6 +97,29 @@ export const articleBlockSchema = z
           code: z.ZodIssueCode.custom,
           path: ['imageUrl'],
           message: 'Blok gambar wajib menyertakan imageUrl yang aman.',
+        });
+      }
+    } else if (block.type === 'list') {
+      if (!block.items || block.items.length === 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['items'],
+          message: 'Blok daftar wajib memiliki minimal 1 butir item.',
+        });
+      }
+    } else if (block.type === 'embed') {
+      if (!block.embedType) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['embedType'],
+          message: 'Blok sematan wajib menentukan jenis embed (youtube/instagram).',
+        });
+      }
+      if (!block.embedUrl || !isSafeEmbedUrl(block.embedUrl, block.embedType)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['embedUrl'],
+          message: 'URL sematan hanya mendukung tautan resmi YouTube atau Instagram.',
         });
       }
     } else if (!block.text || block.text.length === 0) {

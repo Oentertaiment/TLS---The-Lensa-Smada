@@ -81,7 +81,7 @@ export function MultimediaPreviewSection({
                   <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#EEFF73]">
                     {item.category}
                   </p>
-                  <h3 className="font-sans text-sm sm:text-base font-extrabold uppercase leading-snug text-[#FFFFFF]">
+                  <h3 className="font-sans text-sm sm:text-base font-extrabold leading-snug text-[#FFFFFF]">
                     <Link
                       to={ROUTES.MULTIMEDIA}
                       className="hover:text-[#EEFF73] transition-colors"

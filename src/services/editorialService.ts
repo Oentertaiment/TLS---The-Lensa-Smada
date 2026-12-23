@@ -1,16 +1,22 @@
-import {
-  ABOUT_CONTENT,
-  CONTACT_INFO,
-  EDITORIAL_GUIDELINES,
-  PRIVACY_POLICY,
-  type AboutContent,
-  type ContactInfo,
-  type EditorialGuidelinesContent,
-  type PrivacyPolicyContent,
+import type {
+  AboutContent,
+  ContactInfo,
+  EditorialGuidelinesContent,
+  PrivacyPolicyContent,
 } from '../data/editorial';
-import { EDITORIAL_ROLE_ORDER, EDITORIAL_TEAM } from '../data/team';
 import type { EditorialMember, EditorialRole } from '../types/editorial';
 import { apiClient, unwrapApiResponse } from './apiClient';
+
+const ROLE_ORDER: readonly EditorialRole[] = [
+  'Pemimpin Ekskul Jurnalistik',
+  'Redaktur',
+  'Editor',
+  'Reporter',
+  'Fotografer',
+  'Videografer',
+  'Desainer',
+  'Anggota tim',
+];
 
 export interface ContactMessagePayload {
   name: string;
@@ -44,35 +50,8 @@ interface SitePageEnvelope<T> {
   updatedAt: string;
 }
 
-export function getEditorialTeam(): EditorialMember[] {
-  return [...EDITORIAL_TEAM];
-}
-
-export function getTeamByRole(role?: EditorialRole): EditorialMember[] {
-  if (!role) {
-    return getEditorialTeam();
-  }
-  return EDITORIAL_TEAM.filter((member) => member.role === role);
-}
-
 export function getEditorialRoleOrder(): EditorialRole[] {
-  return [...EDITORIAL_ROLE_ORDER];
-}
-
-export function getAboutContent(): AboutContent {
-  return ABOUT_CONTENT;
-}
-
-export function getEditorialGuidelines(): EditorialGuidelinesContent {
-  return EDITORIAL_GUIDELINES;
-}
-
-export function getPrivacyPolicy(): PrivacyPolicyContent {
-  return PRIVACY_POLICY;
-}
-
-export function getContactInfo(): ContactInfo {
-  return CONTACT_INFO;
+  return [...ROLE_ORDER];
 }
 
 export async function fetchEditorialTeam(
@@ -80,7 +59,11 @@ export async function fetchEditorialTeam(
   signal?: AbortSignal,
 ): Promise<EditorialMember[]> {
   if (!apiClient.isRestMode()) {
-    return getTeamByRole(role);
+    const { EDITORIAL_TEAM } = await import('../data/team');
+    if (!role) {
+      return [...EDITORIAL_TEAM];
+    }
+    return EDITORIAL_TEAM.filter((member) => member.role === role);
   }
   const res = await apiClient.get<EditorialMember[]>('/team', {
     signal,
@@ -91,11 +74,11 @@ export async function fetchEditorialTeam(
 
 async function fetchSitePage<T>(
   slug: 'tentang-kami' | 'pedoman-redaksi' | 'kebijakan-privasi' | 'kontak-info',
-  fallback: () => T,
+  loadFallback: () => Promise<T>,
   signal?: AbortSignal,
 ): Promise<T> {
   if (!apiClient.isRestMode()) {
-    return fallback();
+    return loadFallback();
   }
   const res = await apiClient.get<SitePageEnvelope<T>>(`/pages/${slug}`, {
     signal,
@@ -107,23 +90,39 @@ async function fetchSitePage<T>(
 export function fetchAboutContent(
   signal?: AbortSignal,
 ): Promise<AboutContent> {
-  return fetchSitePage('tentang-kami', getAboutContent, signal);
+  return fetchSitePage(
+    'tentang-kami',
+    async () => (await import('../data/editorial')).ABOUT_CONTENT,
+    signal,
+  );
 }
 
 export function fetchEditorialGuidelines(
   signal?: AbortSignal,
 ): Promise<EditorialGuidelinesContent> {
-  return fetchSitePage('pedoman-redaksi', getEditorialGuidelines, signal);
+  return fetchSitePage(
+    'pedoman-redaksi',
+    async () => (await import('../data/editorial')).EDITORIAL_GUIDELINES,
+    signal,
+  );
 }
 
 export function fetchPrivacyPolicy(
   signal?: AbortSignal,
 ): Promise<PrivacyPolicyContent> {
-  return fetchSitePage('kebijakan-privasi', getPrivacyPolicy, signal);
+  return fetchSitePage(
+    'kebijakan-privasi',
+    async () => (await import('../data/editorial')).PRIVACY_POLICY,
+    signal,
+  );
 }
 
 export function fetchContactInfo(signal?: AbortSignal): Promise<ContactInfo> {
-  return fetchSitePage('kontak-info', getContactInfo, signal);
+  return fetchSitePage(
+    'kontak-info',
+    async () => (await import('../data/editorial')).CONTACT_INFO,
+    signal,
+  );
 }
 
 export function validateContactPayload(
@@ -259,13 +258,7 @@ export async function submitContactMessage(
 }
 
 export const editorialService = {
-  getEditorialTeam,
-  getTeamByRole,
   getEditorialRoleOrder,
-  getAboutContent,
-  getEditorialGuidelines,
-  getPrivacyPolicy,
-  getContactInfo,
   fetchEditorialTeam,
   fetchAboutContent,
   fetchEditorialGuidelines,

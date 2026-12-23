@@ -89,13 +89,18 @@ export function HeroHeadlineSection({
           {/* Giant horizontal display typography with masking text reveal */}
           <h1
             id="hero-headline-heading"
-            className="w-full text-center font-sans font-black uppercase tracking-[-0.045em] leading-[0.88] text-[#FFFFFF] text-[clamp(2.5rem,9.6vw,7.4rem)] select-none"
+            className="w-full text-center font-sans select-none space-y-2"
           >
-            <MaskedTextReveal immediate>EXPLORE SMADA</MaskedTextReveal>
+            <span className="block text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-[#EEFF73]">
+              THE LENSA SMADA — Portal Berita SMA Negeri 2 Baubau
+            </span>
+            <span className="block font-black uppercase tracking-[-0.045em] leading-[0.88] text-[#FFFFFF] text-[clamp(2.5rem,9.2vw,7.1rem)]">
+              <MaskedTextReveal immediate>EXPLORE SMADA</MaskedTextReveal>
+            </span>
           </h1>
 
           {/* Central 3-card tilted stacked photo deck with fan-out hover & 3D tilt */}
-          <div className="tls-card-stack relative -mt-4 sm:-mt-8 lg:-mt-12 flex items-center justify-center w-full max-w-[360px] sm:max-w-[440px]">
+          <div className="tls-card-stack relative mt-6 sm:mt-8 lg:mt-10 flex items-center justify-center w-full max-w-[360px] sm:max-w-[440px]">
             {/* Left tilted card */}
             <button
               type="button"
@@ -112,6 +117,8 @@ export function HeroHeadlineSection({
                 alt={leftCard.featuredImage.alt || leftCard.title}
                 width={900}
                 height={1200}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover opacity-80"
               />
             </button>
@@ -130,6 +137,8 @@ export function HeroHeadlineSection({
                 alt={rightCard.featuredImage.alt || rightCard.title}
                 width={900}
                 height={1200}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover opacity-80"
               />
             </button>
@@ -142,6 +151,8 @@ export function HeroHeadlineSection({
                   alt={activeArticle.featuredImage.alt || activeArticle.title}
                   width={900}
                   height={1200}
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <div
@@ -175,9 +186,10 @@ export function HeroHeadlineSection({
                       {formatShortIndonesianDate(activeArticle.publishedAt)}
                     </time>
                   </div>
-                  <p className="font-sans text-sm font-extrabold uppercase leading-snug text-[#FFFFFF] line-clamp-2">
+                  <p className="font-sans text-sm font-extrabold leading-snug text-[#FFFFFF] line-clamp-2">
                     <Link
                       to={getArticleDetailPath(activeArticle.slug)}
+                      viewTransition
                       className="hover:text-[#EEFF73] transition-colors"
                     >
                       {activeArticle.title}
@@ -196,7 +208,7 @@ export function HeroHeadlineSection({
                 <span className="tls-shimmer-text-lime font-extrabold">
                   Stories • Facts • Perspectives
                 </span>{' '}
-                dari lingkungan pelajar SMADA secara akurat.
+                dari lingkungan pelajar SMA Negeri 2 Baubau secara akurat
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <div className="flex items-center gap-2">

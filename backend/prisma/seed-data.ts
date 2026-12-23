@@ -127,17 +127,17 @@ export const SEED_CATEGORIES: SeedCategory[] = [
   {
     slug: 'kegiatan-sekolah',
     label: 'Kegiatan Sekolah',
-    accentLabel: 'School Spotlight',
+    accentLabel: 'Sorotan Kegiatan',
     description:
-      'Liputan agenda OSIS, ekstrakurikuler, upacara, serta festival tahunan sekolah.',
+      'Liputan agenda OSIS, ekstrakurikuler, upacara, serta festival tahunan SMA Negeri 2 Baubau.',
     sortOrder: 2,
   },
   {
     slug: 'prestasi',
     label: 'Prestasi',
-    accentLabel: 'Achievements & Inspiration',
+    accentLabel: 'Prestasi & Inspirasi',
     description:
-      'Capaian membanggakan siswa, guru, dan tim sekolah di tingkat daerah hingga nasional.',
+      'Capaian membanggakan siswa, guru, dan tim SMA Negeri 2 Baubau di tingkat daerah hingga nasional.',
     sortOrder: 3,
   },
   {
@@ -145,7 +145,7 @@ export const SEED_CATEGORIES: SeedCategory[] = [
     label: 'Cerita Siswa',
     accentLabel: 'Potret Pelajar',
     description:
-      'Kisah keseharian, pengalaman inspiratif, dan potret kehidupan pelajar SMA Negeri 2.',
+      'Kisah keseharian, pengalaman inspiratif, dan potret kehidupan pelajar SMA Negeri 2 Baubau.',
     sortOrder: 4,
   },
   {
@@ -1017,9 +1017,9 @@ export const SEED_SITE_PAGES: SeedSitePage[] = [
       title: 'Tentang Kami',
       subtitle: 'Profil Redaksi Ekstrakurikuler Jurnalistik',
       tagline: 'Stories • Facts • Perspectives',
-      descriptionLabel: 'Official Student Journalism Media.',
+      descriptionLabel: 'Media Jurnalisme Resmi Pelajar SMA Negeri 2 Baubau',
       summary:
-        'THE LENSA SMADA (TLS) adalah portal jurnalisme dan berita sekolah yang dikelola oleh ekstrakurikuler jurnalistik SMA Negeri 2 sebagai ruang informasi faktual, dokumentasi kegiatan, dan wadah gagasan pelajar bagi siswa, guru, orang tua, alumni, serta masyarakat umum.',
+        'THE LENSA SMADA (TLS) adalah portal jurnalisme dan berita resmi sekolah yang dikelola oleh ekstrakurikuler jurnalistik SMA Negeri 2 Baubau sebagai ruang informasi faktual, dokumentasi kegiatan, dan wadah gagasan pelajar bagi siswa, guru, orang tua, alumni, serta masyarakat umum.',
       vision:
         'Menjadi media jurnalisme pelajar yang kredibel, beretika, informatif, dan inspiratif dalam merekam denyut kehidupan serta prestasi warga sekolah.',
       mission: [
@@ -1146,8 +1146,10 @@ export const SEED_SITE_PAGES: SeedSitePage[] = [
     title: 'Info Kontak',
     contentJson: {
       email: 'redaksi@thelensa-smada.sch.id',
-      address: 'Ruang Redaksi Ekskul Jurnalistik, Gedung Utama SMA Negeri 2',
-      operationalHours: 'Senin – Jumat, pukul 14.30 – 17.00 WIB (Jam Ekstrakurikuler)',
+      address:
+        'SMA Negeri 2 Baubau — Jl. Betoambari No. 67, Kel. Tanganapada, Kec. Murhum, Kota Baubau, Sulawesi Tenggara 93725',
+      operationalHours:
+        'Senin – Jumat, pukul 14.30 – 17.00 WITA (Jam Ekstrakurikuler)',
       channels: [
         {
           label: 'Surel Redaksi',
@@ -1155,14 +1157,15 @@ export const SEED_SITE_PAGES: SeedSitePage[] = [
           note: 'Untuk pengiriman rilis kegiatan, naskah opini siswa, dan hak jawab.',
         },
         {
-          label: 'Sekretariat Redaksi',
-          value: 'Ruang Ekstrakurikuler Jurnalistik, Gedung Utama SMA Negeri 2',
-          note: 'Koordinasi tatap muka dan penyerahan kliping cetak.',
+          label: 'Alamat Sekolah & Sekretariat Redaksi',
+          value:
+            'SMA Negeri 2 Baubau — Jl. Betoambari No. 67, Kel. Tanganapada, Kec. Murhum, Kota Baubau, Sulawesi Tenggara 93725',
+          note: 'Ruang Ekstrakurikuler Jurnalistik SMA Negeri 2 Baubau.',
         },
         {
-          label: 'Kanal Publikasi Resmi',
-          value: '@thelensasmada',
-          note: 'Kanal publikasi media sosial resmi ekstrakurikuler jurnalistik SMA Negeri 2.',
+          label: 'Instagram & YouTube Resmi',
+          value: '@jurnalistik_smadabaubau • YouTube @JurnalisSmada',
+          note: 'Kanal publikasi media sosial resmi ekstrakurikuler jurnalistik SMA Negeri 2 Baubau.',
         },
       ],
       inquiryTopics: [

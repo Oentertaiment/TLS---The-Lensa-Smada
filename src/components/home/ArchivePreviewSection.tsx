@@ -119,7 +119,7 @@ export function ArchivePreviewSection({
                   <p className="text-[10px] font-black uppercase tracking-wider text-[#EEFF73]">
                     Arsip Terindeks • {summary[0]?.year ?? 2026}
                   </p>
-                  <p className="mt-0.5 text-xs font-extrabold uppercase line-clamp-1">
+                  <p className="mt-0.5 text-xs font-extrabold line-clamp-1">
                     {showcaseArticle.title}
                   </p>
                 </div>

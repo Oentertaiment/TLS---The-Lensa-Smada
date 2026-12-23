@@ -55,6 +55,8 @@ const BLOCK_TYPE_LABELS: Record<ArticleBlock['type'], string> = {
   subheading: 'Sub-Judul (H3)',
   blockquote: 'Kutipan',
   image: 'Gambar Inline',
+  list: 'Daftar / Poin',
+  embed: 'Sematan YouTube/IG',
 };
 
 interface ArticleFormState {
@@ -224,7 +226,16 @@ export function CmsArticlesPage() {
         ...prev.blocks,
         type === 'image'
           ? { type: 'image', imageUrl: '', imageAlt: '', caption: '', credit: '' }
-          : { type, text: '' },
+          : type === 'list'
+            ? { type: 'list', ordered: false, items: [''] }
+            : type === 'embed'
+              ? {
+                  type: 'embed',
+                  embedType: 'youtube',
+                  embedUrl: '',
+                  caption: '',
+                }
+              : { type, text: '' },
       ],
     }));
   };
@@ -276,16 +287,36 @@ export function CmsArticlesPage() {
             ...(block.credit?.trim() ? { credit: block.credit.trim() } : {}),
           };
         }
+        if (block.type === 'list') {
+          const cleanItems = (block.items ?? [])
+            .map((item) => item.trim())
+            .filter(Boolean);
+          return {
+            type: 'list' as const,
+            ordered: Boolean(block.ordered),
+            items: cleanItems,
+          };
+        }
+        if (block.type === 'embed') {
+          return {
+            type: 'embed' as const,
+            embedType: block.embedType ?? 'youtube',
+            embedUrl: block.embedUrl?.trim() ?? '',
+            ...(block.caption?.trim() ? { caption: block.caption.trim() } : {}),
+          };
+        }
         return {
           type: block.type,
           text: block.text?.trim() ?? '',
         };
       })
-      .filter((block) =>
-        block.type === 'image'
-          ? Boolean(block.imageUrl)
-          : Boolean(block.text && block.text.length > 0),
-      );
+      .filter((block) => {
+        if (block.type === 'image') return Boolean(block.imageUrl);
+        if (block.type === 'list')
+          return Boolean(block.items && block.items.length > 0);
+        if (block.type === 'embed') return Boolean(block.embedUrl);
+        return Boolean(block.text && block.text.length > 0);
+      });
 
     if (cleanedBlocks.length === 0) {
       setFormError(
@@ -722,6 +753,8 @@ export function CmsArticlesPage() {
                       'subheading',
                       'blockquote',
                       'image',
+                      'list',
+                      'embed',
                     ] as const
                   ).map((blockType) => (
                     <button
@@ -838,16 +871,87 @@ export function CmsArticlesPage() {
                           />
                         </div>
                       </div>
+                    ) : block.type === 'list' ? (
+                      <div className="space-y-2">
+                        <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(block.ordered)}
+                            onChange={(e) =>
+                              updateBlock(index, { ordered: e.target.checked })
+                            }
+                          />
+                          <span>Daftar Bernomor (1, 2, 3)</span>
+                        </label>
+                        <textarea
+                          rows={3}
+                          value={(block.items ?? []).join('\n')}
+                          onChange={(e) =>
+                            updateBlock(index, {
+                              items: e.target.value.split('\n'),
+                            })
+                          }
+                          placeholder="Tulis satu poin per baris..."
+                          className="w-full px-3 py-2 text-sm bg-[#FFFFFF] dark:bg-[#141418] border border-[#D1D1D9] dark:border-[#3A3A44] rounded-xl"
+                        />
+                      </div>
+                    ) : block.type === 'embed' ? (
+                      <div className="space-y-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                          <select
+                            value={block.embedType ?? 'youtube'}
+                            onChange={(e) =>
+                              updateBlock(index, {
+                                embedType: e.target.value as
+                                  | 'youtube'
+                                  | 'instagram',
+                              })
+                            }
+                            className="min-h-[38px] px-3 text-xs bg-[#FFFFFF] dark:bg-[#141418] border border-[#D1D1D9] dark:border-[#3A3A44] rounded-xl"
+                          >
+                            <option value="youtube">YouTube</option>
+                            <option value="instagram">Instagram</option>
+                          </select>
+                          <input
+                            type="url"
+                            value={block.embedUrl ?? ''}
+                            onChange={(e) =>
+                              updateBlock(index, { embedUrl: e.target.value })
+                            }
+                            placeholder="https://www.youtube.com/watch?v=..."
+                            className="sm:col-span-2 min-h-[38px] px-3 text-xs font-mono bg-[#FFFFFF] dark:bg-[#141418] border border-[#D1D1D9] dark:border-[#3A3A44] rounded-xl"
+                          />
+                        </div>
+                        <input
+                          type="text"
+                          value={block.caption ?? ''}
+                          onChange={(e) =>
+                            updateBlock(index, { caption: e.target.value })
+                          }
+                          placeholder="Keterangan / takarir sematan (opsional)"
+                          className="w-full min-h-[38px] px-3 text-xs bg-[#FFFFFF] dark:bg-[#141418] border border-[#D1D1D9] dark:border-[#3A3A44] rounded-xl"
+                        />
+                      </div>
                     ) : (
-                      <textarea
-                        rows={block.type === 'paragraph' ? 3 : 2}
-                        value={block.text ?? ''}
-                        onChange={(e) =>
-                          updateBlock(index, { text: e.target.value })
-                        }
-                        placeholder={`Tulis isi ${BLOCK_TYPE_LABELS[block.type].toLowerCase()}...`}
-                        className="w-full px-3 py-2 text-sm bg-[#FFFFFF] dark:bg-[#141418] border border-[#D1D1D9] dark:border-[#3A3A44] rounded-xl"
-                      />
+                      <div className="space-y-1">
+                        <textarea
+                          rows={block.type === 'paragraph' ? 3 : 2}
+                          value={block.text ?? ''}
+                          onChange={(e) =>
+                            updateBlock(index, { text: e.target.value })
+                          }
+                          placeholder={`Tulis isi ${BLOCK_TYPE_LABELS[block.type].toLowerCase()}...`}
+                          className="w-full px-3 py-2 text-sm bg-[#FFFFFF] dark:bg-[#141418] border border-[#D1D1D9] dark:border-[#3A3A44] rounded-xl"
+                        />
+                        {(block.type === 'paragraph' ||
+                          block.type === 'blockquote') && (
+                          <p className="text-[11px] text-[#5C5C66] dark:text-[#A1A1AA]">
+                            Format inline: <code>**tebal**</code>,{' '}
+                            <code>*miring*</code>,{' '}
+                            <code>[teks](https://...)</code>
+                          </p>
+                        )}
+                      </div>
                     )}
                   </div>
                 ))}

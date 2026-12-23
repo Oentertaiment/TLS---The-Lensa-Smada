@@ -2,6 +2,7 @@ import type { Prisma, PrismaClient } from '@prisma/client';
 import {
   formatArticleDto,
   formatMultimediaDto,
+  slugify,
   type ArticleDto,
   type MultimediaItemDto,
 } from '../../utils/editorial.js';
@@ -46,6 +47,8 @@ export interface PublicArticleQuery {
   year?: number;
   month?: number;
   q?: string;
+  author?: string;
+  tag?: string;
   ids?: string[];
   page: number;
   limit: number;
@@ -62,16 +65,19 @@ function scoreSearchMatch(article: ArticleDto, query: string): number {
   const titleLower = article.title.toLowerCase();
   const subLower = article.subheadline.toLowerCase();
   const excerptLower = article.excerpt.toLowerCase();
+  const authorLower = article.authorName.toLowerCase();
   const tagsLower = article.tags.map((t) => t.toLowerCase());
 
   if (titleLower.includes(normalized)) score += 12;
   if (subLower.includes(normalized)) score += 8;
   if (excerptLower.includes(normalized)) score += 5;
+  if (authorLower.includes(normalized)) score += 8;
 
   for (const term of terms) {
     if (titleLower.includes(term)) score += 5;
     if (subLower.includes(term)) score += 3;
     if (excerptLower.includes(term)) score += 2;
+    if (authorLower.includes(term)) score += 4;
     if (tagsLower.some((t) => t.includes(term))) score += 4;
   }
 
@@ -109,6 +115,7 @@ export async function listPublishedArticles(
       { title: { contains: term, mode: 'insensitive' } },
       { subheadline: { contains: term, mode: 'insensitive' } },
       { excerpt: { contains: term, mode: 'insensitive' } },
+      { authorName: { contains: term, mode: 'insensitive' } },
       {
         articleTags: {
           some: {
@@ -131,6 +138,30 @@ export async function listPublishedArticles(
   });
 
   let mapped = rows.map(formatArticleDto);
+
+  // Author filter (matches either exact case-insensitive name or slugified author name)
+  if (query.author && query.author.trim().length > 0) {
+    const targetAuthor = query.author.trim().toLowerCase();
+    const targetAuthorSlug = slugify(query.author, 120);
+    mapped = mapped.filter(
+      (item) =>
+        item.authorName.trim().toLowerCase() === targetAuthor ||
+        slugify(item.authorName, 120) === targetAuthorSlug,
+    );
+  }
+
+  // Exact tag/topic filter (matches either tag name or tag slug)
+  if (query.tag && query.tag.trim().length > 0) {
+    const targetTag = query.tag.trim().toLowerCase();
+    const targetTagSlug = slugify(query.tag, 80);
+    mapped = mapped.filter((item) =>
+      item.tags.some(
+        (t) =>
+          t.trim().toLowerCase() === targetTag ||
+          slugify(t, 80) === targetTagSlug,
+      ),
+    );
+  }
 
   // Month-only filter when year is omitted
   if (query.year === undefined && query.month !== undefined) {

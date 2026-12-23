@@ -5,9 +5,23 @@ import { readStorageItem, writeStorageItem } from '../utils/storage';
 const THEME_STORAGE_KEY = 'tls_theme';
 const THEME_CHANGE_EVENT = 'tls-theme-change';
 
+function getSystemPreferredTheme(): ThemeMode {
+  if (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches
+  ) {
+    return 'dark';
+  }
+  return 'light';
+}
+
 function getStoredTheme(): ThemeMode {
   const saved = readStorageItem(THEME_STORAGE_KEY);
-  return saved === 'dark' ? 'dark' : 'light';
+  if (saved === 'dark' || saved === 'light') {
+    return saved;
+  }
+  return getSystemPreferredTheme();
 }
 
 function applyThemeToDom(theme: ThemeMode): void {
@@ -49,7 +63,10 @@ export function useTheme(): {
 
     const handleStorageEvent = (event: StorageEvent) => {
       if (event.key === THEME_STORAGE_KEY || event.key === null) {
-        const next: ThemeMode = event.newValue === 'dark' ? 'dark' : 'light';
+        const next: ThemeMode =
+          event.newValue === 'dark' || event.newValue === 'light'
+            ? event.newValue
+            : getSystemPreferredTheme();
         themeRef.current = next;
         setThemeState(next);
         applyThemeToDom(next);

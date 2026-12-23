@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { Outlet } from 'react-router-dom';
 import { ScrollToTopButton } from '../common/ScrollToTopButton';
-import { GooeyQuickMenu } from '../motion/GooeyQuickMenu';
 import { PageTransition } from '../motion/PageTransition';
 import { Footer } from './Footer';
 import { Header } from './Header';
@@ -32,7 +31,6 @@ export function MainLayout({ children }: MainLayoutProps) {
         <Footer />
       </div>
 
-      <GooeyQuickMenu />
       <ScrollToTopButton />
     </div>
   );

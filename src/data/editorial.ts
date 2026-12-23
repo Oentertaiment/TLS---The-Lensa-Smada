@@ -72,7 +72,7 @@ export const ABOUT_CONTENT: AboutContent = {
   tagline: 'Stories • Facts • Perspectives',
   descriptionLabel: 'Official Student Journalism Media.',
   summary:
-    'THE LENSA SMADA (TLS) adalah portal jurnalisme dan berita sekolah yang dikelola oleh ekstrakurikuler jurnalistik SMA Negeri 2 sebagai ruang informasi faktual, dokumentasi kegiatan, dan wadah gagasan pelajar bagi siswa, guru, orang tua, alumni, serta masyarakat umum.',
+    'THE LENSA SMADA (TLS) adalah portal jurnalisme dan berita sekolah yang dikelola oleh ekstrakurikuler jurnalistik SMA Negeri 2 Baubau sebagai ruang informasi faktual, dokumentasi kegiatan, dan wadah gagasan pelajar bagi siswa, guru, orang tua, alumni, serta masyarakat umum.',
   vision:
     'Menjadi media jurnalisme pelajar yang kredibel, beretika, informatif, dan inspiratif dalam merekam denyut kehidupan serta prestasi warga sekolah.',
   mission: [
@@ -202,25 +202,26 @@ export const PRIVACY_POLICY: PrivacyPolicyContent = {
 };
 
 export const CONTACT_INFO: ContactInfo = {
-  email: 'redaksi@thelensa-smada.demo',
+  email: 'redaksi@thelensa-smada.sch.id',
   address:
-    'Ruang Redaksi Ekskul Jurnalistik, Gedung Utama SMA Negeri 2 (Alamat Demo)',
-  operationalHours: 'Senin – Jumat, pukul 14.30 – 17.00 WIB (Jam Ekstrakurikuler)',
+    'SMA Negeri 2 Baubau — Jl. Betoambari No. 67, Kel. Tanganapada, Kec. Murhum, Kota Baubau, Sulawesi Tenggara 93725',
+  operationalHours: 'Senin – Jumat, pukul 14.30 – 17.00 WITA (Jam Ekstrakurikuler)',
   channels: [
     {
-      label: 'Surel Redaksi (Demo)',
-      value: 'redaksi@thelensa-smada.demo',
+      label: 'Surel Redaksi',
+      value: 'redaksi@thelensa-smada.sch.id',
       note: 'Untuk pengiriman rilis kegiatan, naskah opini siswa, dan hak jawab.',
     },
     {
       label: 'Sekretariat Redaksi',
-      value: 'Ruang Ekstrakurikuler Jurnalistik, Gedung Utama SMA Negeri 2 (Alamat Demo)',
+      value:
+        'SMA Negeri 2 Baubau — Jl. Betoambari No. 67, Kel. Tanganapada, Kec. Murhum, Kota Baubau, Sulawesi Tenggara 93725',
       note: 'Koordinasi tatap muka dan penyerahan kliping cetak.',
     },
     {
-      label: 'Kanal Publikasi (Placeholder Demo)',
-      value: '@thelensasmada.demo',
-      note: 'Penanda kanal media sosial resmi pada mode demonstrasi frontend.',
+      label: 'Instagram & YouTube Resmi',
+      value: '@jurnalistik_smadabaubau • YouTube @JurnalisSmada',
+      note: 'Kanal publikasi media sosial resmi ekstrakurikuler jurnalistik SMA Negeri 2 Baubau.',
     },
   ],
   inquiryTopics: [

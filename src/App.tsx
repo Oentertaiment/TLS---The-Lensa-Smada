@@ -16,6 +16,7 @@ import { ToastProvider } from './context/ToastContext';
 import { AboutPage } from './pages/AboutPage';
 import { ArchivePage } from './pages/ArchivePage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
+import { AuthorPage } from './pages/AuthorPage';
 import { CategoryPage } from './pages/CategoryPage';
 import { ContactPage } from './pages/ContactPage';
 import { EditorialGuidelinesPage } from './pages/EditorialGuidelinesPage';
@@ -25,7 +26,9 @@ import { LoginPage } from './pages/LoginPage';
 import { MultimediaPage } from './pages/MultimediaPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { SavedArticlesPage } from './pages/SavedArticlesPage';
 import { SearchResultsPage } from './pages/SearchResultsPage';
+import { TopicPage } from './pages/TopicPage';
 
 const CmsLayout = lazy(() =>
   import('./components/cms/CmsLayout').then((m) => ({ default: m.CmsLayout })),
@@ -86,6 +89,11 @@ function CmsFallback() {
   );
 }
 
+function RedirectWithQuery({ to }: { to: string }) {
+  const { search } = useLocation();
+  return <Navigate to={`${to}${search}`} replace />;
+}
+
 function RoutedApp() {
   const { pathname } = useLocation();
 
@@ -94,7 +102,7 @@ function RoutedApp() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/homepage" element={<HomePage />} />
+          <Route path="/homepage" element={<RedirectWithQuery to="/" />} />
           <Route
             path="/berita"
             element={<CategoryPage categorySlug="berita" />}
@@ -118,10 +126,16 @@ function RoutedApp() {
           <Route path="/multimedia" element={<MultimediaPage />} />
           <Route path="/artikel" element={<ArticleDetailPage />} />
           <Route path="/artikel/:slug" element={<ArticleDetailPage />} />
+          <Route path="/penulis/:name" element={<AuthorPage />} />
+          <Route path="/topik/:tag" element={<TopicPage />} />
+          <Route path="/tersimpan" element={<SavedArticlesPage />} />
           <Route path="/search" element={<SearchResultsPage />} />
-          <Route path="/cari" element={<SearchResultsPage />} />
+          <Route path="/cari" element={<RedirectWithQuery to="/search" />} />
           <Route path="/arsip" element={<ArchivePage />} />
-          <Route path="/arsip-digital" element={<ArchivePage />} />
+          <Route
+            path="/arsip-digital"
+            element={<RedirectWithQuery to="/arsip" />}
+          />
           <Route path="/tentang-kami" element={<AboutPage />} />
           <Route path="/tim-redaksi" element={<EditorialTeamPage />} />
           <Route path="/kontak" element={<ContactPage />} />

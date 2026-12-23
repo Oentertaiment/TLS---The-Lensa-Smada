@@ -337,4 +337,83 @@ describe('Public REST API Contract Tests (/api/v1)', () => {
     expect(res.body).toContain('<loc>http://localhost:5173/berita</loc>');
     expect(res.body).toContain('/artikel/tim-robotika-kenalkan-purwarupa-pemantau-air</loc>');
   });
+
+  it('GET /api/v1/rss.xml and GET /api/v1/og/:slug.png generate valid RSS feed and 1200x630 PNG OG image', async () => {
+    const rssRes = await app.inject({ method: 'GET', url: '/api/v1/rss.xml' });
+    expect(rssRes.statusCode).toBe(200);
+    expect(rssRes.headers['content-type']).toContain('application/rss+xml');
+    expect(rssRes.body).toContain('<rss version="2.0"');
+    expect(rssRes.body).toContain('SMA Negeri 2 Baubau');
+    expect(rssRes.body).toContain('<item>');
+
+    const ogRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/og/pembaruan-ruang-belajar-digital-smada-2026.png',
+    });
+    expect(ogRes.statusCode).toBe(200);
+    expect(ogRes.headers['content-type']).toBe('image/png');
+    expect(ogRes.rawPayload.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47]))).toBe(
+      true,
+    );
+  });
+
+  it('supports author/tag filtering, reader reactions, and article comments end-to-end', async () => {
+    const authorRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/articles?author=rafi-santoso',
+    });
+    expect(authorRes.statusCode).toBe(200);
+    expect(authorRes.json().data.length).toBeGreaterThan(0);
+    expect(
+      authorRes
+        .json()
+        .data.every((a: { authorName: string }) => a.authorName === 'Rafi Santoso'),
+    ).toBe(true);
+
+    const tagRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/articles?tag=literasi-digital',
+    });
+    expect(tagRes.statusCode).toBe(200);
+    expect(tagRes.json().data.length).toBeGreaterThan(0);
+
+    const slug = 'pembaruan-ruang-belajar-digital-smada-2026';
+    const rxn1 = await app.inject({
+      method: 'POST',
+      url: `/api/v1/articles/${slug}/reactions`,
+      payload: { kind: 'BANGGA', voter: 'siswa-test-1' },
+    });
+    expect(rxn1.statusCode).toBe(200);
+    expect(rxn1.json().data.reactions.BANGGA).toBe(1);
+    expect(rxn1.json().data.activeReactions).toContain('BANGGA');
+
+    // Toggle same reaction off
+    const rxn2 = await app.inject({
+      method: 'POST',
+      url: `/api/v1/articles/${slug}/reactions`,
+      payload: { kind: 'BANGGA', voter: 'siswa-test-1' },
+    });
+    expect(rxn2.json().data.reactions.BANGGA).toBe(0);
+    expect(rxn2.json().data.activeReactions).not.toContain('BANGGA');
+
+    const cmtRes = await app.inject({
+      method: 'POST',
+      url: `/api/v1/articles/${slug}/comments`,
+      payload: {
+        authorName: 'Siswa Kelas XI',
+        authorLabel: 'Siswa SMAN 2 Baubau',
+        body: 'Selamat untuk tim Pastara dan redaksi TLS!',
+      },
+    });
+    expect(cmtRes.statusCode).toBe(201);
+    expect(cmtRes.json().data.totalComments).toBe(1);
+
+    const engRes = await app.inject({
+      method: 'GET',
+      url: `/api/v1/articles/${slug}/engagement`,
+    });
+    expect(engRes.statusCode).toBe(200);
+    expect(engRes.json().data.comments).toHaveLength(1);
+    expect(engRes.json().data.comments[0].authorName).toBe('Siswa Kelas XI');
+  });
 });

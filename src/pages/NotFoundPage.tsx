@@ -10,6 +10,7 @@ export function NotFoundPage() {
     description:
       'Halaman yang Anda cari tidak tersedia di portal THE LENSA SMADA.',
     canonicalPath: '/404',
+    noindex: true,
   });
 
   return (

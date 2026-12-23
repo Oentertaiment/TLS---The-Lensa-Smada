@@ -66,9 +66,10 @@ export function EditorsPicksSection({ articles }: EditorsPicksSectionProps) {
                 </time>
               </div>
 
-              <h3 className="font-sans text-xl sm:text-2xl font-black uppercase leading-snug text-[#FFFFFF]">
+              <h3 className="font-sans text-xl sm:text-2xl font-black leading-snug text-[#FFFFFF]">
                 <Link
                   to={getArticleDetailPath(lead.slug)}
+                  viewTransition
                   className="hover:text-[#EEFF73] transition-colors"
                 >
                   {lead.title}
@@ -129,9 +130,10 @@ export function EditorsPicksSection({ articles }: EditorsPicksSectionProps) {
                     </time>
                   </div>
 
-                  <h3 className="font-sans text-base sm:text-lg font-extrabold uppercase leading-snug text-[#0A0A0C] dark:text-[#FFFFFF] line-clamp-2">
+                  <h3 className="font-sans text-base sm:text-lg font-extrabold leading-snug text-[#0A0A0C] dark:text-[#FFFFFF] line-clamp-2">
                     <Link
                       to={getArticleDetailPath(article.slug)}
+                      viewTransition
                       className="hover:text-[#5D2BFF] dark:hover:text-[#EEFF73] transition-colors"
                     >
                       {article.title}

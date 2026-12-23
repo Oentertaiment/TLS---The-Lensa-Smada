@@ -70,9 +70,10 @@ export function LatestStoriesSection({ articles }: LatestStoriesSectionProps) {
                 />
               </Link>
 
-              <h3 className="font-sans text-base sm:text-lg font-extrabold uppercase leading-snug text-[#0A0A0C] dark:text-[#FFFFFF] line-clamp-2">
+              <h3 className="font-sans text-base sm:text-lg font-extrabold leading-snug text-[#0A0A0C] dark:text-[#FFFFFF] line-clamp-2">
                 <Link
                   to={getArticleDetailPath(article.slug)}
+                  viewTransition
                   className="hover:text-[#5D2BFF] dark:hover:text-[#EEFF73] transition-colors"
                 >
                   {article.title}

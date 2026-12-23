@@ -81,12 +81,23 @@ export function getEditorialRoleOrderIndex(role: PrismaEditorialRole): number {
 }
 
 export interface ArticleBlockDto {
-  type: 'paragraph' | 'heading' | 'subheading' | 'blockquote' | 'image';
+  type:
+    | 'paragraph'
+    | 'heading'
+    | 'subheading'
+    | 'blockquote'
+    | 'image'
+    | 'list'
+    | 'embed';
   text?: string;
   imageUrl?: string;
   imageAlt?: string;
   caption?: string;
   credit?: string;
+  ordered?: boolean;
+  items?: string[];
+  embedType?: 'youtube' | 'instagram';
+  embedUrl?: string;
 }
 
 export interface ArticleDto {
@@ -100,6 +111,7 @@ export interface ArticleDto {
   authorName: string;
   authorRole: PublicEditorialRole;
   publishedAt: string;
+  updatedAt?: string;
   readingTimeMinutes: number;
   featuredImage: {
     url: string;
@@ -179,7 +191,7 @@ export function calculateReadingTimeMinutes(
   blocks: readonly ArticleBlockDto[],
 ): number {
   const words = blocks
-    .map((b) => b.text ?? '')
+    .map((b) => [b.text ?? '', ...(b.items ?? [])].join(' '))
     .join(' ')
     .trim()
     .split(/\s+/)
@@ -197,6 +209,7 @@ export interface ArticleRecordLike {
   authorRole: PrismaEditorialRole;
   publishedAt: Date | null;
   createdAt: Date;
+  updatedAt?: Date;
   readingTimeMinutes: number;
   featuredImageAlt: string;
   featuredImageCaption: string;
@@ -231,6 +244,11 @@ export function formatArticleDto(article: ArticleRecordLike): ArticleDto {
     authorName: article.authorName,
     authorRole: toPublicEditorialRole(article.authorRole),
     publishedAt: (article.publishedAt ?? article.createdAt).toISOString(),
+    updatedAt: (
+      article.updatedAt ??
+      article.publishedAt ??
+      article.createdAt
+    ).toISOString(),
     readingTimeMinutes: article.readingTimeMinutes,
     featuredImage: {
       url: article.featuredImage?.publicUrl ?? '',

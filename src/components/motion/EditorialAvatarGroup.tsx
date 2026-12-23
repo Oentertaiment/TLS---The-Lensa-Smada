@@ -32,7 +32,7 @@ export function EditorialAvatarGroup({
         if (active) setFetchedMembers(list);
       })
       .catch(() => {
-        if (active) setFetchedMembers(editorialService.getEditorialTeam());
+        // Keep empty if team endpoint is unavailable
       });
     return () => {
       active = false;

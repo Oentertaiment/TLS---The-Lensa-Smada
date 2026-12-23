@@ -1,8 +1,13 @@
 import { Link } from 'react-router-dom';
-import { Camera, Globe, Mail, MapPin, Share2 } from 'lucide-react';
+import { Camera, Globe, Mail, MapPin, Play, Rss } from 'lucide-react';
 import { apiClient } from '../../services/apiClient';
 import { TlsLogo } from '../brand/TlsLogo';
 import { PageContainer } from './PageContainer';
+
+const SCHOOL_ADDRESS =
+  'SMA Negeri 2 Baubau — Jl. Betoambari No. 67, Kel. Tanganapada, Kec. Murhum, Kota Baubau, Sulawesi Tenggara 93725';
+const SCHOOL_MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=SMA+Negeri+2+Baubau+Jl.+Betoambari+No.+67+Baubau';
 
 const CATEGORY_LINKS = [
   { label: 'Homepage', path: '/' },
@@ -16,6 +21,7 @@ const CATEGORY_LINKS = [
 ];
 
 const EDITORIAL_LINKS = [
+  { label: 'Artikel Tersimpan', path: '/tersimpan' },
   { label: 'Tentang Kami', path: '/tentang-kami' },
   { label: 'Tim Redaksi', path: '/tim-redaksi' },
   { label: 'Kontak', path: '/kontak' },
@@ -24,29 +30,41 @@ const EDITORIAL_LINKS = [
   { label: 'Login', path: '/login' },
 ];
 
-const SOCIAL_PLACEHOLDERS = [
+const OFFICIAL_CHANNELS = [
   {
-    label: 'Instagram THE LENSA SMADA (Placeholder Demo)',
-    shortLabel: 'IG',
-    href: '#kanal-instagram',
+    label: 'Instagram @jurnalistik_smadabaubau',
+    title: 'Instagram: @jurnalistik_smadabaubau',
+    href: 'https://www.instagram.com/jurnalistik_smadabaubau?evlk=NDRsM3Qza3k0ZXdt',
     icon: Camera,
+    external: true,
   },
   {
-    label: 'Portal Web THE LENSA SMADA (Placeholder Demo)',
-    shortLabel: 'WEB',
-    href: '#kanal-portal',
+    label: 'YouTube @JurnalisSmada',
+    title: 'YouTube: @JurnalisSmada',
+    href: 'https://youtube.com/@jurnalissmada?si=xgdmDv4P7sQ9vpuO',
+    icon: Play,
+    external: true,
+  },
+  {
+    label: 'Portal Web Resmi SMA Negeri 2 Baubau',
+    title: 'Web Resmi SMA Negeri 2 Baubau',
+    href: 'https://sman2baubau.sch.id/',
     icon: Globe,
+    external: true,
   },
   {
-    label: 'Kanal Bagikan THE LENSA SMADA (Placeholder Demo)',
-    shortLabel: 'SHARE',
-    href: '#kanal-bagikan',
-    icon: Share2,
+    label: 'Feed RSS THE LENSA SMADA',
+    title: 'RSS Feed (/rss.xml)',
+    href: '/rss.xml',
+    icon: Rss,
+    external: true,
   },
-];
+] as const;
 
 export function Footer() {
   const isRestMode = apiClient.isRestMode();
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="bg-[#0A0A0C] text-[#FFFFFF] border-t border-white/10 pb-[env(safe-area-inset-bottom,0px)]">
       <div className="tls-accent-rule h-[3px]" aria-hidden="true" />
@@ -65,8 +83,8 @@ export function Footer() {
             </p>
             <p className="text-sm leading-relaxed text-[#A1A1AA]">
               Portal jurnalisme dan berita sekolah yang dikelola secara
-              profesional oleh ekstrakurikuler jurnalistik SMA Negeri 2 untuk
-              siswa, guru, orang tua, alumni, dan masyarakat luas.
+              profesional oleh ekstrakurikuler jurnalistik SMA Negeri 2 Baubau
+              untuk siswa, guru, orang tua, alumni, dan masyarakat luas.
             </p>
           </div>
 
@@ -116,22 +134,26 @@ export function Footer() {
                   className="w-4 h-4 mt-0.5 shrink-0 text-[#EEFF73]"
                   aria-hidden="true"
                 />
-                <span className="break-all text-white/90">
-                  {isRestMode
-                    ? 'redaksi@thelensa-smada.sch.id'
-                    : 'redaksi@thelensa-smada.demo'}
-                </span>
+                <a
+                  href="mailto:redaksi@thelensa-smada.sch.id"
+                  className="break-all text-white/90 hover:text-[#EEFF73] transition-colors"
+                >
+                  redaksi@thelensa-smada.sch.id
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin
                   className="w-4 h-4 mt-0.5 shrink-0 text-[#5D2BFF]"
                   aria-hidden="true"
                 />
-                <span>
-                  {isRestMode
-                    ? 'Ruang Redaksi Ekskul Jurnalistik, Gedung Utama SMA Negeri 2'
-                    : 'Ruang Redaksi Ekskul Jurnalistik, Gedung Utama SMA Negeri 2 (Alamat Demo)'}
-                </span>
+                <a
+                  href={SCHOOL_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/90 hover:text-[#EEFF73] transition-colors leading-relaxed"
+                >
+                  {SCHOOL_ADDRESS}
+                </a>
               </li>
             </ul>
 
@@ -139,13 +161,16 @@ export function Footer() {
               <p className="text-xs font-bold uppercase tracking-wider text-[#A1A1AA] mb-2">
                 Kanal Resmi
               </p>
-              <div className="flex items-center gap-2">
-                {SOCIAL_PLACEHOLDERS.map((social) => {
+              <div className="flex flex-wrap items-center gap-2">
+                {OFFICIAL_CHANNELS.map((social) => {
                   const Icon = social.icon;
                   return (
                     <a
                       key={social.href}
                       href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={social.title}
                       aria-label={social.label}
                       className="tls-pressable cursor-pointer w-10 h-10 inline-flex items-center justify-center border border-white/20 hover:border-[#EEFF73] bg-[#141418] hover:bg-[#EEFF73] text-[#FFFFFF] hover:text-[#0A0A0C] rounded-full transition-all"
                     >
@@ -160,12 +185,13 @@ export function Footer() {
 
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[#A1A1AA]">
           <p>
-            &copy; 2026 THE LENSA SMADA (TLS). Seluruh hak cipta dilindungi.
+            &copy; {currentYear} THE LENSA SMADA (TLS). Seluruh hak cipta
+            dilindungi.
           </p>
           <p>
             {isRestMode
-              ? 'Portal Jurnalisme Resmi Ekstrakurikuler Jurnalistik SMA Negeri 2.'
-              : 'Edisi Demonstrasi Frontend — Konten artikel, foto, dan profil tim merupakan materi sampel/demo.'}
+              ? 'Portal Jurnalisme Resmi Ekstrakurikuler Jurnalistik SMA Negeri 2 Baubau.'
+              : 'Edisi Pratinjau Portal — Ekstrakurikuler Jurnalistik SMA Negeri 2 Baubau.'}
           </p>
         </div>
       </PageContainer>

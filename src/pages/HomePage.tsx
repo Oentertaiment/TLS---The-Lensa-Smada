@@ -21,9 +21,9 @@ import type { Article } from '../types/editorial';
 
 export function HomePage() {
   useDocumentMeta({
-    title: 'THE LENSA SMADA (TLS) — Homepage | Stories • Facts • Perspectives',
+    title: 'THE LENSA SMADA (TLS) — Portal Berita SMA Negeri 2 Baubau',
     description:
-      'Portal berita dan jurnalisme resmi siswa SMA Negeri 2: Stories • Facts • Perspectives. Official Student Journalism Media.',
+      'Portal berita dan jurnalisme resmi siswa SMA Negeri 2 Baubau: Stories • Facts • Perspectives. Official Student Journalism Media.',
     ogType: 'website',
     canonicalPath: ROUTES.HOME,
   });

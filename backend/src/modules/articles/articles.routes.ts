@@ -24,6 +24,8 @@ const articlesQuerySchema = z.object({
   year: z.coerce.number().int().min(2000).max(2100).optional(),
   month: z.coerce.number().int().min(1).max(12).optional(),
   q: z.string().trim().max(200).optional(),
+  author: z.string().trim().max(120).optional(),
+  tag: z.string().trim().max(80).optional(),
   ids: z
     .union([z.string(), z.array(z.string())])
     .optional()

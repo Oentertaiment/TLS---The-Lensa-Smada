@@ -22,13 +22,41 @@ export type EditorialRole =
   | 'Desainer'
   | 'Anggota tim';
 
+export type ReactionKind = 'INSPIRATIF' | 'BANGGA' | 'INFORMATIF';
+
+export interface ArticleComment {
+  id: string;
+  authorName: string;
+  authorLabel: string | null;
+  body: string;
+  createdAt: string;
+}
+
+export interface ArticleEngagement {
+  reactions: Record<ReactionKind, number>;
+  activeReactions: ReactionKind[];
+  comments: ArticleComment[];
+  totalComments: number;
+}
+
 export interface ArticleBlock {
-  type: 'paragraph' | 'heading' | 'subheading' | 'blockquote' | 'image';
+  type:
+    | 'paragraph'
+    | 'heading'
+    | 'subheading'
+    | 'blockquote'
+    | 'image'
+    | 'list'
+    | 'embed';
   text?: string;
   imageUrl?: string;
   imageAlt?: string;
   caption?: string;
   credit?: string;
+  ordered?: boolean;
+  items?: string[];
+  embedType?: 'youtube' | 'instagram';
+  embedUrl?: string;
 }
 
 export interface ArticleFeaturedImage {
@@ -51,6 +79,7 @@ export interface Article {
   authorName: string;
   authorRole: EditorialRole;
   publishedAt: string; // ISO 8601
+  updatedAt?: string;
   readingTimeMinutes: number;
   featuredImage: ArticleFeaturedImage;
   blocks: ArticleBlock[];
@@ -249,6 +278,8 @@ export interface ArticleQueryParams {
   year?: number;
   month?: number;
   query?: string;
+  author?: string;
+  tag?: string;
   ids?: string[];
   page?: number;
   limit?: number;
@@ -285,6 +316,7 @@ export interface DocumentMetaConfig {
   ogImage?: string;
   canonicalPath?: string;
   jsonLd?: Record<string, unknown> | null;
+  noindex?: boolean;
 }
 
 export interface LoginValidationResult {

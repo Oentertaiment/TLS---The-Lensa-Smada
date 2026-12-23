@@ -173,9 +173,10 @@ export function ArticleCard({
               )}
             </div>
 
-            <HeadingTag className="font-sans text-xl sm:text-2xl lg:text-3xl font-black uppercase leading-tight text-[#0A0A0C] dark:text-[#FFFFFF]">
+            <HeadingTag className="font-sans text-xl sm:text-2xl lg:text-3xl font-black leading-tight text-[#0A0A0C] dark:text-[#FFFFFF]">
               <Link
                 to={articlePath}
+                viewTransition
                 className="hover:text-[#5D2BFF] dark:hover:text-[#EEFF73] transition-colors"
               >
                 {article.title}
@@ -248,6 +249,7 @@ export function ArticleCard({
           <HeadingTag className="font-sans text-lg font-extrabold leading-snug text-[#0A0A0C] dark:text-[#FFFFFF]">
             <Link
               to={articlePath}
+              viewTransition
               className="hover:text-[#5D2BFF] dark:hover:text-[#EEFF73] transition-colors"
             >
               {article.title}

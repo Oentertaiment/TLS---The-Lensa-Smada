@@ -2,9 +2,11 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
   Clock,
+  ExternalLink,
   Info,
   Loader2,
   Mail,
+  Map as MapIcon,
   MapPin,
   Megaphone,
   Send,
@@ -28,6 +30,11 @@ import {
 } from '../services/editorialService';
 import { cn } from '../utils/cn';
 import { formatIndonesianDate } from '../utils/date';
+
+const SCHOOL_MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=SMA+Negeri+2+Baubau+Jl.+Betoambari+No.+67+Baubau';
+const SCHOOL_MAPS_EMBED_URL =
+  'https://maps.google.com/maps?q=SMA+Negeri+2+Baubau,+Jl.+Betoambari+No.+67,+Baubau&t=&z=16&ie=UTF8&iwloc=&output=embed';
 
 export function ContactPage() {
   const isRestMode = apiClient.isRestMode();
@@ -53,6 +60,7 @@ export function ContactPage() {
   const [errors, setErrors] = useState<ContactMessageErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmDemo, setConfirmDemo] = useState(true);
+  const [showInteractiveMap, setShowInteractiveMap] = useState(false);
   const [errorShakeKey, setErrorShakeKey] = useState(0);
   const [successBurstKey, setSuccessBurstKey] = useState(0);
   const [submitResult, setSubmitResult] = useState<ContactMessageResult | null>(
@@ -272,13 +280,39 @@ export function ContactPage() {
                     className="w-4 h-4 shrink-0 mt-1 text-[#5D2BFF] dark:text-[#EEFF73]"
                     aria-hidden="true"
                   />
-                  <div className="min-w-0">
+                  <div className="min-w-0 space-y-2">
                     <dt className="text-xs font-extrabold uppercase tracking-wider text-[#5C5C66] dark:text-[#A1A1AA]">
-                      Sekretariat Redaksi
+                      Alamat Sekolah &amp; Sekretariat Redaksi
                     </dt>
                     <dd className="mt-0.5 text-[#0A0A0C] dark:text-[#FFFFFF] break-words leading-relaxed">
                       {contactInfo.address}
                     </dd>
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setShowInteractiveMap((prev) => !prev)}
+                        className="tls-btn-outline tls-pressable cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] text-xs font-bold rounded-full bg-[#FFFFFF] dark:bg-[#0A0A0C]"
+                      >
+                        <MapIcon
+                          className="w-3.5 h-3.5 text-[#5D2BFF] dark:text-[#EEFF73]"
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {showInteractiveMap
+                            ? 'Tutup Peta'
+                            : 'Tampilkan Peta Interaktif'}
+                        </span>
+                      </button>
+                      <a
+                        href={SCHOOL_MAPS_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="tls-btn-outline tls-pressable cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] text-xs font-bold rounded-full bg-[#FFFFFF] dark:bg-[#0A0A0C]"
+                      >
+                        <span>Buka di Google Maps</span>
+                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      </a>
+                    </div>
                   </div>
                 </div>
 
@@ -297,6 +331,20 @@ export function ContactPage() {
                   </div>
                 </div>
               </dl>
+
+              {showInteractiveMap && (
+                <div className="pt-2">
+                  <div className="overflow-hidden rounded-2xl border border-[#E6E6EA] dark:border-[#27272E] bg-[#FFFFFF] dark:bg-[#0A0A0C]">
+                    <iframe
+                      title="Peta Lokasi SMA Negeri 2 Baubau"
+                      src={SCHOOL_MAPS_EMBED_URL}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="w-full h-64 border-0"
+                    />
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="tls-card p-6 space-y-4">

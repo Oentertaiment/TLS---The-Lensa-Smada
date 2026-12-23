@@ -11,6 +11,7 @@ export interface UseBookmarksResult {
   bookmarkedIds: string[];
   isBookmarked: (id: string) => boolean;
   toggleBookmark: (id: string) => void;
+  clearBookmarks: () => void;
 }
 
 export function useBookmarks(): UseBookmarksResult {
@@ -88,9 +89,22 @@ export function useBookmarks(): UseBookmarksResult {
     }
   }, []);
 
+  const clearBookmarks = useCallback((): void => {
+    idsRef.current = [];
+    writeBookmarkIds([]);
+    setBookmarkedIds([]);
+
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent<string[]>(BOOKMARKS_CHANGE_EVENT, { detail: [] }),
+      );
+    }
+  }, []);
+
   return {
     bookmarkedIds,
     isBookmarked,
     toggleBookmark,
+    clearBookmarks,
   };
 }

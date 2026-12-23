@@ -1,4 +1,3 @@
-import { MULTIMEDIA_CATEGORIES, MULTIMEDIA_ITEMS } from '../data/multimedia';
 import type {
   ApiPaginationMeta,
   MultimediaItem,
@@ -12,13 +11,14 @@ function getDocumentedTimestamp(item: MultimediaItem): number {
   return parsed ? parsed.getTime() : 0;
 }
 
-export function getMultimediaItems(
+function filterDemoMultimediaItems(
+  items: readonly MultimediaItem[],
   params: MultimediaQueryParams = {},
 ): MultimediaItem[] {
   const { category, type = 'all' } = params;
   const normalizedCategory = category?.trim().toLowerCase() ?? '';
 
-  const filtered = MULTIMEDIA_ITEMS.filter((item) => {
+  const filtered = items.filter((item) => {
     if (type !== 'all' && item.type !== type) {
       return false;
     }
@@ -40,16 +40,6 @@ export function getMultimediaItems(
   );
 }
 
-export function getMultimediaCategories(): string[] {
-  const unique = new Set<string>(MULTIMEDIA_CATEGORIES);
-  for (const item of MULTIMEDIA_ITEMS) {
-    if (item.category.trim().length > 0) {
-      unique.add(item.category);
-    }
-  }
-  return Array.from(unique);
-}
-
 export interface PaginatedMultimediaResult {
   items: MultimediaItem[];
   meta: ApiPaginationMeta;
@@ -63,7 +53,8 @@ export async function fetchMultimediaItems(
   const limit = params.limit ?? 50;
 
   if (!apiClient.isRestMode()) {
-    const all = getMultimediaItems(params);
+    const { MULTIMEDIA_ITEMS } = await import('../data/multimedia');
+    const all = filterDemoMultimediaItems(MULTIMEDIA_ITEMS, params);
     const total = all.length;
     const start = (page - 1) * limit;
     return {
@@ -101,7 +92,16 @@ export async function fetchMultimediaCategories(
   signal?: AbortSignal,
 ): Promise<string[]> {
   if (!apiClient.isRestMode()) {
-    return getMultimediaCategories();
+    const { MULTIMEDIA_CATEGORIES, MULTIMEDIA_ITEMS } = await import(
+      '../data/multimedia'
+    );
+    const unique = new Set<string>(MULTIMEDIA_CATEGORIES);
+    for (const item of MULTIMEDIA_ITEMS) {
+      if (item.category.trim().length > 0) {
+        unique.add(item.category);
+      }
+    }
+    return Array.from(unique);
   }
   const res = await apiClient.get<string[]>('/multimedia/categories', {
     signal,
@@ -110,8 +110,6 @@ export async function fetchMultimediaCategories(
 }
 
 export const multimediaService = {
-  getMultimediaItems,
-  getMultimediaCategories,
   fetchMultimediaItems,
   fetchMultimediaCategories,
 };

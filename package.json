@@ -18,6 +18,8 @@
     "test:e2e:dev": "node e2e/run-e2e.mjs --mode=dev"
   },
   "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
     "lucide-react": "^1.81.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
