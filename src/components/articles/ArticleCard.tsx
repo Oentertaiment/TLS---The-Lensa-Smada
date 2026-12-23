@@ -168,7 +168,7 @@ export function ArticleCard({
               />
               {article.isDemo && (
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#5C5C66] dark:text-[#A1A1AA]">
-                  Sampel Redaksi
+                  Sampel Jurnalis
                 </span>
               )}
             </div>

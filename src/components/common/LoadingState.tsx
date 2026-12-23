@@ -8,7 +8,7 @@ export interface LoadingStateProps {
 }
 
 export function LoadingState({
-  label = 'Memuat konten redaksi...',
+  label = 'Memuat konten jurnalis...',
   rows = 3,
   className,
 }: LoadingStateProps) {

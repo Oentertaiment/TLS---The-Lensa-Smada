@@ -19,9 +19,9 @@ type RoleFilterValue = 'Semua' | EditorialRole;
 
 export function EditorialTeamPage() {
   useDocumentMeta({
-    title: 'Tim Redaksi — THE LENSA SMADA (TLS)',
+    title: 'Tim Jurnalis — THE LENSA SMADA (TLS)',
     description:
-      'Susunan kepengurusan dan profil delapan peran tim redaksi ekstrakurikuler jurnalistik THE LENSA SMADA.',
+      'Susunan kepengurusan dan profil delapan peran tim jurnalis ekstrakurikuler jurnalistik THE LENSA SMADA.',
     canonicalPath: ROUTES.TIM_REDAKSI,
   });
 
@@ -59,7 +59,7 @@ export function EditorialTeamPage() {
 
   return (
     <PageContainer className="py-6 sm:py-8 space-y-6">
-      <Breadcrumb items={[{ label: 'Tim Redaksi' }]} />
+      <Breadcrumb items={[{ label: 'Tim Jurnalis' }]} />
 
       <header className="tls-card relative overflow-hidden p-6 sm:p-7 space-y-4">
         <span
@@ -73,10 +73,10 @@ export function EditorialTeamPage() {
           </p>
         </div>
         <h1 className="font-sans text-3xl sm:text-4xl font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]">
-          Tim Redaksi
+          Tim Jurnalis
         </h1>
         <p className="max-w-3xl text-sm sm:text-base text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed">
-          Susunan delapan peran redaksi ekstrakurikuler jurnalistik THE LENSA
+          Susunan delapan peran jurnalis ekstrakurikuler jurnalistik THE LENSA
           SMADA: Pemimpin Ekskul Jurnalistik, Redaktur, Editor, Reporter,
           Fotografer, Videografer, Desainer, dan Anggota tim.
         </p>
@@ -110,12 +110,12 @@ export function EditorialTeamPage() {
 
       {error ? (
         <ErrorState
-          title="Gagal Memuat Tim Redaksi"
+          title="Gagal Memuat Tim Jurnalis"
           message={error}
           onRetry={retry}
         />
       ) : isLoading && !teamData ? (
-        <LoadingState label="Memuat struktur tim redaksi..." rows={4} />
+        <LoadingState label="Memuat struktur tim jurnalis..." rows={4} />
       ) : (
         <>
           <section
@@ -127,7 +127,7 @@ export function EditorialTeamPage() {
                 id="team-filter-heading"
                 className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#5C5C66] dark:text-[#A1A1AA]"
               >
-                Filter Peran Redaksi
+                Filter Divisi Jurnalis
               </h2>
               <p
                 aria-live="polite"
@@ -137,14 +137,14 @@ export function EditorialTeamPage() {
                 <span className="font-extrabold text-[#0A0A0C] dark:text-[#FFFFFF] tabular-nums">
                   <NumberPopIn value={visibleMembers.length} />
                 </span>{' '}
-                anggota redaksi
+                anggota jurnalis
                 {selectedRole !== 'Semua' ? ` untuk peran ${selectedRole}` : ''}
               </p>
             </div>
 
             <div
               role="group"
-              aria-label="Filter peran tim redaksi"
+              aria-label="Filter divisi tim jurnalis"
               className="flex flex-wrap gap-2"
             >
               <button
@@ -213,7 +213,7 @@ export function EditorialTeamPage() {
             />
           ) : (
             <section
-              aria-label="Daftar Anggota Tim Redaksi"
+              aria-label="Daftar Anggota Tim Jurnalis"
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
             >
               {visibleMembers.map((member) => (

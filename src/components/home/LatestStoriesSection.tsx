@@ -34,7 +34,7 @@ export function LatestStoriesSection({ articles }: LatestStoriesSectionProps) {
 
         <div className="md:text-right space-y-3 max-w-sm">
           <p className="text-xs sm:text-sm text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed">
-            Laporan terbaru redaksi siswa — liputan kegiatan sekolah, prestasi,
+            Laporan terbaru jurnalis siswa — liputan kegiatan sekolah, prestasi,
             serta cerita inspiratif terkini.
           </p>
           <Link

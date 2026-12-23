@@ -291,7 +291,7 @@ export function ArticleEngagementSection({
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-[11px] text-[#5C5C66] dark:text-[#A1A1AA]">
-              Tanggapan akan tampil langsung dan tetap dalam pengawasan redaksi.
+              Tanggapan akan tampil langsung dan tetap dalam pengawasan jurnalis.
             </p>
             <button
               type="submit"

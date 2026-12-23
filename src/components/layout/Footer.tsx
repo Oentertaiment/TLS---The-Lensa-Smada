@@ -1,8 +1,22 @@
 import { Link } from 'react-router-dom';
-import { Camera, Globe, Mail, MapPin, Play, Rss } from 'lucide-react';
+import { Camera, Globe, Mail, MapPin, Play } from 'lucide-react';
+import { SOCIAL_CHANNELS } from '../../data/social';
 import { apiClient } from '../../services/apiClient';
 import { TlsLogo } from '../brand/TlsLogo';
 import { PageContainer } from './PageContainer';
+
+function TikTokIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.81a8.24 8.24 0 0 0 4.76 1.52V6.88a4.85 4.85 0 0 1-1-.19Z" />
+    </svg>
+  );
+}
 
 const SCHOOL_ADDRESS =
   'SMA Negeri 2 Baubau — Jl. Betoambari No. 67, Kel. Tanganapada, Kec. Murhum, Kota Baubau, Sulawesi Tenggara 93725';
@@ -23,40 +37,40 @@ const CATEGORY_LINKS = [
 const EDITORIAL_LINKS = [
   { label: 'Artikel Tersimpan', path: '/tersimpan' },
   { label: 'Tentang Kami', path: '/tentang-kami' },
-  { label: 'Tim Redaksi', path: '/tim-redaksi' },
+  { label: 'Tim Jurnalis', path: '/tim-redaksi' },
   { label: 'Kontak', path: '/kontak' },
   { label: 'Kebijakan Privasi', path: '/kebijakan-privasi' },
-  { label: 'Pedoman Redaksi', path: '/pedoman-redaksi' },
+  { label: 'Pedoman Jurnalis', path: '/pedoman-redaksi' },
   { label: 'Login', path: '/login' },
 ];
 
 const OFFICIAL_CHANNELS = [
   {
-    label: 'Instagram @jurnalistik_smadabaubau',
-    title: 'Instagram: @jurnalistik_smadabaubau',
-    href: 'https://www.instagram.com/jurnalistik_smadabaubau?evlk=NDRsM3Qza3k0ZXdt',
+    label: SOCIAL_CHANNELS.instagram.label,
+    title: SOCIAL_CHANNELS.instagram.title,
+    href: SOCIAL_CHANNELS.instagram.url,
     icon: Camera,
     external: true,
   },
   {
-    label: 'YouTube @JurnalisSmada',
-    title: 'YouTube: @JurnalisSmada',
-    href: 'https://youtube.com/@jurnalissmada?si=xgdmDv4P7sQ9vpuO',
+    label: SOCIAL_CHANNELS.youtube.label,
+    title: SOCIAL_CHANNELS.youtube.title,
+    href: SOCIAL_CHANNELS.youtube.url,
     icon: Play,
     external: true,
   },
   {
-    label: 'Portal Web Resmi SMA Negeri 2 Baubau',
-    title: 'Web Resmi SMA Negeri 2 Baubau',
-    href: 'https://sman2baubau.sch.id/',
+    label: SOCIAL_CHANNELS.schoolWeb.label,
+    title: SOCIAL_CHANNELS.schoolWeb.title,
+    href: SOCIAL_CHANNELS.schoolWeb.url,
     icon: Globe,
     external: true,
   },
   {
-    label: 'Feed RSS THE LENSA SMADA',
-    title: 'RSS Feed (/rss.xml)',
-    href: '/rss.xml',
-    icon: Rss,
+    label: SOCIAL_CHANNELS.tiktok.label,
+    title: SOCIAL_CHANNELS.tiktok.title,
+    href: SOCIAL_CHANNELS.tiktok.url,
+    icon: TikTokIcon,
     external: true,
   },
 ] as const;
@@ -106,9 +120,9 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Navigasi Footer Redaksi" className="space-y-3">
+          <nav aria-label="Navigasi Footer Jurnalis" className="space-y-3">
             <h2 className="font-sans text-xs font-extrabold uppercase tracking-widest text-[#EEFF73] border-b border-white/15 pb-2">
-              Redaksi &amp; Kebijakan
+              Jurnalis &amp; Kebijakan
             </h2>
             <ul className="space-y-2 text-sm">
               {EDITORIAL_LINKS.map((item) => (
@@ -126,7 +140,7 @@ export function Footer() {
 
           <div className="space-y-3">
             <h2 className="font-sans text-xs font-extrabold uppercase tracking-widest text-[#EEFF73] border-b border-white/15 pb-2">
-              Kontak Redaksi
+              Kontak Jurnalis
             </h2>
             <ul className="space-y-2.5 text-sm text-[#A1A1AA]">
               <li className="flex items-start gap-2.5">

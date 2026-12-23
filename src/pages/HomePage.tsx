@@ -8,6 +8,7 @@ import { BreakingNewsStrip } from '../components/home/BreakingNewsStrip';
 import { EditorsPicksSection } from '../components/home/EditorsPicksSection';
 import { FeaturedCategoriesSection } from '../components/home/FeaturedCategoriesSection';
 import { HeroHeadlineSection } from '../components/home/HeroHeadlineSection';
+import { JurnalisClipsShowcase } from '../components/home/JurnalisClipsShowcase';
 import { LatestStoriesSection } from '../components/home/LatestStoriesSection';
 import { MultimediaPreviewSection } from '../components/home/MultimediaPreviewSection';
 import { SchoolSpotlightSection } from '../components/home/SchoolSpotlightSection';
@@ -119,10 +120,16 @@ export function HomePage() {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start min-w-0">
-          <div className="lg:col-span-8 min-w-0">
-            <SchoolSpotlightSection articles={homepage.schoolSpotlight} />
+          <div className="lg:col-span-8 min-w-0 space-y-8">
+            {homepage.schoolSpotlight.length > 0 && (
+              <SchoolSpotlightSection articles={homepage.schoolSpotlight} />
+            )}
+            <JurnalisClipsShowcase
+              articles={combinedHomepageArticles}
+              multimediaItems={homepage.multimediaPreview}
+            />
           </div>
-          <div className="lg:col-span-4 min-w-0">
+          <div className="lg:col-span-4 min-w-0 lg:sticky lg:top-24">
             <TrendingNowSection articles={homepage.trendingNow} />
           </div>
         </div>

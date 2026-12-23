@@ -45,9 +45,9 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
 
 export const SECONDARY_INSTITUTIONAL_ITEMS: NavItem[] = [
   { label: 'Tentang Kami', path: ROUTES.TENTANG_KAMI },
-  { label: 'Tim Redaksi', path: ROUTES.TIM_REDAKSI },
+  { label: 'Tim Jurnalis', path: ROUTES.TIM_REDAKSI },
   { label: 'Kontak', path: ROUTES.KONTAK },
-  { label: 'Pedoman Redaksi', path: ROUTES.PEDOMAN_REDAKSI },
+  { label: 'Pedoman Jurnalis', path: ROUTES.PEDOMAN_REDAKSI },
   { label: 'Kebijakan Privasi', path: ROUTES.KEBIJAKAN_PRIVASI },
 ];
 
@@ -64,10 +64,10 @@ export const FOOTER_CATEGORY_LINKS: NavItem[] = [
 
 export const FOOTER_EDITORIAL_LINKS: NavItem[] = [
   { label: 'Tentang Kami', path: ROUTES.TENTANG_KAMI },
-  { label: 'Tim Redaksi', path: ROUTES.TIM_REDAKSI },
+  { label: 'Tim Jurnalis', path: ROUTES.TIM_REDAKSI },
   { label: 'Kontak', path: ROUTES.KONTAK },
   { label: 'Kebijakan Privasi', path: ROUTES.KEBIJAKAN_PRIVASI },
-  { label: 'Pedoman Redaksi', path: ROUTES.PEDOMAN_REDAKSI },
+  { label: 'Pedoman Jurnalis', path: ROUTES.PEDOMAN_REDAKSI },
   { label: 'Login', path: ROUTES.LOGIN },
 ];
 

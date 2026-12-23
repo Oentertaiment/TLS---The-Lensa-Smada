@@ -9,7 +9,7 @@ const QUICK_ITEMS = [
   { label: 'Cari Artikel', path: ROUTES.SEARCH, icon: Search },
   { label: 'Multimedia', path: ROUTES.MULTIMEDIA, icon: Camera },
   { label: 'Arsip Digital', path: ROUTES.ARSIP, icon: Archive },
-  { label: 'Tim Redaksi', path: ROUTES.TIM_REDAKSI, icon: Users },
+  { label: 'Tim Jurnalis', path: ROUTES.TIM_REDAKSI, icon: Users },
 ] as const;
 
 export function GooeyQuickMenu() {

@@ -81,7 +81,7 @@ export function NotFoundPage() {
             to={ROUTES.KONTAK}
             className="hover:text-[#5D2BFF] dark:hover:text-[#EEFF73] underline-offset-4 hover:underline"
           >
-            Kontak Redaksi
+            Kontak Jurnalis
           </Link>
         </nav>
       </section>

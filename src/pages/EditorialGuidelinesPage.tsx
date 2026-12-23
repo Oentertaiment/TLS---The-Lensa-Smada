@@ -170,7 +170,7 @@ export function EditorialGuidelinesPage() {
           <p className="text-sm text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed">
             Pembaca, narasumber, dan kontributor siswa dapat mengajukan hak
             jawab, permohonan ralat, maupun usulan naskah melalui kanal kontak
-            redaksi.
+            jurnalis.
           </p>
         </div>
 
@@ -186,7 +186,7 @@ export function EditorialGuidelinesPage() {
             to={ROUTES.TIM_REDAKSI}
             className="tls-btn-outline tls-pressable cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] text-xs font-extrabold uppercase tracking-wider rounded-full bg-[#FFFFFF] dark:bg-[#0A0A0C]"
           >
-            <span>Lihat Tim Redaksi</span>
+            <span>Lihat Tim Jurnalis</span>
           </Link>
         </div>
       </section>

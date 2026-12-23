@@ -50,7 +50,7 @@ export function NavRubrikDropdown() {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-haspopup="menu"
-        aria-controls="tls-redaksi-dropdown"
+        aria-controls="tls-jurnalis-dropdown"
         className={cn(
           'tls-pressable cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] text-[11px] font-bold uppercase tracking-[0.08em] rounded-full border transition-all whitespace-nowrap',
           open || isInstitutionalActive
@@ -58,7 +58,7 @@ export function NavRubrikDropdown() {
             : 'bg-[#141418] border-white/20 text-white/85 hover:border-[#EEFF73] hover:text-[#EEFF73]',
         )}
       >
-        <span>Redaksi</span>
+        <span>Jurnalis</span>
         <ChevronDown
           className={cn(
             'w-3.5 h-3.5 transition-transform duration-200',
@@ -70,7 +70,7 @@ export function NavRubrikDropdown() {
 
       {open && (
         <div
-          id="tls-redaksi-dropdown"
+          id="tls-jurnalis-dropdown"
           role="menu"
           className="tls-dropdown-morph absolute right-0 mt-2 w-56 rounded-2xl bg-[#0A0A0C] border border-white/20 p-1.5 shadow-2xl z-50"
         >

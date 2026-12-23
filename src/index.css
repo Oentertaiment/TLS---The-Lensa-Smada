@@ -891,4 +891,84 @@
   .tls-ticker-duplicate {
     display: none !important;
   }
+
+  .tls-ken-burns,
+  .tls-eq-bar,
+  .tls-float-slow,
+  .tls-float-slow-reverse {
+    animation: none !important;
+  }
+}
+
+/* Interactive Jurnalis Clips & Reels animations */
+@keyframes tls-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.5%, -1.5%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(1%, 0.5%, 0);
+  }
+}
+
+.tls-ken-burns {
+  animation: tls-ken-burns 8s ease-in-out infinite alternate;
+}
+
+@keyframes tls-eq-bounce {
+  0%, 100% {
+    height: 30%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+.tls-eq-bar {
+  height: 45%;
+  animation: tls-eq-bounce 0.9s ease-in-out infinite;
+}
+
+.tls-eq-delay-1 {
+  animation-delay: 0.18s;
+}
+
+.tls-eq-delay-2 {
+  animation-delay: 0.36s;
+}
+
+.tls-eq-delay-3 {
+  animation-delay: 0.54s;
+}
+
+.tls-eq-paused .tls-eq-bar {
+  animation-play-state: paused;
+}
+
+@keyframes tls-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-14px, 12px, 0) scale(1.08);
+  }
+}
+
+@keyframes tls-float-slow-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(16px, -10px, 0) scale(1.06);
+  }
+}
+
+.tls-float-slow {
+  animation: tls-float-slow 10s ease-in-out infinite;
+}
+
+.tls-float-slow-reverse {
+  animation: tls-float-slow-reverse 12s ease-in-out infinite;
 }
