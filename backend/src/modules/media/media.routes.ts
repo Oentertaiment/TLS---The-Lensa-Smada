@@ -245,6 +245,91 @@ export async function mediaRoutes(app: FastifyInstance): Promise<void> {
   );
 
   app.post(
+    '/media/upload-video',
+    {
+      preHandler: [requireAuth],
+      schema: {
+        tags: ['Media'],
+        summary: 'Unggah video pendek (MP4/WebM) melalui server (bebas CORS bucket)',
+      },
+    },
+    async (request, reply) => {
+      const user = request.authUser!;
+      const file = await request.file({
+        limits: {
+          fileSize: 4.5 * 1024 * 1024,
+          files: 1,
+        },
+      });
+
+      if (!file) {
+        throw badRequest('Berkas video tidak ditemukan pada permintaan unggahan.');
+      }
+
+      const mime = (file.mimetype || '').toLowerCase();
+      if (!ALLOWED_VIDEO_MIMES.has(mime)) {
+        throw unsupportedMediaType(
+          'Hanya video MP4 (video/mp4) dan WebM (video/webm) yang diizinkan.',
+        );
+      }
+
+      let buffer: Buffer;
+      try {
+        buffer = await file.toBuffer();
+      } catch {
+        throw payloadTooLarge(
+          'Ukuran video melebihi batas unggahan langsung server (4 MB). Kompres video atau atur CORS Object Storage.',
+        );
+      }
+
+      if (buffer.length <= 0) {
+        throw badRequest('Berkas video kosong.');
+      }
+
+      const ext = mime === 'video/webm' ? 'webm' : 'mp4';
+      const objectKey = buildMediaObjectKey(
+        'multimedia_video',
+        crypto.randomUUID(),
+        ext,
+      );
+
+      const putResult = await app.storage.putObject({
+        key: objectKey,
+        body: buffer,
+        contentType: mime,
+        cacheControl: IMMUTABLE_CACHE_CONTROL,
+      });
+
+      const asset = await app.prisma.mediaAsset.create({
+        data: {
+          objectKey: putResult.key,
+          publicUrl: putResult.publicUrl,
+          kind: 'multimedia_video',
+          mimeType: mime,
+          sizeBytes: buffer.length,
+          sha256: sha256Hex(buffer),
+          uploadedById: user.id,
+        },
+      });
+
+      await recordAuditLog(app.prisma, {
+        actorUserId: user.id,
+        action: 'MEDIA_VIDEO_UPLOAD',
+        entityType: 'media_asset',
+        entityId: asset.id,
+        metadata: {
+          objectKey: asset.objectKey,
+          mimeType: asset.mimeType,
+          sizeBytes: asset.sizeBytes,
+          viaServerProxy: true,
+        },
+      });
+
+      return sendSuccess(reply, asset, { status: 201 });
+    },
+  );
+
+  app.post(
     '/media/presign',
     {
       preHandler: [requireAuth],

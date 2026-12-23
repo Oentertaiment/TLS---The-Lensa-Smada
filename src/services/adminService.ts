@@ -287,6 +287,8 @@ function putFileWithProgress(
   });
 }
 
+const SERVER_PROXY_VIDEO_MAX_BYTES = 4 * 1024 * 1024;
+
 export async function uploadVideoMedia(
   file: File,
   onProgress?: (percent: number) => void,
@@ -296,7 +298,21 @@ export async function uploadVideoMedia(
     throw new ApiRequestError(clientErr, 400, 'VALIDATION_ERROR');
   }
 
-  // Step 1: Request presigned PUT URL
+  // Untuk video pendek (<= 4 MB), unggah lewat server agar bebas error CORS bucket.
+  if (file.size <= SERVER_PROXY_VIDEO_MAX_BYTES) {
+    onProgress?.(20);
+    const formData = new FormData();
+    formData.append('file', file, file.name);
+    const res = await apiClient.post<MediaAsset>(
+      '/media/upload-video',
+      formData,
+      { timeoutMs: 60_000 },
+    );
+    onProgress?.(100);
+    return unwrapApiResponse(res);
+  }
+
+  // Step 1: Request presigned PUT URL (untuk video > 4 MB hingga 50 MB)
   const presignRes = await apiClient.post<PresignedVideoResult>(
     '/media/presign',
     {
@@ -308,7 +324,18 @@ export async function uploadVideoMedia(
   const presigned = unwrapApiResponse(presignRes);
 
   // Step 2: Direct PUT upload to S3 / MinIO with progress
-  await putFileWithProgress(presigned.uploadUrl, file, onProgress);
+  try {
+    await putFileWithProgress(presigned.uploadUrl, file, onProgress);
+  } catch (err) {
+    if (err instanceof ApiRequestError && err.code === 'STORAGE_NETWORK_ERROR') {
+      throw new ApiRequestError(
+        'Unggahan langsung video (> 4 MB) ditolak oleh CORS Object Storage. Kompres video hingga ≤ 4 MB agar langsung diunggah lewat server, atau aktifkan kebijakan CORS PUT pada bucket storage.',
+        0,
+        'STORAGE_NETWORK_ERROR',
+      );
+    }
+    throw err;
+  }
 
   // Step 3: Confirm object exists in bucket & register in media_assets
   const confirmRes = await apiClient.post<MediaAsset>('/media/confirm', {

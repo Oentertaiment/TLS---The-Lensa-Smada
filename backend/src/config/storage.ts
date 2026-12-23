@@ -131,7 +131,6 @@ export function createS3StorageClient(env: AppEnv): ObjectStorageClient {
         Key: key,
         ContentType: contentType,
         ContentLength: contentLength,
-        CacheControl: IMMUTABLE_CACHE_CONTROL,
       });
       const uploadUrl = await getSignedUrl(client, command, {
         expiresIn: expiresInSeconds,
