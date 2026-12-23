@@ -972,3 +972,49 @@
 .tls-float-slow-reverse {
   animation: tls-float-slow-reverse 12s ease-in-out infinite;
 }
+
+/* Division Spotlight icons & ornaments */
+@keyframes tls-div-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+@keyframes tls-div-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tls-div-float {
+  animation: tls-div-float 4.2s ease-in-out infinite;
+}
+
+.tls-div-spin-slow {
+  animation: tls-div-spin-slow 24s linear infinite;
+}
+
+.tls-div-dotgrid {
+  background-image: radial-gradient(rgba(16, 185, 129, 0.32) 1.4px, transparent 1.4px);
+  background-size: 16px 16px;
+}
+
+.tls-div-drafting {
+  background-image:
+    linear-gradient(to right, rgba(93, 43, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(93, 43, 255, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tls-div-float,
+  .tls-div-spin-slow {
+    animation: none !important;
+  }
+}

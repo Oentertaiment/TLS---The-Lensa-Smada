@@ -482,7 +482,7 @@ export function JurnalisClipsShowcase({
           {JURNALIS_DIVISIONS.map((division) => (
             <Link
               key={division}
-              to={ROUTES.TIM_REDAKSI}
+              to={`${ROUTES.TIM_REDAKSI}?divisi=${division}`}
               className="px-2.5 py-1 rounded-full bg-[#141418] hover:bg-[#EEFF73] border border-white/15 hover:border-[#EEFF73] text-[10px] font-bold uppercase tracking-wider text-white/85 hover:text-[#0A0A0C] transition-colors"
             >
               {division}

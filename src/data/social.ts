@@ -45,12 +45,12 @@ export const SOCIAL_CHANNELS = {
 } as const;
 
 export const JURNALIS_DIVISIONS = [
-  'Reporter',
-  'Fotografer',
-  'Videografer',
-  'Desainer',
-  'Editor',
-  'Redaktur',
+  'INTI',
+  'DOKUMENTER',
+  'EDITOR',
+  'REDAKTUR',
+  'REPORTER',
+  'PEMBINA',
 ] as const;
 
 /**
@@ -67,7 +67,7 @@ export const DEFAULT_JURNALIS_CLIPS: JurnalisClipItem[] = [
     category: 'Prestasi',
     duration: '0:15',
     durationSeconds: 7,
-    division: 'Videografer',
+    division: 'DOKUMENTER',
     authorHandle: '@jurnalistiksmadabb',
     externalUrl: SOCIAL_CHANNELS.tiktok.url,
     likes: 128,
@@ -82,7 +82,7 @@ export const DEFAULT_JURNALIS_CLIPS: JurnalisClipItem[] = [
     category: 'BTS',
     duration: '0:12',
     durationSeconds: 6,
-    division: 'Fotografer',
+    division: 'DOKUMENTER',
     authorHandle: '@jurnalistiksmadabb',
     externalUrl: SOCIAL_CHANNELS.tiktok.url,
     likes: 94,
@@ -97,7 +97,7 @@ export const DEFAULT_JURNALIS_CLIPS: JurnalisClipItem[] = [
     category: 'Liputan',
     duration: '0:18',
     durationSeconds: 8,
-    division: 'Reporter',
+    division: 'REPORTER',
     authorHandle: '@jurnalistiksmadabb',
     externalUrl: SOCIAL_CHANNELS.tiktok.url,
     likes: 76,
@@ -112,7 +112,7 @@ export const DEFAULT_JURNALIS_CLIPS: JurnalisClipItem[] = [
     category: 'BTS',
     duration: '0:10',
     durationSeconds: 6,
-    division: 'Desainer',
+    division: 'EDITOR',
     authorHandle: '@jurnalistiksmadabb',
     externalUrl: SOCIAL_CHANNELS.tiktok.url,
     likes: 63,
