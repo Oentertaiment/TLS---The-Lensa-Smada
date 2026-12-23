@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import {
   Camera,
+  CheckCircle2,
   Edit3,
   Film,
   Image as ImageIcon,
@@ -48,7 +49,10 @@ function toDatetimeLocalValue(iso?: string): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-function createEmptyForm(creatorName: string): MultimediaFormState {
+function createEmptyForm(
+  creatorName: string,
+  defaultStatus: 'DRAFT' | 'PUBLISHED' = 'PUBLISHED',
+): MultimediaFormState {
   return {
     id: null,
     type: 'photo',
@@ -63,7 +67,7 @@ function createEmptyForm(creatorName: string): MultimediaFormState {
     mediaPreviewLabel: '',
     alt: '',
     duration: '',
-    status: 'DRAFT',
+    status: defaultStatus,
   };
 }
 
@@ -75,10 +79,14 @@ export function CmsMultimediaPage() {
 
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState<MultimediaFormState>(() =>
-    createEmptyForm(user?.displayName ?? ''),
+    createEmptyForm(
+      user?.displayName ?? '',
+      isEditorOrAdmin ? 'PUBLISHED' : 'DRAFT',
+    ),
   );
   const [formError, setFormError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
   const [pickerTarget, setPickerTarget] = useState<
     'thumbnail' | 'media' | null
   >(null);
@@ -89,7 +97,12 @@ export function CmsMultimediaPage() {
   );
 
   const openCreate = () => {
-    setForm(createEmptyForm(user?.displayName ?? ''));
+    setForm(
+      createEmptyForm(
+        user?.displayName ?? '',
+        isEditorOrAdmin ? 'PUBLISHED' : 'DRAFT',
+      ),
+    );
     setFormError(null);
     setFormOpen(true);
   };
@@ -189,6 +202,35 @@ export function CmsMultimediaPage() {
       );
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  const handleTogglePublish = async (item: AdminMultimediaItem) => {
+    if (togglingId) return;
+    const nextStatus = item.status === 'PUBLISHED' ? 'DRAFT' : 'PUBLISHED';
+    setTogglingId(item.id);
+    try {
+      await adminService.updateAdminMultimedia(item.id, { status: nextStatus });
+      showToast({
+        tone: 'success',
+        title:
+          nextStatus === 'PUBLISHED'
+            ? 'Multimedia Dipublikasikan'
+            : 'Multimedia Dikembalikan ke Draft',
+        description: item.title,
+      });
+      retry();
+    } catch (err: unknown) {
+      showToast({
+        tone: 'error',
+        title: 'Gagal Mengubah Status',
+        description:
+          err instanceof Error
+            ? err.message
+            : 'Tidak dapat mengubah status publikasi.',
+      });
+    } finally {
+      setTogglingId(null);
     }
   };
 
@@ -380,8 +422,10 @@ export function CmsMultimediaPage() {
                     }
                     className="w-full min-h-[42px] px-3 text-sm bg-[#FFFFFF] dark:bg-[#0A0A0C] border border-[#D1D1D9] dark:border-[#3A3A44] rounded-xl"
                   >
-                    <option value="DRAFT">DRAFT</option>
-                    <option value="PUBLISHED">PUBLISHED</option>
+                    <option value="PUBLISHED">
+                      PUBLISHED (Tampil di Website)
+                    </option>
+                    <option value="DRAFT">DRAFT (Belum Tayang)</option>
                   </select>
                 </div>
               )}
@@ -551,7 +595,30 @@ export function CmsMultimediaPage() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 pt-2 border-t border-[#E6E6EA] dark:border-[#27272E]">
+                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E6E6EA] dark:border-[#27272E]">
+                  {isEditorOrAdmin && (
+                    <button
+                      type="button"
+                      disabled={togglingId === item.id}
+                      onClick={() => void handleTogglePublish(item)}
+                      className={`cursor-pointer inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-bold transition-colors disabled:opacity-50 ${
+                        item.status === 'PUBLISHED'
+                          ? 'border border-[#D1D1D9] dark:border-[#3A3A44] text-[#5C5C66] dark:text-[#A1A1AA] hover:border-[#0A0A0C]'
+                          : 'bg-[#15803D] text-[#FFFFFF] hover:bg-[#166534]'
+                      }`}
+                    >
+                      {togglingId === item.id ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                      )}
+                      <span>
+                        {item.status === 'PUBLISHED'
+                          ? 'Jadikan Draft'
+                          : 'Publikasikan'}
+                      </span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => openEdit(item)}

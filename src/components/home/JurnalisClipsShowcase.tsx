@@ -99,19 +99,28 @@ export function JurnalisClipsShowcase({
     });
 
     if (sorted.length > 0) {
-      return sorted.map((item, idx) => ({
-        id: item.id,
-        type: item.type,
-        title: item.title,
-        caption: item.caption,
-        category: item.category,
-        duration: item.duration || (item.type === 'video' ? 'VIDEO' : 'FOTO'),
-        creatorName: item.creatorName,
-        documentedAt: item.documentedAt,
-        videoUrl: item.type === 'video' ? item.mediaUrl : undefined,
-        posterUrl: item.thumbnailUrl || item.mediaUrl || '/og-cover.svg',
-        accent: ACCENT_ROTATION[idx % ACCENT_ROTATION.length]!,
-      }));
+      return sorted.map((item, idx) => {
+        const isPlayableVideo =
+          item.type === 'video' &&
+          Boolean(item.mediaUrl) &&
+          /\.(mp4|webm)(\?.*)?$/i.test(item.mediaUrl);
+        return {
+          id: item.id,
+          type: item.type,
+          title: item.title,
+          caption: item.caption,
+          category: item.category,
+          duration: item.duration || (item.type === 'video' ? 'VIDEO' : 'FOTO'),
+          creatorName: item.creatorName,
+          documentedAt: item.documentedAt,
+          videoUrl: isPlayableVideo ? item.mediaUrl : undefined,
+          posterUrl:
+            item.thumbnailUrl ||
+            (isPlayableVideo ? '/og-cover.svg' : item.mediaUrl) ||
+            '/og-cover.svg',
+          accent: ACCENT_ROTATION[idx % ACCENT_ROTATION.length]!,
+        };
+      });
     }
 
     // Jika Multimedia belum memiliki unggahan sama sekali, tampilkan kartu pratinjau elegan dari artikel.
@@ -170,6 +179,20 @@ export function JurnalisClipsShowcase({
 
   const safeActiveIndex =
     filteredReels.length > 0 ? activeIndex % filteredReels.length : 0;
+
+  const visibleReels = useMemo(() => {
+    if (filteredReels.length <= 3) {
+      return filteredReels.map((reel, realIdx) => ({ reel, realIdx }));
+    }
+    const windowStart = Math.floor(safeActiveIndex / 3) * 3;
+    const slice = filteredReels.slice(windowStart, windowStart + 3);
+    if (slice.length < 3) {
+      return filteredReels
+        .slice(filteredReels.length - 3)
+        .map((reel, i) => ({ reel, realIdx: filteredReels.length - 3 + i }));
+    }
+    return slice.map((reel, i) => ({ reel, realIdx: windowStart + i }));
+  }, [filteredReels, safeActiveIndex]);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -381,15 +404,15 @@ export function JurnalisClipsShowcase({
         </div>
       ) : (
         <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 min-w-0">
-          {filteredReels.slice(0, 3).map((reel, idx) => {
-            const isActive = idx === safeActiveIndex % 3;
+          {visibleReels.map(({ reel, realIdx }) => {
+            const isActive = realIdx === safeActiveIndex;
             const accent = ACCENT_STYLES[reel.accent];
             const isLiked = likedIds.has(reel.id);
 
             return (
               <article
                 key={reel.id}
-                onClick={() => handleSelectReel(idx)}
+                onClick={() => handleSelectReel(realIdx)}
                 className={cn(
                   'group relative aspect-[9/13] sm:aspect-[9/14] rounded-2xl overflow-hidden border bg-[#141418] cursor-pointer transition-all duration-300',
                   isActive
@@ -410,7 +433,7 @@ export function JurnalisClipsShowcase({
                     style={{
                       width: isActive
                         ? `${progress}%`
-                        : idx < safeActiveIndex
+                        : realIdx < safeActiveIndex
                           ? '100%'
                           : '0%',
                     }}
@@ -420,12 +443,14 @@ export function JurnalisClipsShowcase({
                 {/* Real <video> playback from Multimedia when available */}
                 {reel.videoUrl ? (
                   <video
+                    key={reel.videoUrl}
                     src={reel.videoUrl}
                     poster={reel.posterUrl}
                     autoPlay
                     loop
                     muted
                     playsInline
+                    preload="metadata"
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                 ) : (

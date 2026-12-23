@@ -450,6 +450,8 @@ export function LightboxModal({
   }
 
   const isVideo = activeItem.type === 'video';
+  const isPlayableVideoFile =
+    isVideo && /\.(mp4|webm)(\?.*)?$/i.test(activeItem.mediaUrl);
   const hasMultiple = items.length > 1;
 
   return (
@@ -516,18 +518,26 @@ export function LightboxModal({
           onPointerCancel={finishStageGesture}
           className="relative bg-[#0A0A0C] touch-none select-none overflow-hidden"
         >
-          <img
-            src={
-              isVideo && /\.(mp4|webm)(\?.*)?$/i.test(activeItem.mediaUrl)
-                ? activeItem.thumbnailUrl
-                : activeItem.mediaUrl
-            }
-            alt={activeItem.alt || activeItem.title}
-            width={1200}
-            height={800}
-            draggable={false}
-            className="w-full max-h-[60vh] object-contain mx-auto pointer-events-none"
-          />
+          {isPlayableVideoFile ? (
+            <video
+              key={activeItem.mediaUrl}
+              src={activeItem.mediaUrl}
+              poster={activeItem.thumbnailUrl}
+              controls
+              autoPlay
+              playsInline
+              className="w-full max-h-[60vh] mx-auto bg-[#0A0A0C]"
+            />
+          ) : (
+            <img
+              src={activeItem.mediaUrl}
+              alt={activeItem.alt || activeItem.title}
+              width={1200}
+              height={800}
+              draggable={false}
+              className="w-full max-h-[60vh] object-contain mx-auto pointer-events-none"
+            />
+          )}
 
           {hasMultiple && (
             <>
@@ -551,7 +561,7 @@ export function LightboxModal({
           )}
         </div>
 
-        {isVideo && (
+        {isVideo && !isPlayableVideoFile && (
           <div className="px-4 py-3 bg-[#0A0A0C] text-[#FFFFFF] border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <button

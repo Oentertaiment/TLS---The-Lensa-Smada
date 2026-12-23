@@ -336,8 +336,8 @@ export async function getHomepagePayload(
         thumbnailAsset: { select: { publicUrl: true, thumbnailUrl: true } },
         mediaAsset: { select: { publicUrl: true } },
       },
-      orderBy: [{ documentedAt: 'desc' }],
-      take: 4,
+      orderBy: [{ documentedAt: 'desc' }, { createdAt: 'desc' }],
+      take: 12,
     }),
     getArchiveSummary(prisma),
   ]);

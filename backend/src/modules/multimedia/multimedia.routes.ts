@@ -30,7 +30,7 @@ export async function publicMultimediaRoutes(
       },
     },
     async (_request, reply) => {
-      reply.header('Cache-Control', 'public, max-age=60, stale-while-revalidate=120');
+      reply.header('Cache-Control', 'no-store');
       const items = await app.prisma.multimediaItem.findMany({
         where: { status: 'PUBLISHED' },
         select: { category: true },
@@ -56,7 +56,7 @@ export async function publicMultimediaRoutes(
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
+      reply.header('Cache-Control', 'no-store');
       const query = multimediaQuerySchema.parse(request.query);
       const normalizedCat = query.category?.toLowerCase();
       const filterCategory =

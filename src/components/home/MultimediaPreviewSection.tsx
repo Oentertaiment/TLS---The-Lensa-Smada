@@ -41,7 +41,7 @@ export function MultimediaPreviewSection({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
-        {items.map((item) => {
+        {items.slice(0, 4).map((item) => {
           const isVideo = item.type === 'video';
           const imageAlt = item.alt.trim() || item.title;
           return (
