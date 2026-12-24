@@ -1318,7 +1318,7 @@ export function CmsArticlesPage() {
               <strong className="text-[#0A0A0C] dark:text-[#FFFFFF]">
                 {publishModalArticle.title}
               </strong>{' '}
-              ke portal publik THE LENSA SMADA?
+              ke portal publik Youth Broadcasting Corporation?
             </p>
             <div className="space-y-2.5 text-sm">
               <label className="flex items-center gap-2.5 cursor-pointer">

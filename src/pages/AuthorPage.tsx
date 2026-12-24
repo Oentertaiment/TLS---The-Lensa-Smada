@@ -35,9 +35,9 @@ export function AuthorPage() {
 
   useDocumentMeta({
     title: displayAuthor
-      ? `${displayAuthor} — Portofolio Penulis | THE LENSA SMADA (TLS)`
-      : 'Portofolio Penulis — THE LENSA SMADA (TLS)',
-    description: `Kumpulan karya jurnalistik dan berita oleh ${displayAuthor || 'penulis'} di portal THE LENSA SMADA SMA Negeri 2 Baubau.`,
+      ? `${displayAuthor} — Portofolio Penulis | Youth Broadcasting Corporation (YBC)`
+      : 'Portofolio Penulis — Youth Broadcasting Corporation (YBC)',
+    description: `Kumpulan karya jurnalistik dan berita oleh ${displayAuthor || 'penulis'} di portal Youth Broadcasting Corporation SMA Negeri 2 Baubau.`,
     canonicalPath: `/penulis/${encodeURIComponent(decodedName)}`,
   });
 
@@ -67,7 +67,7 @@ export function AuthorPage() {
               {displayAuthor || 'Penulis'}
             </h1>
             <p className="mt-1 text-sm text-[#5C5C66] dark:text-[#A1A1AA]">
-              Portofolio liputan dan artikel yang diterbitkan di THE LENSA SMADA.
+              Portofolio liputan dan artikel yang diterbitkan di Youth Broadcasting Corporation.
             </p>
           </div>
         </div>
@@ -88,7 +88,7 @@ export function AuthorPage() {
       ) : articles.length === 0 ? (
         <EmptyState
           title="Belum Ada Artikel Terbit"
-          description={`Belum ditemukan publikasi atas nama "${decodedName}" di indeks THE LENSA SMADA.`}
+          description={`Belum ditemukan publikasi atas nama "${decodedName}" di indeks Youth Broadcasting Corporation.`}
           actionLabel="Lihat Semua Berita"
           actionTo="/berita"
         />

@@ -33,10 +33,10 @@ export function PrivacyPolicyPage() {
   } = useAsyncData((signal) => editorialService.fetchPrivacyPolicy(signal), []);
 
   useDocumentMeta({
-    title: 'Kebijakan Privasi — THE LENSA SMADA (TLS)',
+    title: 'Kebijakan Privasi — Youth Broadcasting Corporation (YBC)',
     description:
       policy?.intro ??
-      'Tata kelola data dan penyimpanan preferensi pembaca portal THE LENSA SMADA.',
+      'Tata kelola data dan penyimpanan preferensi pembaca portal Youth Broadcasting Corporation.',
     canonicalPath: ROUTES.KEBIJAKAN_PRIVASI,
   });
 

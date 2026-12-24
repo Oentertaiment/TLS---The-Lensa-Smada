@@ -43,7 +43,7 @@ export async function publicContactRoutes(app: FastifyInstance): Promise<void> {
       },
       schema: {
         tags: ['Contact'],
-        summary: 'Kirim pesan pembaca ke kotak masuk redaksi TLS',
+        summary: 'Kirim pesan pembaca ke kotak masuk redaksi YBC',
       },
     },
     async (request, reply) => {

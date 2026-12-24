@@ -43,7 +43,7 @@ function formatOgDate(date: Date): string {
 function wrapTitleLines(title: string, maxCharsPerLine = 32, maxLines = 4): string[] {
   const words = title.trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) {
-    return ['THE LENSA SMADA (TLS)'];
+    return ['Youth Broadcasting Corporation (YBC)'];
   }
   const lines: string[] = [];
   let current = '';
@@ -112,15 +112,15 @@ function buildArticleOgSvg(params: {
   <rect width="1200" height="630" fill="url(#glow)" />
   <rect x="0" y="0" width="1200" height="10" fill="url(#accent)" />
 
-  <!-- Unified [T][L][S] THE LENSA SMADA Brand Header -->
+  <!-- Unified [Y][B][C] Youth Broadcasting Corporation Brand Header -->
   <g transform="translate(72, 54)">
     <rect x="0" y="0" width="42" height="42" rx="6" fill="#641E2B" />
-    <text x="21" y="29" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="24" font-weight="900">T</text>
+    <text x="21" y="29" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="24" font-weight="900">Y</text>
     <rect x="48" y="0" width="42" height="42" rx="6" fill="#641E2B" />
-    <text x="69" y="29" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="24" font-weight="900">L</text>
+    <text x="69" y="29" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="24" font-weight="900">B</text>
     <rect x="96" y="0" width="42" height="42" rx="6" fill="#641E2B" />
-    <text x="117" y="29" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="24" font-weight="900">S</text>
-    <text x="154" y="24" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="900" letter-spacing="1.2">THE LENSA SMADA</text>
+    <text x="117" y="29" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="24" font-weight="900">C</text>
+    <text x="154" y="24" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="900" letter-spacing="1.2">Youth Broadcasting Corporation</text>
     <text x="154" y="42" fill="#EEFF73" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="1.5">PORTAL BERITA SMA NEGERI 2 BAUBAU</text>
   </g>
 
@@ -250,7 +250,7 @@ export const sitemapRoutes: FastifyPluginAsync = async (app) => {
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">',
       '  <channel>',
-      '    <title>THE LENSA SMADA (TLS) — Portal Berita SMA Negeri 2 Baubau</title>',
+      '    <title>Youth Broadcasting Corporation (YBC) — Portal Berita SMA Negeri 2 Baubau</title>',
       `    <link>${escapeXml(siteBaseUrl)}/</link>`,
       '    <description>Portal berita, prestasi, cerita siswa, opini, dan jurnalisme resmi ekstrakurikuler jurnalistik SMA Negeri 2 Baubau.</description>',
       '    <language>id-ID</language>',
@@ -292,10 +292,10 @@ export const sitemapRoutes: FastifyPluginAsync = async (app) => {
     const svg = buildArticleOgSvg({
       title:
         article?.title ??
-        'THE LENSA SMADA — Portal Berita & Jurnalisme Siswa SMA Negeri 2 Baubau',
-      category: article?.category.label ?? 'Redaksi TLS',
+        'Youth Broadcasting Corporation — Portal Berita & Jurnalisme Siswa SMA Negeri 2 Baubau',
+      category: article?.category.label ?? 'Redaksi YBC',
       authorName: article
-        ? `${article.authorName} — Redaksi TLS`
+        ? `${article.authorName} — Redaksi YBC`
         : 'Ekstrakurikuler Jurnalistik SMA Negeri 2 Baubau',
       dateLabel: formatOgDate(article?.publishedAt ?? new Date()),
     });

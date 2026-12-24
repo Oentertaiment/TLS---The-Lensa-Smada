@@ -84,7 +84,7 @@ export function GooeyQuickMenu() {
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-controls="tls-gooey-quick-list"
-          aria-label={open ? 'Tutup menu cepat TLS' : 'Buka menu cepat TLS'}
+          aria-label={open ? 'Tutup menu cepat YBC' : 'Buka menu cepat YBC'}
           className={cn(
             'tls-pressable cursor-pointer w-12 h-12 rounded-full inline-flex items-center justify-center shadow-xl border transition-colors',
             open

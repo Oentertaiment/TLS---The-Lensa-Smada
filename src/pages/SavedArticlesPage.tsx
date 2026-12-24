@@ -15,7 +15,7 @@ export function SavedArticlesPage() {
   const bookmarkKey = bookmarkedIds.join(',');
 
   useDocumentMeta({
-    title: 'Artikel Tersimpan — THE LENSA SMADA (TLS)',
+    title: 'Artikel Tersimpan — Youth Broadcasting Corporation (YBC)',
     description:
       'Daftar artikel dan berita SMA Negeri 2 Baubau yang Anda simpan untuk dibaca kembali.',
     canonicalPath: '/tersimpan',

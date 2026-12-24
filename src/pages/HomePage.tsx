@@ -22,7 +22,7 @@ import type { Article } from '../types/editorial';
 
 export function HomePage() {
   useDocumentMeta({
-    title: 'THE LENSA SMADA (TLS) — Portal Berita SMA Negeri 2 Baubau',
+    title: 'Youth Broadcasting Corporation (YBC) — Portal Berita SMA Negeri 2 Baubau',
     description:
       'Portal berita dan jurnalisme resmi siswa SMA Negeri 2 Baubau: Stories • Facts • Perspectives. Official Student Journalism Media.',
     ogType: 'website',
@@ -66,7 +66,7 @@ export function HomePage() {
   if (isLoading && !data) {
     return (
       <PageContainer className="py-10 sm:py-12 space-y-6">
-        <LoadingState label="Memuat berita utama dan rubrik THE LENSA SMADA..." rows={5} />
+        <LoadingState label="Memuat berita utama dan rubrik Youth Broadcasting Corporation..." rows={5} />
         <LoadingState label="Menyiapkan sorotan kegiatan & multimedia..." rows={4} />
       </PageContainer>
     );

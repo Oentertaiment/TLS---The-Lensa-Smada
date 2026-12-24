@@ -258,7 +258,7 @@ export function CmsLayout() {
           <div className="flex-1 overflow-y-auto">{renderNavLinks()}</div>
 
           <div className="pt-3 border-t border-[#E6E6EA] dark:border-[#27272E] text-[11px] text-[#5C5C66] dark:text-[#A1A1AA]">
-            THE LENSA SMADA (TLS) CMS
+            Youth Broadcasting Corporation (YBC) CMS
           </div>
         </aside>
 

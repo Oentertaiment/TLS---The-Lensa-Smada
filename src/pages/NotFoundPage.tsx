@@ -6,9 +6,9 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function NotFoundPage() {
   useDocumentMeta({
-    title: 'Halaman Tidak Ditemukan — THE LENSA SMADA (TLS)',
+    title: 'Halaman Tidak Ditemukan — Youth Broadcasting Corporation (YBC)',
     description:
-      'Halaman yang Anda cari tidak tersedia di portal THE LENSA SMADA.',
+      'Halaman yang Anda cari tidak tersedia di portal Youth Broadcasting Corporation.',
     canonicalPath: '/404',
     noindex: true,
   });

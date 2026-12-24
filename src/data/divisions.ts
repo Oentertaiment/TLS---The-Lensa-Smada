@@ -40,7 +40,7 @@ export const JURNALIS_DIVISIONS_LIST: readonly JurnalisDivisionMeta[] = [
     name: 'INTI',
     tagline: 'Pusat Koordinasi & Pengelolaan Organisasi',
     description:
-      'Mengawal arah gerak, administrasi, keuangan, dan sinergi seluruh divisi ekstrakurikuler jurnalistik THE LENSA SMADA.',
+      'Mengawal arah gerak, administrasi, keuangan, dan sinergi seluruh divisi ekstrakurikuler jurnalistik Youth Broadcasting Corporation.',
     positions: [
       { title: 'Ketua', tier: 'lead' },
       { title: 'Ketua 1', tier: 'lead' },
@@ -96,7 +96,7 @@ export const JURNALIS_DIVISIONS_LIST: readonly JurnalisDivisionMeta[] = [
     name: 'REDAKTUR',
     tagline: 'Kurasi Rubrik & Perencanaan Liputan',
     description:
-      'Menyusun kalender terbit, memetakan sudut pandang berita, serta menjaga keseimbangan dan konsistensi rubrik THE LENSA SMADA.',
+      'Menyusun kalender terbit, memetakan sudut pandang berita, serta menjaga keseimbangan dan konsistensi rubrik Youth Broadcasting Corporation.',
     positions: [
       { title: 'Ketua Divisi', tier: 'lead' },
       { title: 'Anggota', tier: 'member' },

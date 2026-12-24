@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import type { DocumentMetaConfig } from '../types/editorial';
 
 const JSON_LD_SCRIPT_ID = 'tls-json-ld';
-const SITE_NAME = 'THE LENSA SMADA';
+const SITE_NAME = 'Youth Broadcasting Corporation';
 const DEFAULT_OG_IMAGE = '/og-cover.png';
 
 function resolveAbsoluteUrl(pathOrUrl: string): string {

@@ -22,10 +22,10 @@ export function EditorialGuidelinesPage() {
   );
 
   useDocumentMeta({
-    title: 'Pedoman Redaksi — THE LENSA SMADA (TLS)',
+    title: 'Pedoman Redaksi — Youth Broadcasting Corporation (YBC)',
     description:
       guidelines?.intro ??
-      'Kode etik jurnalistik sekolah dan standar publikasi THE LENSA SMADA (TLS).',
+      'Kode etik jurnalistik sekolah dan standar publikasi Youth Broadcasting Corporation (YBC).',
     canonicalPath: ROUTES.PEDOMAN_REDAKSI,
   });
 

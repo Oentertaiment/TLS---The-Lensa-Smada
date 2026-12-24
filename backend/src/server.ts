@@ -30,7 +30,7 @@ async function start(): Promise<void> {
   try {
     await app.listen({ port: env.PORT, host: env.HOST });
     app.log.info(
-      `TLS Backend REST API berjalan di http://${env.HOST}:${env.PORT}/api/v1`,
+      `YBC Backend REST API berjalan di http://${env.HOST}:${env.PORT}/api/v1`,
     );
     if (env.NODE_ENV !== 'production') {
       app.log.info(`Dokumentasi OpenAPI tersedia di http://localhost:${env.PORT}/docs`);

@@ -149,9 +149,9 @@ export async function buildApp(
       openapi: {
         openapi: '3.1.0',
         info: {
-          title: 'THE LENSA SMADA (TLS) — Backend REST API',
+          title: 'Youth Broadcasting Corporation (YBC) — Backend REST API',
           description:
-            'API publik, autentikasi redaksi (username + password), manajemen konten editorial, dan storage media S3-compatible untuk portal jurnalisme sekolah THE LENSA SMADA.',
+            'API publik, autentikasi redaksi (username + password), manajemen konten editorial, dan storage media S3-compatible untuk portal jurnalisme sekolah Youth Broadcasting Corporation.',
           version: '1.0.0',
         },
         servers: [

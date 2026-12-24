@@ -252,7 +252,7 @@ export async function submitContactMessage(
     status: res.status,
     message:
       res.data?.message ??
-      `Terima kasih, ${payload.name.trim()}. Pesan Anda telah diterima oleh tim pengelola THE LENSA SMADA.`,
+      `Terima kasih, ${payload.name.trim()}. Pesan Anda telah diterima oleh tim pengelola Youth Broadcasting Corporation.`,
     submittedAt: res.data?.submittedAt ?? res.timestamp,
   };
 }

@@ -33,9 +33,9 @@ export function TopicPage() {
 
   useDocumentMeta({
     title: decodedTag
-      ? `Topik #${decodedTag} — THE LENSA SMADA (TLS)`
-      : 'Topik — THE LENSA SMADA (TLS)',
-    description: `Daftar artikel dan liputan bertopik #${decodedTag || 'sekolah'} di portal THE LENSA SMADA SMA Negeri 2 Baubau.`,
+      ? `Topik #${decodedTag} — Youth Broadcasting Corporation (YBC)`
+      : 'Topik — Youth Broadcasting Corporation (YBC)',
+    description: `Daftar artikel dan liputan bertopik #${decodedTag || 'sekolah'} di portal Youth Broadcasting Corporation SMA Negeri 2 Baubau.`,
     canonicalPath: `/topik/${encodeURIComponent(decodedTag)}`,
   });
 

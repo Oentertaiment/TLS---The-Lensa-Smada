@@ -407,7 +407,7 @@ export function ArticleDetailPage() {
       },
       publisher: {
         '@type': 'Organization',
-        name: 'THE LENSA SMADA (TLS)',
+        name: 'Youth Broadcasting Corporation (YBC)',
       },
       mainEntityOfPage: {
         '@type': 'WebPage',
@@ -419,13 +419,13 @@ export function ArticleDetailPage() {
 
   useDocumentMeta({
     title: article
-      ? `${article.title} — THE LENSA SMADA (TLS)`
+      ? `${article.title} — Youth Broadcasting Corporation (YBC)`
       : isLoading
-        ? 'Memuat Artikel — THE LENSA SMADA (TLS)'
-        : 'Artikel Tidak Ditemukan — THE LENSA SMADA (TLS)',
+        ? 'Memuat Artikel — Youth Broadcasting Corporation (YBC)'
+        : 'Artikel Tidak Ditemukan — Youth Broadcasting Corporation (YBC)',
     description: article
       ? article.subheadline || article.excerpt
-      : 'Artikel yang Anda cari tidak tersedia atau telah dipindahkan di portal THE LENSA SMADA.',
+      : 'Artikel yang Anda cari tidak tersedia atau telah dipindahkan di portal Youth Broadcasting Corporation.',
     ogType: article ? 'article' : 'website',
     ogImage: safeOgImage,
     canonicalPath: article
@@ -489,7 +489,7 @@ export function ArticleDetailPage() {
           title="Artikel Tidak Tersedia"
           description={
             slug
-              ? `Liputan dengan alamat "${slug}" tidak ditemukan dalam indeks artikel THE LENSA SMADA.`
+              ? `Liputan dengan alamat "${slug}" tidak ditemukan dalam indeks artikel Youth Broadcasting Corporation.`
               : 'Artikel yang Anda cari tidak ditemukan dalam indeks redaksi.'
           }
           actionLabel="Jelajahi Berita"
@@ -559,12 +559,12 @@ export function ArticleDetailPage() {
                 />
                 <span>
                   <Link
-                    to={`/penulis/${encodeURIComponent(article.authorName?.trim() || article.authorRole || 'Redaksi TLS')}`}
+                    to={`/penulis/${encodeURIComponent(article.authorName?.trim() || article.authorRole || 'Redaksi YBC')}`}
                     className="font-bold text-[#0A0A0C] dark:text-[#FFFFFF] hover:text-[#5D2BFF] dark:hover:text-[#EEFF73] underline-offset-4 hover:underline"
                   >
                     {article.authorName?.trim() ||
                       article.authorRole ||
-                      'Redaksi TLS'}
+                      'Redaksi YBC'}
                   </Link>
                   {article.authorRole &&
                     article.authorName?.trim().toLowerCase() !==
@@ -702,7 +702,7 @@ export function ArticleDetailPage() {
                 </strong>{' '}
                 Artikel, nama penulis, kutipan, dan ilustrasi di halaman ini
                 adalah materi sampel awal yang tersimpan pada basis data portal
-                THE LENSA SMADA (TLS).
+                Youth Broadcasting Corporation (YBC).
               </p>
             </aside>
           )}

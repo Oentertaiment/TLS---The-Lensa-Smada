@@ -212,7 +212,7 @@ async function handleArticleOgHtml(req, res, rawSlug) {
         }
 
         html = injectOpenGraphTags(template, {
-          title: `${article.title} — THE LENSA SMADA (TLS)`,
+          title: `${article.title} — Youth Broadcasting Corporation (YBC)`,
           description: article.subheadline || article.excerpt,
           url: `${siteOrigin}/artikel/${encodeURIComponent(article.slug)}`,
           imageUrl,
@@ -223,13 +223,13 @@ async function handleArticleOgHtml(req, res, rawSlug) {
       } else {
         statusCode = 404;
         html = injectOpenGraphTags(template, {
-          title: 'Artikel Tidak Ditemukan — THE LENSA SMADA (TLS)',
+          title: 'Artikel Tidak Ditemukan — Youth Broadcasting Corporation (YBC)',
           description:
-            'Artikel yang Anda cari tidak tersedia atau telah dipindahkan di portal THE LENSA SMADA.',
+            'Artikel yang Anda cari tidak tersedia atau telah dipindahkan di portal Youth Broadcasting Corporation.',
           url: `${siteOrigin}/artikel/${encodeURIComponent(normalizedSlug)}`,
           imageUrl: `${siteOrigin}/og-cover.png`,
           imageType: 'image/png',
-          imageAlt: 'THE LENSA SMADA (TLS)',
+          imageAlt: 'Youth Broadcasting Corporation (YBC)',
           ogType: 'website',
           noindex: true,
         });
@@ -237,13 +237,13 @@ async function handleArticleOgHtml(req, res, rawSlug) {
     } else {
       statusCode = 404;
       html = injectOpenGraphTags(template, {
-        title: 'Artikel Tidak Ditemukan — THE LENSA SMADA (TLS)',
+        title: 'Artikel Tidak Ditemukan — Youth Broadcasting Corporation (YBC)',
         description:
-          'Artikel yang Anda cari tidak tersedia di portal THE LENSA SMADA.',
+          'Artikel yang Anda cari tidak tersedia di portal Youth Broadcasting Corporation.',
         url: `${siteOrigin}/artikel`,
         imageUrl: `${siteOrigin}/og-cover.png`,
         imageType: 'image/png',
-        imageAlt: 'THE LENSA SMADA (TLS)',
+        imageAlt: 'Youth Broadcasting Corporation (YBC)',
         ogType: 'website',
         noindex: true,
       });

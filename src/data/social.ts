@@ -78,7 +78,7 @@ export const DEFAULT_JURNALIS_CLIPS: JurnalisClipItem[] = [
     id: 'clip-bts-liputan',
     title: 'Behind The Lens: Sehari Bersama Jurnalis',
     caption:
-      'Dari briefing pagi, berburu sudut foto terbaik, hingga editing kilat sebelum tayang di portal TLS.',
+      'Dari briefing pagi, berburu sudut foto terbaik, hingga editing kilat sebelum tayang di portal YBC.',
     category: 'BTS',
     duration: '0:12',
     durationSeconds: 6,
@@ -93,7 +93,7 @@ export const DEFAULT_JURNALIS_CLIPS: JurnalisClipItem[] = [
     id: 'clip-vox-pop',
     title: 'Vox Pop Siswa: Momen Paling Seru Minggu Ini',
     caption:
-      'Reporter TLS turun langsung ke lapangan menyapa siswa dan mendengar cerita autentik dari lorong sekolah.',
+      'Reporter YBC turun langsung ke lapangan menyapa siswa dan mendengar cerita autentik dari lorong sekolah.',
     category: 'Liputan',
     duration: '0:18',
     durationSeconds: 8,
@@ -106,9 +106,9 @@ export const DEFAULT_JURNALIS_CLIPS: JurnalisClipItem[] = [
   },
   {
     id: 'clip-design-sprint',
-    title: 'Time-Lapse: Desain Cover & Grafis TLS',
+    title: 'Time-Lapse: Desain Cover & Grafis YBC',
     caption:
-      'Intip proses cepat divisi desain merangkai tipografi dan palet khas THE LENSA SMADA untuk setiap rilis.',
+      'Intip proses cepat divisi desain merangkai tipografi dan palet khas Youth Broadcasting Corporation untuk setiap rilis.',
     category: 'BTS',
     duration: '0:10',
     durationSeconds: 6,

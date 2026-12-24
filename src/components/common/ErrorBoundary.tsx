@@ -22,7 +22,7 @@ export class ErrorBoundary extends Component<
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('TLS ErrorBoundary:', error, info.componentStack);
+    console.error('YBC ErrorBoundary:', error, info.componentStack);
   }
 
   componentDidUpdate(prevProps: ErrorBoundaryProps) {

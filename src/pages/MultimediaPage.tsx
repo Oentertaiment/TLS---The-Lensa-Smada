@@ -29,9 +29,9 @@ export function MultimediaPage() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useDocumentMeta({
-    title: 'Multimedia — THE LENSA SMADA (TLS)',
+    title: 'Multimedia — Youth Broadcasting Corporation (YBC)',
     description:
-      'Galeri foto jurnalistik dan video dokumentasi kegiatan siswa THE LENSA SMADA.',
+      'Galeri foto jurnalistik dan video dokumentasi kegiatan siswa Youth Broadcasting Corporation.',
     canonicalPath: '/multimedia',
   });
 

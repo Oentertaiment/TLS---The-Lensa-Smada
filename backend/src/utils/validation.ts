@@ -155,7 +155,7 @@ export const editorialRoleSchema = z
     if (!parsed) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: 'Peran redaksi tidak valid. Gunakan salah satu dari 8 peran resmi TLS.',
+        message: 'Peran redaksi tidak valid. Gunakan salah satu dari 8 peran resmi YBC.',
       });
       return z.NEVER;
     }
