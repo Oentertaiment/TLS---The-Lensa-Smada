@@ -27,7 +27,7 @@ function hasAuthHint(): boolean {
   try {
     return (
       typeof window !== 'undefined' &&
-      window.sessionStorage.getItem(AUTH_HINT_KEY) === '1'
+      window.localStorage.getItem(AUTH_HINT_KEY) === '1'
     );
   } catch {
     return false;
@@ -38,9 +38,9 @@ function setAuthHint(active: boolean): void {
   try {
     if (typeof window === 'undefined') return;
     if (active) {
-      window.sessionStorage.setItem(AUTH_HINT_KEY, '1');
+      window.localStorage.setItem(AUTH_HINT_KEY, '1');
     } else {
-      window.sessionStorage.removeItem(AUTH_HINT_KEY);
+      window.localStorage.removeItem(AUTH_HINT_KEY);
     }
   } catch {
     // Ignore restricted storage environments

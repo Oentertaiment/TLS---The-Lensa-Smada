@@ -66,6 +66,7 @@ interface ArticleFormState {
   subheadline: string;
   excerpt: string;
   categorySlug: CategorySlug;
+  authorName: string;
   status: ArticleStatus;
   tagsText: string;
   featuredImageId: string | null;
@@ -87,6 +88,7 @@ function createEmptyForm(): ArticleFormState {
     subheadline: '',
     excerpt: '',
     categorySlug: 'berita',
+    authorName: '',
     status: 'DRAFT',
     tagsText: '',
     featuredImageId: null,
@@ -109,6 +111,7 @@ function articleToForm(article: AdminArticle): ArticleFormState {
     subheadline: article.subheadline,
     excerpt: article.excerpt,
     categorySlug: article.categorySlug,
+    authorName: article.authorName ?? '',
     status: article.status,
     tagsText: article.tags.join(', '),
     featuredImageId: article.featuredImageId ?? null,
@@ -338,6 +341,7 @@ export function CmsArticlesPage() {
       subheadline: form.subheadline.trim(),
       excerpt: form.excerpt.trim(),
       categorySlug: form.categorySlug,
+      ...(form.authorName.trim() ? { authorName: form.authorName.trim() } : {}),
       status: nextStatus,
       featuredImageId: form.featuredImageId,
       featuredImageAlt: form.featuredImageAlt.trim(),
@@ -637,6 +641,29 @@ export function CmsArticlesPage() {
 
               <div className="space-y-1.5 md:col-span-2">
                 <label
+                  htmlFor="cms-art-author"
+                  className="block text-xs font-extrabold uppercase tracking-wider"
+                >
+                  Nama Penulis
+                </label>
+                <input
+                  id="cms-art-author"
+                  type="text"
+                  maxLength={120}
+                  value={form.authorName}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      authorName: e.target.value,
+                    }))
+                  }
+                  placeholder="Contoh: Nadia Kusuma (kosongkan untuk nama akun)"
+                  className="w-full min-h-[44px] px-3.5 py-2 text-sm bg-[#FFFFFF] dark:bg-[#0A0A0C] border border-[#D1D1D9] dark:border-[#3A3A44] rounded-xl"
+                />
+              </div>
+
+              <div className="space-y-1.5 md:col-span-2">
+                <label
                   htmlFor="cms-art-tags"
                   className="block text-xs font-extrabold uppercase tracking-wider"
                 >
@@ -659,7 +686,7 @@ export function CmsArticlesPage() {
             <div className="tls-panel p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-[#5D2BFF] dark:text-[#EEFF73]">
-                  Gambar Sampul (article_cover)
+                  Gambar Sampul
                 </p>
                 <button
                   type="button"
@@ -733,7 +760,7 @@ export function CmsArticlesPage() {
                       featuredImageCredit: e.target.value,
                     }))
                   }
-                  placeholder="Kredit fotografer"
+                  placeholder="Kredit foto (nama asli fotografer)"
                   className="min-h-[40px] px-3 text-xs bg-[#FFFFFF] dark:bg-[#0A0A0C] border border-[#D1D1D9] dark:border-[#3A3A44] rounded-xl"
                 />
               </div>
@@ -743,7 +770,7 @@ export function CmsArticlesPage() {
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-[#5D2BFF] dark:text-[#EEFF73]">
-                  Isi Artikel (Block Editor)
+                  Isi Artikel
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {(
@@ -866,7 +893,7 @@ export function CmsArticlesPage() {
                             onChange={(e) =>
                               updateBlock(index, { credit: e.target.value })
                             }
-                            placeholder="Kredit"
+                            placeholder="Kredit foto (nama asli)"
                             className="min-h-[38px] px-3 text-xs bg-[#FFFFFF] dark:bg-[#141418] border border-[#D1D1D9] dark:border-[#3A3A44] rounded-xl"
                           />
                         </div>

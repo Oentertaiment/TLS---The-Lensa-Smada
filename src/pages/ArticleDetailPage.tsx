@@ -237,12 +237,14 @@ function renderArticleBlock(
             loading="lazy"
             className="w-full aspect-video object-cover rounded-2xl border border-[#E6E6EA] dark:border-[#27272E] bg-[#F4F4F6] dark:bg-[#0A0A0C]"
           />
-          {(block.caption || block.credit) && (
+          {(block.caption || block.credit?.trim()) && (
             <figcaption className="text-xs sm:text-sm text-[#5C5C66] dark:text-[#A1A1AA] border-l-2 border-[#5D2BFF] dark:border-[#EEFF73] pl-3">
               {block.caption && <span>{block.caption}</span>}
-              {block.caption && block.credit && <span> — </span>}
-              {block.credit && (
-                <span className="italic">Kredit foto: {block.credit}</span>
+              {block.caption && block.credit?.trim() && <span> — </span>}
+              {block.credit?.trim() && (
+                <span className="italic">
+                  Kredit foto: {block.credit.trim()}
+                </span>
               )}
             </figcaption>
           )}
@@ -557,12 +559,18 @@ export function ArticleDetailPage() {
                 />
                 <span>
                   <Link
-                    to={`/penulis/${encodeURIComponent(article.authorName)}`}
+                    to={`/penulis/${encodeURIComponent(article.authorName?.trim() || article.authorRole || 'Redaksi TLS')}`}
                     className="font-bold text-[#0A0A0C] dark:text-[#FFFFFF] hover:text-[#5D2BFF] dark:hover:text-[#EEFF73] underline-offset-4 hover:underline"
                   >
-                    {article.authorName}
-                  </Link>{' '}
-                  — {article.authorRole}
+                    {article.authorName?.trim() ||
+                      article.authorRole ||
+                      'Redaksi TLS'}
+                  </Link>
+                  {article.authorRole &&
+                    article.authorName?.trim().toLowerCase() !==
+                      article.authorRole.trim().toLowerCase() && (
+                      <> — {article.authorRole}</>
+                    )}
                 </span>
               </span>
 
@@ -605,11 +613,11 @@ export function ArticleDetailPage() {
             />
             <figcaption className="text-xs sm:text-sm text-[#5C5C66] dark:text-[#A1A1AA] border-l-2 border-[#5D2BFF] dark:border-[#EEFF73] pl-3">
               <span>{article.featuredImage.caption}</span>
-              {article.featuredImage.credit && (
+              {article.featuredImage.credit?.trim() && (
                 <>
                   {' '}
                   <span className="italic">
-                    (Kredit foto: {article.featuredImage.credit})
+                    (Kredit foto: {article.featuredImage.credit.trim()})
                   </span>
                 </>
               )}

@@ -20,6 +20,7 @@ import {
 } from '../../services/adminService';
 import { ApiRequestError } from '../../services/apiClient';
 import type { MediaAsset, MediaKind } from '../../types/editorial';
+import { getMediaKindLabel } from '../../utils/mediaLabels';
 
 const MEDIA_KINDS: readonly MediaKind[] = [
   'article_cover',
@@ -92,7 +93,7 @@ export function CmsMediaPage() {
       showToast({
         tone: 'success',
         title: 'Gambar Berhasil Diunggah',
-        description: `Tersimpan sebagai WebP teroptimasi (${formatBytes(asset.sizeBytes)}).`,
+        description: `Gambar berhasil disimpan (${formatBytes(asset.sizeBytes)}).`,
       });
       retry();
     } catch (err: unknown) {
@@ -166,7 +167,7 @@ export function CmsMediaPage() {
       showToast({
         tone: 'info',
         title: 'Media Dihapus',
-        description: 'Aset media telah dihapus dari Object Storage & database.',
+        description: 'File media telah dihapus.',
       });
       retry();
     } catch (err: unknown) {
@@ -174,14 +175,14 @@ export function CmsMediaPage() {
         err instanceof ApiRequestError &&
         (err.code === 'MEDIA_IN_USE' || err.status === 409);
       const msg = isInUse
-        ? `409 MEDIA_IN_USE: ${err.message}`
+        ? err.message
         : err instanceof Error
           ? err.message
           : 'Gagal menghapus media.';
       setDeleteError(msg);
       showToast({
         tone: 'error',
-        title: isInUse ? 'Media Sedang Digunakan (409)' : 'Gagal Menghapus',
+        title: isInUse ? 'Media Sedang Digunakan' : 'Gagal Menghapus',
         description: err instanceof Error ? err.message : msg,
       });
     } finally {
@@ -197,15 +198,15 @@ export function CmsMediaPage() {
           className="tls-accent-rule absolute top-0 left-0 right-0 h-[3px]"
         />
         <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#5D2BFF] dark:text-[#EEFF73]">
-          Object Storage S3 / MinIO
+          Kelola Foto &amp; Video
         </p>
         <h1 className="font-sans text-2xl sm:text-3xl font-black uppercase">
           Pustaka Media
         </h1>
         <p className="mt-1 text-sm text-[#5C5C66] dark:text-[#A1A1AA]">
-          Unggah gambar JPEG/PNG/WebP (maks. 4 MB, otomatis konversi WebP +
-          thumbnail + varian OG 1200×630 + hapus EXIF/GPS) atau video MP4/WebM
-          (maks. 50 MB).
+          Unggah foto (maks. 4 MB) atau video (maks. 50 MB) untuk artikel dan
+          galeri. Ukuran gambar akan otomatis disesuaikan agar website tetap
+          cepat.
         </p>
       </header>
 
@@ -231,7 +232,7 @@ export function CmsMediaPage() {
             >
               {IMAGE_KINDS.map((k) => (
                 <option key={k} value={k}>
-                  {k}
+                  {getMediaKindLabel(k)}
                 </option>
               ))}
             </select>
@@ -240,7 +241,7 @@ export function CmsMediaPage() {
               {isUploadingImage ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Memproses WebP...</span>
+                  <span>Mengunggah...</span>
                 </>
               ) : (
                 <>
@@ -259,7 +260,7 @@ export function CmsMediaPage() {
           </div>
 
           <p className="text-xs text-[#5C5C66] dark:text-[#A1A1AA]">
-            Hanya JPEG, PNG, WebP. SVG ditolak demi mencegah XSS.
+            Hanya JPG, PNG, dan WebP (file SVG tidak didukung).
           </p>
 
           {imageUploadError && (
@@ -277,7 +278,7 @@ export function CmsMediaPage() {
           <div className="flex items-center gap-2 text-[#5D2BFF] dark:text-[#EEFF73]">
             <Film className="w-4 h-4" aria-hidden="true" />
             <h2 className="font-sans text-base font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]">
-              Unggah Video Presigned (Maks. 50 MB)
+              Unggah Video (Maks. 50 MB)
             </h2>
           </div>
 
@@ -313,14 +314,14 @@ export function CmsMediaPage() {
                 />
               </div>
               <p className="text-[11px] font-mono text-[#5C5C66] dark:text-[#A1A1AA]">
-                Presigned PUT progress: {videoProgress}%
+                Mengunggah video: {videoProgress}%
               </p>
             </div>
           )}
 
           <p className="text-xs text-[#5C5C66] dark:text-[#A1A1AA]">
-            Alur 3 langkah: Presign URL (5 mnt) → PUT langsung ke bucket →
-            Konfirmasi objek.
+            Format yang didukung: MP4 dan WebM. Tunggu hingga proses unggah
+            selesai.
           </p>
 
           {videoUploadError && (
@@ -341,11 +342,11 @@ export function CmsMediaPage() {
           className="tls-panel p-5 space-y-3 border-l-4 border-l-[#15803D]"
         >
           <p className="text-xs font-extrabold uppercase tracking-wider text-[#15803D] dark:text-[#86EFAC]">
-            Hasil Optimasi Unggahan Terbaru ({latestUploaded.kind})
+            Hasil Unggahan Terbaru ({getMediaKindLabel(latestUploaded.kind)})
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
             <div className="space-y-1.5">
-              <p className="font-bold">Utama ({latestUploaded.mimeType})</p>
+              <p className="font-bold">Gambar Utama</p>
               {!latestUploaded.mimeType.startsWith('video/') && (
                 <img
                   src={latestUploaded.publicUrl}
@@ -365,7 +366,7 @@ export function CmsMediaPage() {
 
             {latestUploaded.thumbnailUrl && (
               <div className="space-y-1.5">
-                <p className="font-bold">Thumbnail (640px WebP)</p>
+                <p className="font-bold">Gambar Kecil (Thumbnail)</p>
                 <img
                   src={latestUploaded.thumbnailUrl}
                   alt="Thumbnail 640px"
@@ -384,7 +385,7 @@ export function CmsMediaPage() {
 
             {latestUploaded.ogVariantUrl && (
               <div className="space-y-1.5">
-                <p className="font-bold">Varian OG (1200×630 JPEG)</p>
+                <p className="font-bold">Gambar Bagikan Link</p>
                 <img
                   src={latestUploaded.ogVariantUrl}
                   alt="Varian OG 1200x630"
@@ -445,7 +446,7 @@ export function CmsMediaPage() {
                   : 'bg-[#FFFFFF] dark:bg-[#0A0A0C] border border-[#E6E6EA] dark:border-[#27272E]'
               }`}
             >
-              {k}
+              {getMediaKindLabel(k)}
             </button>
           ))}
         </div>
@@ -499,11 +500,11 @@ export function CmsMediaPage() {
                       />
                     )}
                     <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-[#0A0A0C]/85 text-[#EEFF73] text-[10px] font-black uppercase">
-                      {asset.kind}
+                      {getMediaKindLabel(asset.kind)}
                     </span>
                     {asset.ogVariantUrl && (
                       <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#15803D] text-[#FFFFFF] text-[10px] font-black uppercase">
-                        OG 1200×630
+                        Siap Dibagikan
                       </span>
                     )}
                   </div>

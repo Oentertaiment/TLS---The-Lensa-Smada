@@ -6,6 +6,7 @@ import {
 } from '../../services/adminService';
 import type { MediaAsset, MediaKind } from '../../types/editorial';
 import { cn } from '../../utils/cn';
+import { getMediaKindLabel } from '../../utils/mediaLabels';
 import { ErrorState } from '../common/ErrorState';
 import { LoadingState } from '../common/LoadingState';
 
@@ -148,7 +149,7 @@ export function MediaPickerModal({
                 className="cursor-pointer px-3 py-1.5 rounded-full text-xs font-bold border border-[#D1D1D9] dark:border-[#3A3A44] bg-[#FFFFFF] dark:bg-[#141418]"
               >
                 {showAllKinds
-                  ? `Filter: ${filterKind}`
+                  ? `Filter: ${getMediaKindLabel(filterKind)}`
                   : 'Tampilkan Semua Jenis Media'}
               </button>
             )}
@@ -270,7 +271,7 @@ export function MediaPickerModal({
                     </div>
                     <div className="p-2 space-y-0.5">
                       <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#5D2BFF] dark:text-[#EEFF73]">
-                        {asset.kind}
+                        {getMediaKindLabel(asset.kind)}
                       </p>
                       <p className="text-[11px] font-mono truncate text-[#5C5C66] dark:text-[#A1A1AA]">
                         {asset.objectKey.split('/').pop()}
