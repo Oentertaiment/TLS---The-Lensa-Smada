@@ -1,4 +1,4 @@
-import type { EditorialMember } from '../types/editorial';
+import type { EditorialMember, EditorialRole } from '../types/editorial';
 
 export type DivisionId =
   | 'INTI'
@@ -152,6 +152,76 @@ export const DIVISION_IDS: readonly DivisionId[] = JURNALIS_DIVISIONS_LIST.map(
   (d) => d.id,
 );
 
+/** Urutan dropdown Divisi pada form CMS Tim Jurnalis (Inti, Pembina, dan 4 Divisi). */
+export const TEAM_DIVISION_SELECT_ORDER: readonly DivisionId[] = [
+  'INTI',
+  'PEMBINA',
+  'DOKUMENTER',
+  'EDITOR',
+  'REDAKTUR',
+  'REPORTER',
+] as const;
+
+export interface DivisionRoleOption {
+  label: string;
+  editorialRole: EditorialRole;
+}
+
+/**
+ * Daftar jabatan (peran) yang menyesuaikan berdasarkan Divisi yang dipilih.
+ */
+export const TEAM_POSITIONS_BY_DIVISION: Record<
+  DivisionId,
+  readonly DivisionRoleOption[]
+> = {
+  INTI: [
+    { label: 'Ketua', editorialRole: 'Pemimpin Ekskul Jurnalistik' },
+    { label: 'Ketua 1', editorialRole: 'Pemimpin Ekskul Jurnalistik' },
+    { label: 'Bendahara', editorialRole: 'Anggota tim' },
+    { label: 'Sekretaris', editorialRole: 'Anggota tim' },
+  ],
+  PEMBINA: [
+    { label: 'Ketua', editorialRole: 'Anggota tim' },
+    { label: 'Sekretaris', editorialRole: 'Anggota tim' },
+    { label: 'Anggota', editorialRole: 'Anggota tim' },
+  ],
+  DOKUMENTER: [
+    { label: 'Ketua', editorialRole: 'Fotografer' },
+    { label: 'Anggota - Fotografer', editorialRole: 'Fotografer' },
+    { label: 'Anggota - Videografer', editorialRole: 'Videografer' },
+    { label: 'Anggota - Desainer', editorialRole: 'Desainer' },
+    { label: 'Anggota', editorialRole: 'Anggota tim' },
+  ],
+  EDITOR: [
+    { label: 'Ketua', editorialRole: 'Editor' },
+    { label: 'Anggota', editorialRole: 'Editor' },
+  ],
+  REDAKTUR: [
+    { label: 'Ketua', editorialRole: 'Redaktur' },
+    { label: 'Anggota', editorialRole: 'Redaktur' },
+  ],
+  REPORTER: [
+    { label: 'Ketua', editorialRole: 'Reporter' },
+    { label: 'Anggota', editorialRole: 'Reporter' },
+  ],
+};
+
+export function getPositionsForDivision(
+  divisionId: DivisionId,
+): readonly DivisionRoleOption[] {
+  return TEAM_POSITIONS_BY_DIVISION[divisionId];
+}
+
+const DIVISION_VALUE_SEPARATOR = ' — ';
+
+export function formatTeamDivisionValue(
+  divisionId: DivisionId,
+  positionLabel: string,
+): string {
+  const cleanPos = positionLabel.trim();
+  return cleanPos ? `${divisionId}${DIVISION_VALUE_SEPARATOR}${cleanPos}` : divisionId;
+}
+
 export function getDivisionMeta(id: DivisionId): JurnalisDivisionMeta {
   return (
     JURNALIS_DIVISIONS_LIST.find((d) => d.id === id) ??
@@ -164,7 +234,20 @@ export function getDivisionMeta(id: DivisionId): JurnalisDivisionMeta {
  * data baru yang sudah mencantumkan nama divisi) ke salah satu dari 6 divisi resmi.
  */
 export function resolveMemberDivision(member: EditorialMember): DivisionId {
-  const divUpper = (member.division || '').toUpperCase();
+  const rawDiv = (member.division || '').trim();
+  const prefixUpper = rawDiv.split(DIVISION_VALUE_SEPARATOR)[0]!.trim().toUpperCase();
+  const divUpper = rawDiv.toUpperCase();
+
+  if (
+    prefixUpper === 'PEMBINA' ||
+    prefixUpper === 'INTI' ||
+    prefixUpper === 'DOKUMENTER' ||
+    prefixUpper === 'EDITOR' ||
+    prefixUpper === 'REDAKTUR' ||
+    prefixUpper === 'REPORTER'
+  ) {
+    return prefixUpper;
+  }
 
   if (divUpper.includes('PEMBINA')) return 'PEMBINA';
   if (divUpper.includes('INTI')) return 'INTI';
@@ -199,9 +282,84 @@ export function resolveMemberDivision(member: EditorialMember): DivisionId {
 }
 
 /**
+ * Mengurai divisi dan label jabatan untuk form edit CMS Tim Jurnalis.
+ */
+export function parseTeamDivisionAndPosition(member: EditorialMember): {
+  divisionId: DivisionId;
+  positionLabel: string;
+  editorialRole: EditorialRole;
+} {
+  const divisionId = resolveMemberDivision(member);
+  const options = TEAM_POSITIONS_BY_DIVISION[divisionId];
+  const rawDiv = (member.division || '').trim();
+  const sepIndex = rawDiv.indexOf(DIVISION_VALUE_SEPARATOR);
+
+  if (sepIndex !== -1) {
+    const storedPos = rawDiv.slice(sepIndex + DIVISION_VALUE_SEPARATOR.length).trim();
+    const matched = options.find(
+      (opt) => opt.label.toLowerCase() === storedPos.toLowerCase(),
+    );
+    if (matched) {
+      return {
+        divisionId,
+        positionLabel: matched.label,
+        editorialRole: matched.editorialRole,
+      };
+    }
+    if (storedPos) {
+      return {
+        divisionId,
+        positionLabel: storedPos,
+        editorialRole: member.role,
+      };
+    }
+  }
+
+  // Fallback untuk data lama tanpa format "DIVISI — Jabatan"
+  if (divisionId === 'DOKUMENTER') {
+    if (member.role === 'Fotografer') {
+      return {
+        divisionId,
+        positionLabel: 'Anggota - Fotografer',
+        editorialRole: 'Fotografer',
+      };
+    }
+    if (member.role === 'Videografer') {
+      return {
+        divisionId,
+        positionLabel: 'Anggota - Videografer',
+        editorialRole: 'Videografer',
+      };
+    }
+    if (member.role === 'Desainer') {
+      return {
+        divisionId,
+        positionLabel: 'Anggota - Desainer',
+        editorialRole: 'Desainer',
+      };
+    }
+  }
+
+  const byRole = options.find((opt) => opt.editorialRole === member.role);
+  const fallback = byRole ?? options[0]!;
+  return {
+    divisionId,
+    positionLabel: fallback.label,
+    editorialRole: fallback.editorialRole,
+  };
+}
+
+/**
  * Menghasilkan label jabatan yang bersih untuk ditampilkan terpisah di bawah label divisi.
  */
 export function resolveMemberPositionLabel(member: EditorialMember): string {
+  const rawDiv = (member.division || '').trim();
+  const sepIndex = rawDiv.indexOf(DIVISION_VALUE_SEPARATOR);
+  if (sepIndex !== -1) {
+    const storedPos = rawDiv.slice(sepIndex + DIVISION_VALUE_SEPARATOR.length).trim();
+    if (storedPos) return storedPos;
+  }
+
   const roleStr = member.role || '';
   if (roleStr === 'Pemimpin Ekskul Jurnalistik') return 'Ketua';
   if (roleStr === 'Anggota tim') return 'Anggota';

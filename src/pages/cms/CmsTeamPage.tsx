@@ -12,8 +12,16 @@ import { EmptyState } from '../../components/common/EmptyState';
 import { ErrorState } from '../../components/common/ErrorState';
 import { LoadingState } from '../../components/common/LoadingState';
 import { useToast } from '../../context/ToastContext';
-import { formatEditorialRoleLabel } from '../../data/divisions';
-import { EDITORIAL_ROLE_ORDER } from '../../data/team';
+import {
+  TEAM_DIVISION_SELECT_ORDER,
+  formatTeamDivisionValue,
+  getDivisionMeta,
+  getPositionsForDivision,
+  parseTeamDivisionAndPosition,
+  resolveMemberDivision,
+  resolveMemberPositionLabel,
+  type DivisionId,
+} from '../../data/divisions';
 import { useAsyncData } from '../../hooks/useAsyncData';
 import {
   adminService,
@@ -28,9 +36,10 @@ import type {
 interface TeamFormState {
   id: string | null;
   name: string;
+  divisionId: DivisionId;
+  position: string;
   role: EditorialRole;
   roleDescription: string;
-  division: string;
   bio: string;
   photoAssetId: string;
   photoPreviewUrl: string;
@@ -40,12 +49,15 @@ interface TeamFormState {
 }
 
 function createEmptyTeamForm(): TeamFormState {
+  const defaultDivision: DivisionId = 'INTI';
+  const defaultPosition = getPositionsForDivision(defaultDivision)[0]!;
   return {
     id: null,
     name: '',
-    role: 'Reporter',
+    divisionId: defaultDivision,
+    position: defaultPosition.label,
+    role: defaultPosition.editorialRole,
     roleDescription: '',
-    division: '',
     bio: '',
     photoAssetId: '',
     photoPreviewUrl: '',
@@ -75,12 +87,14 @@ export function CmsTeamPage() {
   };
 
   const openEdit = (member: AdminEditorialMember) => {
+    const parsed = parseTeamDivisionAndPosition(member);
     setForm({
       id: member.id,
       name: member.name,
-      role: member.role,
+      divisionId: parsed.divisionId,
+      position: parsed.positionLabel,
+      role: parsed.editorialRole,
       roleDescription: member.roleDescription,
-      division: member.division,
       bio: member.bio,
       photoAssetId: member.photoAssetId ?? '',
       photoPreviewUrl: member.photoUrl,
@@ -90,6 +104,27 @@ export function CmsTeamPage() {
     });
     setFormError(null);
     setFormOpen(true);
+  };
+
+  const handleDivisionChange = (nextDivision: DivisionId) => {
+    const positions = getPositionsForDivision(nextDivision);
+    const first = positions[0]!;
+    setForm((prev) => ({
+      ...prev,
+      divisionId: nextDivision,
+      position: first.label,
+      role: first.editorialRole,
+    }));
+  };
+
+  const handlePositionChange = (nextPosition: string) => {
+    const positions = getPositionsForDivision(form.divisionId);
+    const matched = positions.find((opt) => opt.label === nextPosition);
+    setForm((prev) => ({
+      ...prev,
+      position: nextPosition,
+      role: matched ? matched.editorialRole : prev.role,
+    }));
   };
 
   const handleSelectPhoto = (asset: MediaAsset) => {
@@ -115,7 +150,7 @@ export function CmsTeamPage() {
       name: form.name.trim(),
       role: form.role,
       roleDescription: form.roleDescription.trim(),
-      division: form.division.trim(),
+      division: formatTeamDivisionValue(form.divisionId, form.position),
       bio: form.bio.trim(),
       photoAssetId: form.photoAssetId,
       photoAlt: form.photoAlt.trim(),
@@ -138,7 +173,7 @@ export function CmsTeamPage() {
         showToast({
           tone: 'success',
           title: 'Anggota Tim Ditambahkan',
-          description: `${form.name} (${form.role})`,
+          description: `${form.name} (${form.divisionId} — ${form.position})`,
         });
       }
       setFormOpen(false);
@@ -191,6 +226,11 @@ export function CmsTeamPage() {
       });
     }
   };
+
+  const positionOptions = getPositionsForDivision(form.divisionId);
+  const hasCurrentPositionInList = positionOptions.some(
+    (opt) => opt.label === form.position,
+  );
 
   return (
     <div className="space-y-6">
@@ -261,21 +301,18 @@ export function CmsTeamPage() {
 
               <div className="space-y-1">
                 <label className="block text-xs font-extrabold uppercase">
-                  Peran / Divisi Jurnalis *
+                  Divisi *
                 </label>
                 <select
-                  value={form.role}
+                  value={form.divisionId}
                   onChange={(e) =>
-                    setForm((p) => ({
-                      ...p,
-                      role: e.target.value as EditorialRole,
-                    }))
+                    handleDivisionChange(e.target.value as DivisionId)
                   }
                   className="w-full min-h-[42px] px-3 text-sm bg-[#FFFFFF] dark:bg-[#0A0A0C] border border-[#D1D1D9] dark:border-[#3A3A44] rounded-xl"
                 >
-                  {EDITORIAL_ROLE_ORDER.map((r) => (
-                    <option key={r} value={r}>
-                      {formatEditorialRoleLabel(r)}
+                  {TEAM_DIVISION_SELECT_ORDER.map((divId) => (
+                    <option key={divId} value={divId}>
+                      {getDivisionMeta(divId).name}
                     </option>
                   ))}
                 </select>
@@ -283,18 +320,22 @@ export function CmsTeamPage() {
 
               <div className="space-y-1">
                 <label className="block text-xs font-extrabold uppercase">
-                  Divisi *
+                  Peran / Jabatan *
                 </label>
-                <input
-                  type="text"
-                  required
-                  minLength={2}
-                  value={form.division}
-                  onChange={(e) =>
-                    setForm((p) => ({ ...p, division: e.target.value }))
-                  }
+                <select
+                  value={form.position}
+                  onChange={(e) => handlePositionChange(e.target.value)}
                   className="w-full min-h-[42px] px-3 text-sm bg-[#FFFFFF] dark:bg-[#0A0A0C] border border-[#D1D1D9] dark:border-[#3A3A44] rounded-xl"
-                />
+                >
+                  {!hasCurrentPositionInList && form.position && (
+                    <option value={form.position}>{form.position}</option>
+                  )}
+                  {positionOptions.map((opt) => (
+                    <option key={opt.label} value={opt.label}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div className="space-y-1">
@@ -433,68 +474,73 @@ export function CmsTeamPage() {
         />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {data.map((member) => (
-            <article
-              key={member.id}
-              className="tls-card p-4 flex items-start gap-4"
-            >
-              <img
-                src={member.photoUrl}
-                alt={member.photoAlt}
-                className="w-16 h-16 rounded-xl object-cover shrink-0 border border-[#E6E6EA] dark:border-[#27272E]"
-              />
-              <div className="flex-1 min-w-0 space-y-1.5">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#0A0A0C] text-[#FFFFFF] dark:bg-[#EEFF73] dark:text-[#0A0A0C] text-[10px] font-black uppercase">
-                    {member.role}
-                  </span>
-                  <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
-                      member.isActive
-                        ? 'bg-[#DCFCE7] text-[#166534] dark:bg-[#143321] dark:text-[#86EFAC]'
-                        : 'bg-[#E5E7EB] text-[#374151] dark:bg-[#27272E] dark:text-[#A1A1AA]'
-                    }`}
-                  >
-                    {member.isActive ? 'Aktif' : 'Nonaktif'}
-                  </span>
-                  <span className="text-[11px] font-mono text-[#5C5C66] dark:text-[#A1A1AA]">
-                    #{member.sortOrder}
-                  </span>
+          {data.map((member) => {
+            const divId = resolveMemberDivision(member);
+            const divMeta = getDivisionMeta(divId);
+            const positionLabel = resolveMemberPositionLabel(member);
+            return (
+              <article
+                key={member.id}
+                className="tls-card p-4 flex items-start gap-4"
+              >
+                <img
+                  src={member.photoUrl}
+                  alt={member.photoAlt}
+                  className="w-16 h-16 rounded-xl object-cover shrink-0 border border-[#E6E6EA] dark:border-[#27272E]"
+                />
+                <div className="flex-1 min-w-0 space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#0A0A0C] text-[#FFFFFF] dark:bg-[#EEFF73] dark:text-[#0A0A0C] text-[10px] font-black uppercase">
+                      Divisi {divMeta.name}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                        member.isActive
+                          ? 'bg-[#DCFCE7] text-[#166534] dark:bg-[#143321] dark:text-[#86EFAC]'
+                          : 'bg-[#E5E7EB] text-[#374151] dark:bg-[#27272E] dark:text-[#A1A1AA]'
+                      }`}
+                    >
+                      {member.isActive ? 'Aktif' : 'Nonaktif'}
+                    </span>
+                    <span className="text-[11px] font-mono text-[#5C5C66] dark:text-[#A1A1AA]">
+                      #{member.sortOrder}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-black uppercase truncate">
+                    {member.name}
+                  </h3>
+                  <p className="text-xs font-semibold text-[#5D2BFF] dark:text-[#EEFF73]">
+                    {positionLabel}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => openEdit(member)}
+                      className="tls-btn-outline cursor-pointer inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold"
+                    >
+                      <Edit3 className="w-3 h-3" />
+                      <span>Edit</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleToggleActive(member)}
+                      className="tls-btn-outline cursor-pointer px-3 py-1 rounded-full text-[11px] font-bold"
+                    >
+                      {member.isActive ? 'Nonaktifkan' : 'Aktifkan'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleDelete(member)}
+                      className="cursor-pointer inline-flex items-center gap-1 px-3 py-1 rounded-full border border-[#B91C1C]/40 text-[#B91C1C] text-[11px] font-bold"
+                    >
+                      <Trash2 className="w-3 h-3" />
+                      <span>Hapus</span>
+                    </button>
+                  </div>
                 </div>
-                <h3 className="text-sm font-black uppercase truncate">
-                  {member.name}
-                </h3>
-                <p className="text-xs font-semibold text-[#5D2BFF] dark:text-[#EEFF73]">
-                  {member.division}
-                </p>
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => openEdit(member)}
-                    className="tls-btn-outline cursor-pointer inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold"
-                  >
-                    <Edit3 className="w-3 h-3" />
-                    <span>Edit</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void handleToggleActive(member)}
-                    className="tls-btn-outline cursor-pointer px-3 py-1 rounded-full text-[11px] font-bold"
-                  >
-                    {member.isActive ? 'Nonaktifkan' : 'Aktifkan'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void handleDelete(member)}
-                    className="cursor-pointer inline-flex items-center gap-1 px-3 py-1 rounded-full border border-[#B91C1C]/40 text-[#B91C1C] text-[11px] font-bold"
-                  >
-                    <Trash2 className="w-3 h-3" />
-                    <span>Hapus</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       )}
 
