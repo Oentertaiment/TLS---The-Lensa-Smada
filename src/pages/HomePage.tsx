@@ -14,7 +14,6 @@ import { MultimediaPreviewSection } from '../components/home/MultimediaPreviewSe
 import { SchoolSpotlightSection } from '../components/home/SchoolSpotlightSection';
 import { TrendingNowSection } from '../components/home/TrendingNowSection';
 import { PageContainer } from '../components/layout/PageContainer';
-import { ScrollReveal } from '../components/motion/ScrollReveal';
 import { ROUTES } from '../data/navigation';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -110,53 +109,39 @@ export function HomePage() {
       <BreakingNewsStrip articles={homepage.breakingNews} />
 
       <PageContainer className="py-10 sm:py-12 space-y-14 sm:space-y-16">
-        <ScrollReveal>
-          <LatestStoriesSection articles={homepage.latestStories} />
-        </ScrollReveal>
+        <LatestStoriesSection articles={homepage.latestStories} />
 
-        <ScrollReveal delay={0.04}>
-          <EditorsPicksSection articles={homepage.editorsPicks} />
-        </ScrollReveal>
+        <EditorsPicksSection articles={homepage.editorsPicks} />
 
-        <ScrollReveal delay={0.04}>
-          <FeaturedCategoriesSection
-            categories={data?.categories}
-            articles={combinedHomepageArticles}
-            multimediaItems={homepage.multimediaPreview}
-          />
-        </ScrollReveal>
+        <FeaturedCategoriesSection
+          categories={data?.categories}
+          articles={combinedHomepageArticles}
+          multimediaItems={homepage.multimediaPreview}
+        />
 
-        <ScrollReveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start min-w-0">
-            <div className="lg:col-span-8 min-w-0 space-y-8">
-              {homepage.schoolSpotlight.length > 0 && (
-                <SchoolSpotlightSection articles={homepage.schoolSpotlight} />
-              )}
-              <JurnalisClipsShowcase
-                articles={combinedHomepageArticles}
-                multimediaItems={homepage.multimediaPreview}
-              />
-            </div>
-            <div className="lg:col-span-4 min-w-0 lg:sticky lg:top-24">
-              <TrendingNowSection articles={homepage.trendingNow} />
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start min-w-0">
+          <div className="lg:col-span-8 min-w-0 space-y-8">
+            {homepage.schoolSpotlight.length > 0 && (
+              <SchoolSpotlightSection articles={homepage.schoolSpotlight} />
+            )}
+            <JurnalisClipsShowcase
+              articles={combinedHomepageArticles}
+              multimediaItems={homepage.multimediaPreview}
+            />
           </div>
-        </ScrollReveal>
+          <div className="lg:col-span-4 min-w-0 lg:sticky lg:top-24">
+            <TrendingNowSection articles={homepage.trendingNow} />
+          </div>
+        </div>
 
-        <ScrollReveal>
-          <AchievementsSection articles={homepage.achievements} />
-        </ScrollReveal>
+        <AchievementsSection articles={homepage.achievements} />
 
-        <ScrollReveal>
-          <MultimediaPreviewSection items={homepage.multimediaPreview} />
-        </ScrollReveal>
+        <MultimediaPreviewSection items={homepage.multimediaPreview} />
 
-        <ScrollReveal>
-          <ArchivePreviewSection
-            summary={homepage.archiveSummary}
-            showcaseArticle={homepage.featuredHeadline}
-          />
-        </ScrollReveal>
+        <ArchivePreviewSection
+          summary={homepage.archiveSummary}
+          showcaseArticle={homepage.featuredHeadline}
+        />
       </PageContainer>
     </div>
   );

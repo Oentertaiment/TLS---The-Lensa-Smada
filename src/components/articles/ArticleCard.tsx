@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Clock, Eye } from 'lucide-react';
 import { getArticleDetailPath } from '../../data/navigation';
 import type { Article } from '../../types/editorial';
@@ -216,11 +215,9 @@ export function ArticleCard({
   }
 
   return (
-    <motion.article
-      whileHover={{ y: -3 }}
-      transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+    <article
       className={cn(
-        'group tls-card min-w-0 overflow-hidden flex flex-col',
+        'group tls-card tls-card-lift min-w-0 overflow-hidden flex flex-col',
         className,
       )}
     >
@@ -279,6 +276,6 @@ export function ArticleCard({
           </div>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

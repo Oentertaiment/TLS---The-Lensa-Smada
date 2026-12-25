@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { MotionConfig } from 'framer-motion';
 import {
   BrowserRouter,
   Navigate,
@@ -206,17 +205,15 @@ function RoutedApp() {
 
 export function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <ToastProvider>
-        <AuthProvider>
-          <BrowserRouter>
-            <ScrollToTopOnRouteChange />
-            <RoutedApp />
-          </BrowserRouter>
-          <ToastViewport />
-        </AuthProvider>
-      </ToastProvider>
-    </MotionConfig>
+    <ToastProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <ScrollToTopOnRouteChange />
+          <RoutedApp />
+        </BrowserRouter>
+        <ToastViewport />
+      </AuthProvider>
+    </ToastProvider>
   );
 }
 
