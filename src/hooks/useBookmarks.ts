@@ -11,6 +11,7 @@ export interface UseBookmarksResult {
   bookmarkedIds: string[];
   isBookmarked: (id: string) => boolean;
   toggleBookmark: (id: string) => void;
+  reorderBookmarks: (nextIds: string[]) => void;
   clearBookmarks: () => void;
 }
 
@@ -89,6 +90,32 @@ export function useBookmarks(): UseBookmarksResult {
     }
   }, []);
 
+  const reorderBookmarks = useCallback((nextIds: string[]): void => {
+    const current = idsRef.current;
+    const validSet = new Set(current);
+    const cleaned: string[] = [];
+    for (const id of nextIds) {
+      if (validSet.has(id) && !cleaned.includes(id)) {
+        cleaned.push(id);
+      }
+    }
+    for (const id of current) {
+      if (!cleaned.includes(id)) {
+        cleaned.push(id);
+      }
+    }
+
+    idsRef.current = cleaned;
+    writeBookmarkIds(cleaned);
+    setBookmarkedIds(cleaned);
+
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent<string[]>(BOOKMARKS_CHANGE_EVENT, { detail: cleaned }),
+      );
+    }
+  }, []);
+
   const clearBookmarks = useCallback((): void => {
     idsRef.current = [];
     writeBookmarkIds([]);
@@ -105,6 +132,7 @@ export function useBookmarks(): UseBookmarksResult {
     bookmarkedIds,
     isBookmarked,
     toggleBookmark,
+    reorderBookmarks,
     clearBookmarks,
   };
 }

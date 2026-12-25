@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -18,6 +18,10 @@ import { JURNALIS_DIVISIONS } from '../../data/social';
 import type { Article, MultimediaItem } from '../../types/editorial';
 import { cn } from '../../utils/cn';
 import { formatShortIndonesianDate } from '../../utils/date';
+import { BlurredSlidePanel } from '../motion/BlurredSlidePanel';
+import { FastExitModal } from '../motion/FastExitModal';
+import { MagneticPull } from '../motion/MagneticPull';
+import { RimGlowLink } from '../motion/RimGlowButton';
 
 type ReelFilter = 'Semua' | 'Video' | 'Foto';
 
@@ -90,6 +94,11 @@ export function JurnalisClipsShowcase({
   const [progress, setProgress] = useState(0);
   const [likedIds, setLikedIds] = useState<Set<string>>(() => new Set());
   const [modalReel, setModalReel] = useState<ShowcaseReel | null>(null);
+  const lastModalReelRef = useRef<ShowcaseReel | null>(null);
+  if (modalReel) {
+    lastModalReelRef.current = modalReel;
+  }
+  const activeModalReel = modalReel ?? lastModalReelRef.current;
 
   // Semua video/media pada bagian utama bersumber langsung dari galeri Multimedia CMS.
   const allReels = useMemo<ShowcaseReel[]>(() => {
@@ -321,35 +330,46 @@ export function JurnalisClipsShowcase({
 
         {/* Playback Controls */}
         <div className="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onClick={() => setIsPlaying((prev) => !prev)}
-            aria-label={isPlaying ? 'Jeda putar otomatis' : 'Lanjutkan putar otomatis'}
-            title={isPlaying ? 'Jeda' : 'Putar'}
-            className="tls-pressable cursor-pointer w-9 h-9 rounded-full bg-[#141418] hover:bg-[#EEFF73] text-[#FFFFFF] hover:text-[#0A0A0C] border border-white/15 inline-flex items-center justify-center transition-colors"
-          >
-            {isPlaying ? (
-              <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-            ) : (
-              <Play className="w-3.5 h-3.5 ml-0.5" aria-hidden="true" />
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Klip sebelumnya"
-            className="tls-pressable cursor-pointer w-9 h-9 rounded-full bg-[#141418] hover:bg-white/15 text-[#FFFFFF] border border-white/15 inline-flex items-center justify-center transition-colors"
-          >
-            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Klip berikutnya"
-            className="tls-pressable cursor-pointer w-9 h-9 rounded-full bg-[#141418] hover:bg-[#EEFF73] text-[#FFFFFF] hover:text-[#0A0A0C] border border-white/15 inline-flex items-center justify-center transition-colors"
-          >
-            <ChevronRight className="w-4 h-4" aria-hidden="true" />
-          </button>
+          <MagneticPull strength={6}>
+            <button
+              type="button"
+              onClick={() => setIsPlaying((prev) => !prev)}
+              aria-label={isPlaying ? 'Jeda putar otomatis' : 'Lanjutkan putar otomatis'}
+              data-tooltip={isPlaying ? 'Jeda otomatis' : 'Putar otomatis'}
+              data-tooltip-placement="top"
+              className="tls-pressable cursor-pointer w-9 h-9 rounded-full bg-[#141418] hover:bg-[#EEFF73] text-[#FFFFFF] hover:text-[#0A0A0C] border border-white/15 inline-flex items-center justify-center transition-colors"
+            >
+              {isPlaying ? (
+                <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+              ) : (
+                <Play className="w-3.5 h-3.5 ml-0.5" aria-hidden="true" />
+              )}
+            </button>
+          </MagneticPull>
+          <MagneticPull strength={6}>
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Klip sebelumnya"
+              data-tooltip="Klip sebelumnya"
+              data-tooltip-placement="top"
+              className="tls-pressable cursor-pointer w-9 h-9 rounded-full bg-[#141418] hover:bg-white/15 text-[#FFFFFF] border border-white/15 inline-flex items-center justify-center transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </MagneticPull>
+          <MagneticPull strength={6}>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Klip berikutnya"
+              data-tooltip="Klip berikutnya"
+              data-tooltip-placement="top"
+              className="tls-pressable cursor-pointer w-9 h-9 rounded-full bg-[#141418] hover:bg-[#EEFF73] text-[#FFFFFF] hover:text-[#0A0A0C] border border-white/15 inline-flex items-center justify-center transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </MagneticPull>
         </div>
       </div>
 
@@ -381,17 +401,24 @@ export function JurnalisClipsShowcase({
           })}
         </div>
 
-        <Link
+        <RimGlowLink
           to={ROUTES.MULTIMEDIA}
+          glowColor="#EEFF73"
+          secondaryGlowColor="#0EA5E9"
           className="group tls-pressable inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#5D2BFF] hover:bg-[#EEFF73] text-[#FFFFFF] hover:text-[#0A0A0C] text-[11px] font-extrabold uppercase tracking-wider transition-colors"
         >
           <Film className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Buka Multimedia</span>
           <ArrowRight className="tls-arrow-nudge w-3 h-3" aria-hidden="true" />
-        </Link>
+        </RimGlowLink>
       </div>
 
       {/* Vertical Reel Cards Grid (powered by Multimedia items) */}
+      <BlurredSlidePanel
+        transitionKey={filter}
+        direction={filter === 'Semua' ? -1 : 1}
+        className="relative z-10"
+      >
       {filteredReels.length === 0 ? (
         <div className="relative z-10 rounded-2xl border border-white/15 bg-[#141418] p-8 text-center space-y-2">
           <p className="text-sm font-extrabold text-[#FFFFFF]">
@@ -548,6 +575,7 @@ export function JurnalisClipsShowcase({
           })}
         </div>
       )}
+      </BlurredSlidePanel>
 
       {/* 6 Official Divisions Bar */}
       <div className="relative z-10 pt-3 border-t border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -576,24 +604,25 @@ export function JurnalisClipsShowcase({
         </Link>
       </div>
 
-      {/* Full Video / Photo Preview Modal */}
-      {modalReel && (
+      {/* Full Video / Photo Preview Modal (Fast-Exit Modal) */}
+      <FastExitModal
+        open={Boolean(modalReel)}
+        onBackdropClick={() => setModalReel(null)}
+        backdropClassName="bg-[#0A0A0C]/85 backdrop-blur-md"
+      >
+      {activeModalReel && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="reel-modal-title"
-          onClick={() => setModalReel(null)}
-          className="fixed inset-0 z-50 bg-[#0A0A0C]/85 backdrop-blur-md flex items-center justify-center p-4"
+          onClick={(event) => event.stopPropagation()}
+          className="relative w-full max-w-md rounded-3xl overflow-hidden bg-[#141418] border border-white/20 text-[#FFFFFF] shadow-2xl"
         >
-          <div
-            onClick={(event) => event.stopPropagation()}
-            className="tls-sheet-enter relative w-full max-w-md rounded-3xl overflow-hidden bg-[#141418] border border-white/20 text-[#FFFFFF] shadow-2xl"
-          >
             <div className="relative aspect-[9/12] bg-[#0A0A0C] overflow-hidden">
-              {modalReel.videoUrl ? (
+              {activeModalReel.videoUrl ? (
                 <video
-                  src={modalReel.videoUrl}
-                  poster={modalReel.posterUrl}
+                  src={activeModalReel.videoUrl}
+                  poster={activeModalReel.posterUrl}
                   autoPlay
                   loop
                   controls
@@ -604,11 +633,11 @@ export function JurnalisClipsShowcase({
               ) : (
                 <>
                   <img
-                    src={modalReel.posterUrl || '/og-cover.svg'}
-                    alt={modalReel.title}
+                    src={activeModalReel.posterUrl || '/og-cover.svg'}
+                    alt={activeModalReel.title}
                     className="w-full h-full object-cover"
                   />
-                  {modalReel.isPlaceholder && (
+                  {activeModalReel.isPlaceholder && (
                     <div className="absolute inset-0 bg-[#0A0A0C]/65 flex flex-col items-center justify-center text-center p-6 gap-3">
                       <span className="w-14 h-14 rounded-full bg-[#EEFF73] text-[#0A0A0C] inline-flex items-center justify-center shadow-lg">
                         <Film className="w-7 h-7" aria-hidden="true" />
@@ -634,7 +663,7 @@ export function JurnalisClipsShowcase({
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
 
-              {modalReel.videoUrl && (
+              {activeModalReel.videoUrl && (
                 <button
                   type="button"
                   onClick={() => setIsMuted((prev) => !prev)}
@@ -654,21 +683,21 @@ export function JurnalisClipsShowcase({
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider">
                   <span className="px-2 py-0.5 rounded-full bg-[#EEFF73] text-[#0A0A0C]">
-                    {modalReel.category}
+                    {activeModalReel.category}
                   </span>
                   <span className="text-[#A1A1AA]">
-                    {modalReel.creatorName} •{' '}
-                    {formatShortIndonesianDate(modalReel.documentedAt)}
+                    {activeModalReel.creatorName} •{' '}
+                    {formatShortIndonesianDate(activeModalReel.documentedAt)}
                   </span>
                 </div>
                 <h3
                   id="reel-modal-title"
                   className="font-sans text-lg font-black leading-snug text-[#FFFFFF]"
                 >
-                  {modalReel.title}
+                  {activeModalReel.title}
                 </h3>
                 <p className="text-sm text-[#A1A1AA] leading-relaxed">
-                  {modalReel.caption}
+                  {activeModalReel.caption}
                 </p>
               </div>
 
@@ -690,8 +719,8 @@ export function JurnalisClipsShowcase({
               </div>
             </div>
           </div>
-        </div>
       )}
+      </FastExitModal>
     </section>
   );
 }

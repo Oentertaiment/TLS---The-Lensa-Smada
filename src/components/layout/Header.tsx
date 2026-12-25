@@ -20,6 +20,7 @@ import { TlsLogo } from '../brand/TlsLogo';
 import { SearchBar } from '../common/SearchBar';
 import { IconSwap } from '../motion/IconSwap';
 import { NavRubrikDropdown } from '../motion/NavRubrikDropdown';
+import { RimGlowLink } from '../motion/RimGlowButton';
 import { PageContainer } from './PageContainer';
 
 const XL_BREAKPOINT_QUERY = '(min-width: 1280px)';
@@ -378,6 +379,8 @@ export function Header() {
               aria-expanded={desktopSearchOpen}
               aria-controls="header-inline-search"
               aria-label={desktopSearchOpen ? 'Tutup pencarian' : 'Cari artikel'}
+              data-tooltip={desktopSearchOpen ? 'Tutup pencarian' : 'Cari artikel'}
+              data-tooltip-placement="bottom"
               className="tls-pressable cursor-pointer hidden sm:inline-flex xl:hidden items-center justify-center w-11 h-11 rounded-full bg-[#141418] border border-white/20 text-white hover:border-[#EEFF73]"
             >
               <IconSwap
@@ -389,17 +392,21 @@ export function Header() {
 
             {isAuthenticated && user ? (
               <div className="inline-flex items-center gap-1.5">
-                <Link
+                <RimGlowLink
                   to={ROUTES.REDAKSI}
-                  title="Buka Ruang Web (CMS)"
+                  glowColor="#5D2BFF"
+                  secondaryGlowColor="#0EA5E9"
+                  data-tooltip="Buka Ruang Web (CMS)"
+                  data-tooltip-placement="bottom"
                   className="tls-pressable cursor-pointer inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-black uppercase tracking-[0.06em] rounded-full bg-[#EEFF73] text-[#0A0A0C] hover:bg-[#FFFFFF] whitespace-nowrap"
                 >
                   <LayoutDashboard className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Ruang Web</span>
-                </Link>
+                </RimGlowLink>
                 <Link
                   to={ROUTES.LOGIN}
-                  title={`${user.displayName} — ${user.editorialRole}`}
+                  data-tooltip={`${user.displayName} — ${user.editorialRole}`}
+                  data-tooltip-placement="bottom"
                   className="tls-pressable cursor-pointer hidden md:inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-bold rounded-full border border-white/25 text-white/90 hover:border-[#EEFF73] hover:text-[#EEFF73] whitespace-nowrap max-w-[140px]"
                 >
                   <User className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -409,19 +416,22 @@ export function Header() {
                   type="button"
                   onClick={() => void handleHeaderLogout()}
                   aria-label="Keluar dari akun pengelola"
-                  title="Keluar"
+                  data-tooltip="Keluar dari akun"
+                  data-tooltip-placement="bottom"
                   className="tls-pressable cursor-pointer hidden sm:inline-flex items-center justify-center px-3 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-black uppercase tracking-[0.08em] rounded-full border border-white/30 text-white/90 hover:border-[#EEFF73] hover:text-[#EEFF73]"
                 >
                   <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
             ) : (
-              <Link
+              <RimGlowLink
                 to={ROUTES.LOGIN}
+                glowColor="#EEFF73"
+                secondaryGlowColor="#5D2BFF"
                 className="tls-pressable cursor-pointer inline-flex items-center justify-center px-4 sm:px-5 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-black uppercase tracking-[0.1em] rounded-full border border-white/35 text-[#FFFFFF] hover:bg-[#EEFF73] hover:text-[#0A0A0C] hover:border-[#EEFF73] whitespace-nowrap"
               >
                 Login
-              </Link>
+              </RimGlowLink>
             )}
 
             <button
@@ -433,6 +443,8 @@ export function Header() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+              data-tooltip={mobileMenuOpen ? 'Tutup menu' : 'Menu navigasi'}
+              data-tooltip-placement="bottom"
               className="tls-pressable cursor-pointer xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#141418] border border-white/20 text-white hover:border-[#EEFF73]"
             >
               <IconSwap

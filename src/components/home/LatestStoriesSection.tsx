@@ -4,7 +4,9 @@ import { getArticleDetailPath, ROUTES } from '../../data/navigation';
 import type { Article } from '../../types/editorial';
 import { formatShortIndonesianDate } from '../../utils/date';
 import { CategoryBadge } from '../articles/CategoryBadge';
+import { BendingPhotoZoom } from '../motion/BendingPhotoZoom';
 import { MaskedTextReveal } from '../motion/MaskedTextReveal';
+import { StaggeredFadeIn } from '../motion/StaggeredFadeIn';
 
 export interface LatestStoriesSectionProps {
   articles: Article[];
@@ -50,51 +52,57 @@ export function LatestStoriesSection({ articles }: LatestStoriesSectionProps) {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 min-w-0">
-        {visibleArticles.map((article) => (
-          <article
-            key={article.id}
-            className="group tls-card-lift flex flex-col justify-between gap-3 min-w-0 p-1.5 -m-1.5 rounded-2xl border border-transparent"
-          >
-            <div className="space-y-3">
-              <Link
-                to={getArticleDetailPath(article.slug)}
-                className="block relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#E6E6EA] dark:border-[#27272E] bg-[#F4F4F6] dark:bg-[#141418]"
-              >
-                <img
-                  src={article.featuredImage.url}
-                  alt={article.featuredImage.alt || article.title}
-                  width={900}
-                  height={1125}
-                  loading="lazy"
-                  className="tls-img-zoom w-full h-full object-cover"
-                />
-              </Link>
-
-              <h3 className="font-sans text-base sm:text-lg font-extrabold leading-snug text-[#0A0A0C] dark:text-[#FFFFFF] line-clamp-2">
-                <Link
-                  to={getArticleDetailPath(article.slug)}
-                  viewTransition
-                  className="hover:text-[#5D2BFF] dark:hover:text-[#EEFF73] transition-colors"
+        {visibleArticles.map((article, idx) => (
+          <StaggeredFadeIn key={article.id} index={idx} stepMs={70} className="flex flex-col">
+            <article className="group tls-card-lift flex-1 flex flex-col justify-between gap-3 min-w-0 p-1.5 -m-1.5 rounded-2xl border border-transparent">
+              <div className="space-y-3">
+                <BendingPhotoZoom
+                  maxTiltDeg={7}
+                  zoomScale={1.08}
+                  baseRadiusPx={16}
+                  className="block relative aspect-[4/5] w-full border border-[#E6E6EA] dark:border-[#27272E] bg-[#F4F4F6] dark:bg-[#141418]"
                 >
-                  {article.title}
-                </Link>
-              </h3>
-            </div>
+                  <Link
+                    to={getArticleDetailPath(article.slug)}
+                    className="block w-full h-full"
+                  >
+                    <img
+                      src={article.featuredImage.url}
+                      alt={article.featuredImage.alt || article.title}
+                      width={900}
+                      height={1125}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </Link>
+                </BendingPhotoZoom>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#E6E6EA] dark:border-[#27272E]">
-              <CategoryBadge
-                categorySlug={article.categorySlug}
-                label={article.category}
-                asLink={false}
-              />
-              <time
-                dateTime={article.publishedAt}
-                className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5C66] dark:text-[#A1A1AA] tabular-nums"
-              >
-                {formatShortIndonesianDate(article.publishedAt)}
-              </time>
-            </div>
-          </article>
+                <h3 className="font-sans text-base sm:text-lg font-extrabold leading-snug text-[#0A0A0C] dark:text-[#FFFFFF] line-clamp-2">
+                  <Link
+                    to={getArticleDetailPath(article.slug)}
+                    viewTransition
+                    className="hover:text-[#5D2BFF] dark:hover:text-[#EEFF73] transition-colors"
+                  >
+                    {article.title}
+                  </Link>
+                </h3>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#E6E6EA] dark:border-[#27272E]">
+                <CategoryBadge
+                  categorySlug={article.categorySlug}
+                  label={article.category}
+                  asLink={false}
+                />
+                <time
+                  dateTime={article.publishedAt}
+                  className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5C66] dark:text-[#A1A1AA] tabular-nums"
+                >
+                  {formatShortIndonesianDate(article.publishedAt)}
+                </time>
+              </div>
+            </article>
+          </StaggeredFadeIn>
         ))}
       </div>
     </section>

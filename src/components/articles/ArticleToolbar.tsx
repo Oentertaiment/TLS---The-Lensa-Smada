@@ -162,6 +162,8 @@ export function ArticleToolbar({
               onClick={onDecreaseFont}
               disabled={!canDecreaseFont}
               aria-label="Perkecil ukuran teks"
+              data-tooltip="Perkecil teks"
+              data-tooltip-placement="top"
               className="tls-pressable cursor-pointer min-h-[40px] min-w-[40px] px-2.5 text-xs font-bold text-[#0A0A0C] dark:text-[#FFFFFF] hover:bg-[#F4F4F6] dark:hover:bg-[#141418] disabled:opacity-40 disabled:cursor-not-allowed"
             >
               A-
@@ -170,6 +172,8 @@ export function ArticleToolbar({
               type="button"
               onClick={onResetFont}
               aria-label="Reset ukuran teks ke normal"
+              data-tooltip="Ukuran normal"
+              data-tooltip-placement="top"
               aria-pressed={fontScale === 'md'}
               className={cn(
                 'tls-pressable cursor-pointer min-h-[40px] min-w-[40px] px-2.5 text-xs font-bold border-x border-[#E6E6EA] dark:border-[#27272E]',
@@ -185,6 +189,8 @@ export function ArticleToolbar({
               onClick={onIncreaseFont}
               disabled={!canIncreaseFont}
               aria-label="Perbesar ukuran teks"
+              data-tooltip="Perbesar teks"
+              data-tooltip-placement="top"
               className="tls-pressable cursor-pointer min-h-[40px] min-w-[40px] px-2.5 text-xs font-bold text-[#0A0A0C] dark:text-[#FFFFFF] hover:bg-[#F4F4F6] dark:hover:bg-[#141418] disabled:opacity-40 disabled:cursor-not-allowed"
             >
               A+
@@ -209,6 +215,8 @@ export function ArticleToolbar({
                 ? 'Hapus artikel dari bookmark'
                 : 'Simpan artikel ke bookmark'
             }
+            data-tooltip={bookmarked ? 'Hapus bookmark' : 'Simpan artikel'}
+            data-tooltip-placement="top"
             className={cn(
               'tls-pressable cursor-pointer min-h-[40px] min-w-[134px] justify-center px-3.5 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider border rounded-full',
               bookmarked
@@ -228,6 +236,8 @@ export function ArticleToolbar({
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Bagikan artikel ke WhatsApp"
+            data-tooltip="Kirim via WhatsApp"
+            data-tooltip-placement="top"
             className="tls-btn-outline tls-pressable cursor-pointer min-h-[40px] px-3.5 inline-flex items-center gap-1.5 text-xs font-bold rounded-full bg-[#FFFFFF] dark:bg-[#0A0A0C]"
           >
             <MessageCircle
@@ -242,6 +252,8 @@ export function ArticleToolbar({
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Bagikan artikel ke Facebook"
+            data-tooltip="Bagikan ke Facebook"
+            data-tooltip-placement="top"
             className="tls-btn-outline tls-pressable cursor-pointer min-h-[40px] px-3.5 inline-flex items-center gap-1.5 text-xs font-bold rounded-full bg-[#FFFFFF] dark:bg-[#0A0A0C]"
           >
             <Share2
@@ -255,6 +267,8 @@ export function ArticleToolbar({
             type="button"
             onClick={handleCopyLink}
             aria-label="Salin tautan artikel"
+            data-tooltip={copyState === 'copied' ? 'Berhasil disalin!' : 'Salin tautan'}
+            data-tooltip-placement="top"
             className={cn(
               'tls-pressable cursor-pointer min-h-[40px] min-w-[146px] justify-center px-3.5 inline-flex items-center gap-1.5 text-xs font-bold border rounded-full',
               copyState === 'copied'
@@ -282,6 +296,8 @@ export function ArticleToolbar({
             type="button"
             onClick={handleScrollToTop}
             aria-label="Kembali ke atas halaman"
+            data-tooltip="Kembali ke atas"
+            data-tooltip-placement="top"
             className="tls-btn-outline tls-pressable cursor-pointer min-h-[40px] px-3.5 inline-flex items-center gap-1.5 text-xs font-bold rounded-full bg-[#FFFFFF] dark:bg-[#0A0A0C]"
           >
             <ArrowUp className="w-4 h-4 shrink-0" aria-hidden="true" />

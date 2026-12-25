@@ -1,5 +1,6 @@
 import type { Article } from '../../types/editorial';
 import { cn } from '../../utils/cn';
+import { StaggeredFadeIn } from '../motion/StaggeredFadeIn';
 import { ArticleCard } from './ArticleCard';
 
 export interface ArticleGridProps {
@@ -27,14 +28,16 @@ export function ArticleGrid({
 }: ArticleGridProps) {
   return (
     <div className={cn('grid gap-5 min-w-0', COLUMN_CLASSES[columns], className)}>
-      {articles.map((article) => (
-        <ArticleCard
-          key={article.id}
-          article={article}
-          variant={cardVariant}
-          headingLevel={headingLevel}
-          showExcerpt={showExcerpt}
-        />
+      {articles.map((article, index) => (
+        <StaggeredFadeIn key={article.id} index={index} stepMs={65} className="flex flex-col">
+          <ArticleCard
+            article={article}
+            variant={cardVariant}
+            headingLevel={headingLevel}
+            showExcerpt={showExcerpt}
+            className="flex-1"
+          />
+        </StaggeredFadeIn>
       ))}
     </div>
   );

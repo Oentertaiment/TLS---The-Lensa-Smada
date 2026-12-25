@@ -27,6 +27,7 @@ import {
   rubberband,
   type PointerSample,
 } from '../../utils/motion';
+import { FastExitModal } from '../motion/FastExitModal';
 
 export interface LightboxModalProps {
   items: readonly MultimediaItem[];
@@ -96,6 +97,14 @@ export function LightboxModal({
       : null;
 
   const isOpen = activeItem !== null && currentIndex !== null;
+
+  // Retain last displayed item during FastExitModal's 150ms exit transition
+  const cachedViewRef = useRef<{ item: MultimediaItem; index: number } | null>(null);
+  if (activeItem && currentIndex !== null) {
+    cachedViewRef.current = { item: activeItem, index: currentIndex };
+  }
+  const displayItem = activeItem ?? cachedViewRef.current?.item ?? null;
+  const displayIndex = currentIndex ?? cachedViewRef.current?.index ?? 0;
 
   useEffect(() => {
     setIsPreviewPlaying(false);
@@ -445,24 +454,22 @@ export function LightboxModal({
     }
   };
 
-  if (!activeItem || currentIndex === null) {
-    return null;
-  }
-
-  const isVideo = activeItem.type === 'video';
+  const isVideo = displayItem?.type === 'video';
   const isPlayableVideoFile =
-    isVideo && /\.(mp4|webm)(\?.*)?$/i.test(activeItem.mediaUrl);
+    Boolean(isVideo && displayItem && /\.(mp4|webm)(\?.*)?$/i.test(displayItem.mediaUrl));
   const hasMultiple = items.length > 1;
 
   return (
+    <FastExitModal
+      open={isOpen}
+      onBackdropClick={onClose}
+      backdropClassName="bg-[#0A0A0C]/90 p-3 sm:p-6"
+      panelClassName="my-auto"
+    >
+    {displayItem ? (
     <div
       ref={backdropRef}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) {
-          onClose();
-        }
-      }}
-      className="bg-[#0A0A0C]/90 fixed inset-0 z-50 p-3 sm:p-6 flex items-center justify-center overflow-y-auto overscroll-contain"
+      className="w-full flex justify-center"
     >
       <div
         ref={dialogRef}
@@ -471,7 +478,7 @@ export function LightboxModal({
         aria-labelledby={titleId}
         aria-describedby={captionId}
         onKeyDown={handleDialogKeyDown}
-        className="tls-card tls-sheet-enter w-full max-w-4xl overflow-hidden my-auto"
+        className="tls-card w-full max-w-4xl overflow-hidden my-auto"
       >
         <span
           aria-hidden="true"
@@ -492,10 +499,10 @@ export function LightboxModal({
               <span>{isVideo ? 'Video' : 'Foto'}</span>
             </span>
             <span className="font-extrabold text-[#5D2BFF] dark:text-[#EEFF73] uppercase tracking-wider">
-              {activeItem.category}
+              {displayItem.category}
             </span>
             <span className="font-mono text-[#5C5C66] dark:text-[#A1A1AA] tabular-nums">
-              {currentIndex + 1} / {items.length}
+              {displayIndex + 1} / {items.length}
             </span>
           </div>
 
@@ -520,9 +527,9 @@ export function LightboxModal({
         >
           {isPlayableVideoFile ? (
             <video
-              key={activeItem.mediaUrl}
-              src={activeItem.mediaUrl}
-              poster={activeItem.thumbnailUrl}
+              key={displayItem.mediaUrl}
+              src={displayItem.mediaUrl}
+              poster={displayItem.thumbnailUrl}
               controls
               autoPlay
               playsInline
@@ -530,8 +537,8 @@ export function LightboxModal({
             />
           ) : (
             <img
-              src={activeItem.mediaUrl}
-              alt={activeItem.alt || activeItem.title}
+              src={displayItem.mediaUrl}
+              alt={displayItem.alt || displayItem.title}
               width={1200}
               height={800}
               draggable={false}
@@ -583,7 +590,7 @@ export function LightboxModal({
                 )}
               </button>
               <span className="font-mono text-xs text-[#EEFF73] tabular-nums">
-                Durasi {activeItem.duration ?? '00:00'}
+                Durasi {displayItem.duration ?? '00:00'}
               </span>
             </div>
 
@@ -601,7 +608,7 @@ export function LightboxModal({
               id={titleId}
               className="font-sans text-xl sm:text-2xl font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]"
             >
-              {activeItem.title}
+              {displayItem.title}
             </h2>
             {hasMultiple && (
               <div className="flex items-center gap-2 sm:hidden">
@@ -627,7 +634,7 @@ export function LightboxModal({
             id={captionId}
             className="text-sm leading-relaxed text-[#5C5C66] dark:text-[#A1A1AA]"
           >
-            {activeItem.caption}
+            {displayItem.caption}
           </p>
 
           <div className="pt-3 border-t border-[#E6E6EA] dark:border-[#27272E] flex flex-wrap items-center gap-4 text-xs text-[#5C5C66] dark:text-[#A1A1AA]">
@@ -638,8 +645,8 @@ export function LightboxModal({
               />
               <span>
                 Tanggal dokumentasi:{' '}
-                <time dateTime={activeItem.documentedAt} className="tabular-nums">
-                  {formatShortIndonesianDate(activeItem.documentedAt)}
+                <time dateTime={displayItem.documentedAt} className="tabular-nums">
+                  {formatShortIndonesianDate(displayItem.documentedAt)}
                 </time>
               </span>
             </span>
@@ -648,11 +655,13 @@ export function LightboxModal({
                 className="w-3.5 h-3.5 text-[#5D2BFF] dark:text-[#EEFF73]"
                 aria-hidden="true"
               />
-              <span>{activeItem.creatorName}</span>
+              <span>{displayItem.creatorName}</span>
             </span>
           </div>
         </div>
       </div>
     </div>
+    ) : null}
+    </FastExitModal>
   );
 }

@@ -6,6 +6,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 import type { MultimediaItem } from '../../types/editorial';
 import { cn } from '../../utils/cn';
 import { formatShortIndonesianDate } from '../../utils/date';
+import { MagneticPull } from './MagneticPull';
 
 export interface LoopPanoramicCarouselProps {
   items: MultimediaItem[];
@@ -242,37 +243,51 @@ export function LoopPanoramicCarousel({ items }: LoopPanoramicCarouselProps) {
                 </div>
 
                 {isCenter && (
-                  <Link
-                    to={ROUTES.MULTIMEDIA}
-                    onClick={(e) => e.stopPropagation()}
-                    className="group tls-pressable shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#EEFF73] hover:bg-[#FFFFFF] text-[#0A0A0C] text-[11px] font-black uppercase tracking-wider transition-colors"
-                  >
-                    <span>Lihat</span>
-                    <ArrowRight className="tls-arrow-nudge w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
+                  <MagneticPull strength={6} className="shrink-0">
+                    <Link
+                      to={ROUTES.MULTIMEDIA}
+                      onClick={(e) => e.stopPropagation()}
+                      className="group tls-pressable shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#EEFF73] hover:bg-[#FFFFFF] text-[#0A0A0C] text-[11px] font-black uppercase tracking-wider transition-colors"
+                    >
+                      <span>Lihat</span>
+                      <ArrowRight className="tls-arrow-nudge w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  </MagneticPull>
                 )}
               </div>
             </article>
           );
         })}
 
-        {/* Floating Left/Right Controls */}
-        <button
-          type="button"
-          onClick={() => stepBy(-1)}
-          aria-label="Slide multimedia sebelumnya"
-          className="tls-pressable cursor-pointer hidden sm:inline-flex items-center justify-center absolute left-4 z-40 w-10 h-10 rounded-full bg-[#141418]/90 hover:bg-[#EEFF73] text-[#FFFFFF] hover:text-[#0A0A0C] border border-white/20 backdrop-blur-sm transition-colors"
-        >
-          <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          onClick={() => stepBy(1)}
-          aria-label="Slide multimedia berikutnya"
-          className="tls-pressable cursor-pointer hidden sm:inline-flex items-center justify-center absolute right-4 z-40 w-10 h-10 rounded-full bg-[#141418]/90 hover:bg-[#EEFF73] text-[#FFFFFF] hover:text-[#0A0A0C] border border-white/20 backdrop-blur-sm transition-colors"
-        >
-          <ChevronRight className="w-5 h-5" aria-hidden="true" />
-        </button>
+        {/* Floating Left/Right Magnetic Controls */}
+        <div className="hidden sm:flex absolute left-4 z-40">
+          <MagneticPull strength={11}>
+            <button
+              type="button"
+              onClick={() => stepBy(-1)}
+              aria-label="Slide multimedia sebelumnya"
+              data-tooltip="Slide sebelumnya"
+              data-tooltip-placement="top"
+              className="tls-pressable cursor-pointer inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#141418]/90 hover:bg-[#EEFF73] text-[#FFFFFF] hover:text-[#0A0A0C] border border-white/20 backdrop-blur-sm transition-colors"
+            >
+              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+            </button>
+          </MagneticPull>
+        </div>
+        <div className="hidden sm:flex absolute right-4 z-40">
+          <MagneticPull strength={11}>
+            <button
+              type="button"
+              onClick={() => stepBy(1)}
+              aria-label="Slide multimedia berikutnya"
+              data-tooltip="Slide berikutnya"
+              data-tooltip-placement="top"
+              className="tls-pressable cursor-pointer inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#141418]/90 hover:bg-[#EEFF73] text-[#FFFFFF] hover:text-[#0A0A0C] border border-white/20 backdrop-blur-sm transition-colors"
+            >
+              <ChevronRight className="w-5 h-5" aria-hidden="true" />
+            </button>
+          </MagneticPull>
+        </div>
       </div>
 
       {/* Signature Bottom Arc Progress Indicator + Active Pill (loop.mp4) */}

@@ -1,5 +1,5 @@
-import { Loader2 } from 'lucide-react';
 import { cn } from '../../utils/cn';
+import { DotMatrixLoader } from '../motion/DotMatrixLoader';
 
 export interface LoadingStateProps {
   label?: string;
@@ -18,11 +18,8 @@ export function LoadingState({
       aria-live="polite"
       className={cn('tls-card p-6', className)}
     >
-      <div className="flex items-center gap-2.5 text-sm font-semibold text-[#5C5C66] dark:text-[#A1A1AA]">
-        <Loader2
-          className="w-4 h-4 animate-spin motion-reduce:animate-none text-[#5D2BFF] dark:text-[#EEFF73]"
-          aria-hidden="true"
-        />
+      <div className="flex items-center gap-3 text-sm font-semibold text-[#5C5C66] dark:text-[#A1A1AA]">
+        <DotMatrixLoader size={3} dotSizePx={5} />
         <span>{label}</span>
       </div>
       <div className="mt-4 space-y-2.5" aria-hidden="true">

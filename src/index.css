@@ -980,3 +980,355 @@
   transform-origin: bottom;
   animation: tls-symbiosme-pulse 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
+
+/* ============================================================================
+ * 10 Modern Interactive Animations Suite
+ * GPU-composited (transform / opacity prioritized), 60fps & reduced-motion safe
+ * ============================================================================ */
+
+/* 1. Bending Photo Zoom */
+.tls-bend-photo {
+  position: relative;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  border-radius: var(--bend-radius, 1rem);
+  transition:
+    border-radius 320ms var(--ease-out),
+    box-shadow 320ms var(--ease-out);
+  will-change: transform, border-radius;
+}
+
+.tls-bend-photo-inner {
+  width: 100%;
+  height: 100%;
+  transform: perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.tls-bend-photo[data-bending="true"] .tls-bend-photo-inner {
+  transition: transform 80ms linear;
+}
+
+/* 2. Blurred Page Slide */
+@keyframes tls-blur-slide-in-right {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate3d(28px, 0, 0) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes tls-blur-slide-in-left {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate3d(-28px, 0, 0) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes tls-blur-slide-out-left {
+  0% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate3d(-28px, 0, 0) scale(0.992);
+  }
+}
+
+@keyframes tls-blur-slide-out-right {
+  0% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate3d(28px, 0, 0) scale(0.992);
+  }
+}
+
+.tls-blur-slide-in-right {
+  animation: tls-blur-slide-in-right 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tls-blur-slide-in-left {
+  animation: tls-blur-slide-in-left 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tls-blur-slide-out-left {
+  animation: tls-blur-slide-out-left 210ms cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+
+.tls-blur-slide-out-right {
+  animation: tls-blur-slide-out-right 210ms cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+
+/* 3. Rim Glow Button */
+.tls-rim-glow {
+  position: relative;
+  isolation: isolate;
+  --rim-x: 50%;
+  --rim-y: 50%;
+  --rim-opacity: 0;
+  --rim-color: #EEFF73;
+  --rim-secondary: #5D2BFF;
+}
+
+.tls-rim-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    96px circle at var(--rim-x) var(--rim-y),
+    var(--rim-color) 0%,
+    var(--rim-secondary) 45%,
+    transparent 76%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--rim-opacity);
+  transition: opacity 220ms var(--ease-out);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tls-rim-glow::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: radial-gradient(
+    80px circle at var(--rim-x) var(--rim-y),
+    color-mix(in srgb, var(--rim-color) 32%, transparent) 0%,
+    transparent 72%
+  );
+  opacity: calc(var(--rim-opacity) * 0.65);
+  transition: opacity 220ms var(--ease-out);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 4. Magnetic Slider Pull */
+.tls-magnetic {
+  will-change: transform;
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tls-magnetic[data-magnet-active="true"] {
+  transition: transform 80ms linear;
+}
+
+/* 5. Fast-Exit Modal */
+@keyframes tls-modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tls-modal-backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes tls-modal-surface-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes tls-modal-surface-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.96);
+  }
+}
+
+.tls-modal-backdrop-enter {
+  animation: tls-modal-backdrop-in 240ms var(--ease-out) both;
+}
+
+.tls-modal-backdrop-exit {
+  animation: tls-modal-backdrop-out 150ms cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+
+.tls-modal-enter {
+  animation: tls-modal-surface-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tls-modal-exit {
+  animation: tls-modal-surface-out 150ms cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+
+/* 6. Staggered Fade-In */
+.tls-stagger-item {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--stagger-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.tls-stagger-item[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 7. Traveling Tooltip */
+.tls-traveling-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(var(--tt-x, 0px), var(--tt-y, 0px), 0) scale(0.94);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.tls-traveling-tooltip[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(var(--tt-x, 0px), var(--tt-y, 0px), 0) scale(1);
+}
+
+.tls-traveling-tooltip[data-fresh="true"] {
+  transition: opacity 160ms var(--ease-out);
+}
+
+/* 8. Dot Matrix Loaders */
+@keyframes tls-dot-wave {
+  0%, 100% {
+    transform: scale(0.55);
+    opacity: 0.28;
+  }
+  40% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.75);
+    opacity: 0.55;
+  }
+}
+
+.tls-dot-matrix-cell {
+  border-radius: 9999px;
+  animation: tls-dot-wave 1.15s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* 9. Gap-Opening Reorder */
+.tls-reorder-item {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+  will-change: transform;
+}
+
+.tls-reorder-item[data-dragging="true"] {
+  z-index: 30;
+  opacity: 0.92;
+  box-shadow: 0 24px 48px -18px rgba(10, 10, 12, 0.5);
+  transition: box-shadow 180ms var(--ease-out), opacity 180ms var(--ease-out);
+  cursor: grabbing;
+}
+
+/* 10. Gravity Dissolve particle layer */
+.tls-gravity-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+  overflow: hidden;
+}
+
+.tls-gravity-shard {
+  position: fixed;
+  border-radius: 2px;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tls-bend-photo,
+  .tls-bend-photo-inner,
+  .tls-magnetic,
+  .tls-reorder-item,
+  .tls-stagger-item,
+  .tls-traveling-tooltip {
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .tls-stagger-item {
+    opacity: 1 !important;
+  }
+
+  .tls-blur-slide-in-right,
+  .tls-blur-slide-in-left,
+  .tls-blur-slide-out-left,
+  .tls-blur-slide-out-right,
+  .tls-modal-backdrop-enter,
+  .tls-modal-backdrop-exit,
+  .tls-modal-enter,
+  .tls-modal-exit,
+  .tls-dot-matrix-cell {
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .tls-rim-glow::before,
+  .tls-rim-glow::after {
+    opacity: 0 !important;
+  }
+}

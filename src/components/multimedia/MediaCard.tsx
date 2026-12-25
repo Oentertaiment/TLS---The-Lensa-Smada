@@ -2,6 +2,8 @@ import { Camera, Maximize2, Play, Video } from 'lucide-react';
 import type { MultimediaItem } from '../../types/editorial';
 import { cn } from '../../utils/cn';
 import { formatShortIndonesianDate } from '../../utils/date';
+import { BendingPhotoZoom } from '../motion/BendingPhotoZoom';
+import { RimGlowButton } from '../motion/RimGlowButton';
 
 export interface MediaCardProps {
   item: MultimediaItem;
@@ -20,48 +22,56 @@ export function MediaCard({ item, onOpen, className }: MediaCardProps) {
         className,
       )}
     >
-      <button
-        type="button"
-        onClick={() => onOpen(item)}
-        aria-label={`${actionLabel}: ${item.title}`}
-        className="relative block w-full aspect-[3/2] overflow-hidden bg-[#0A0A0C] text-left cursor-pointer"
+      <BendingPhotoZoom
+        maxTiltDeg={6}
+        zoomScale={1.07}
+        baseRadiusPx={0}
+        warpRadius={false}
+        className="w-full aspect-[3/2] bg-[#0A0A0C]"
       >
-        <img
-          src={item.thumbnailUrl}
-          alt={item.alt || item.title}
-          width={1200}
-          height={800}
-          loading="lazy"
-          className="tls-img-zoom w-full h-full object-cover"
-        />
-
-        <div className="absolute top-3 left-3 flex items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-[#0A0A0C] text-[#FFFFFF] border border-white/20 text-[10px] font-black uppercase tracking-wider rounded-full">
-            {isVideo ? (
-              <Video className="w-3 h-3 text-[#EEFF73]" aria-hidden="true" />
-            ) : (
-              <Camera className="w-3 h-3 text-[#EEFF73]" aria-hidden="true" />
-            )}
-            <span>{isVideo ? 'Video' : 'Foto'}</span>
-          </span>
-          {isVideo && item.duration && (
-            <span className="px-2.5 py-0.5 bg-[#5D2BFF] text-[#FFFFFF] text-[10px] font-mono font-bold tabular-nums rounded-full">
-              {item.duration}
-            </span>
-          )}
-        </div>
-
-        <span
-          aria-hidden="true"
-          className="absolute bottom-3 right-3 w-9 h-9 inline-flex items-center justify-center bg-[#0A0A0C] text-[#EEFF73] border border-white/25 rounded-full group-hover:bg-[#5D2BFF] group-hover:text-[#FFFFFF] transition-colors"
+        <button
+          type="button"
+          onClick={() => onOpen(item)}
+          aria-label={`${actionLabel}: ${item.title}`}
+          className="relative block w-full h-full text-left cursor-pointer"
         >
-          {isVideo ? (
-            <Play className="w-4 h-4 fill-current" />
-          ) : (
-            <Maximize2 className="w-4 h-4" />
-          )}
-        </span>
-      </button>
+          <img
+            src={item.thumbnailUrl}
+            alt={item.alt || item.title}
+            width={1200}
+            height={800}
+            loading="lazy"
+            className="w-full h-full object-cover"
+          />
+
+          <div className="absolute top-3 left-3 flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-[#0A0A0C] text-[#FFFFFF] border border-white/20 text-[10px] font-black uppercase tracking-wider rounded-full">
+              {isVideo ? (
+                <Video className="w-3 h-3 text-[#EEFF73]" aria-hidden="true" />
+              ) : (
+                <Camera className="w-3 h-3 text-[#EEFF73]" aria-hidden="true" />
+              )}
+              <span>{isVideo ? 'Video' : 'Foto'}</span>
+            </span>
+            {isVideo && item.duration && (
+              <span className="px-2.5 py-0.5 bg-[#5D2BFF] text-[#FFFFFF] text-[10px] font-mono font-bold tabular-nums rounded-full">
+                {item.duration}
+              </span>
+            )}
+          </div>
+
+          <span
+            aria-hidden="true"
+            className="absolute bottom-3 right-3 w-9 h-9 inline-flex items-center justify-center bg-[#0A0A0C] text-[#EEFF73] border border-white/25 rounded-full group-hover:bg-[#5D2BFF] group-hover:text-[#FFFFFF] transition-colors"
+          >
+            {isVideo ? (
+              <Play className="w-4 h-4 fill-current" />
+            ) : (
+              <Maximize2 className="w-4 h-4" />
+            )}
+          </span>
+        </button>
+      </BendingPhotoZoom>
 
       <div className="p-4 flex-1 flex flex-col justify-between gap-3">
         <div className="space-y-1.5">
@@ -93,13 +103,15 @@ export function MediaCard({ item, onOpen, className }: MediaCardProps) {
             <p className="truncate">{item.creatorName}</p>
           </div>
 
-          <button
+          <RimGlowButton
             type="button"
             onClick={() => onOpen(item)}
+            glowColor="#EEFF73"
+            secondaryGlowColor="#0EA5E9"
             className="tls-btn-primary tls-pressable cursor-pointer min-h-[44px] px-4 inline-flex items-center justify-center text-xs font-extrabold uppercase tracking-wider rounded-full shrink-0"
           >
             {actionLabel}
-          </button>
+          </RimGlowButton>
         </div>
       </div>
     </article>

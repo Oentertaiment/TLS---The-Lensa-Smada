@@ -5,6 +5,7 @@ import type { Article } from '../../types/editorial';
 import { cn } from '../../utils/cn';
 import { formatShortIndonesianDate } from '../../utils/date';
 import { formatReadingTime } from '../../utils/readingTime';
+import { BendingPhotoZoom } from '../motion/BendingPhotoZoom';
 import { NumberPopIn } from '../motion/NumberPopIn';
 import { CategoryBadge } from './CategoryBadge';
 
@@ -88,19 +89,26 @@ export function ArticleCard({
         )}
       >
         {showImage && (
-          <Link
-            to={articlePath}
-            aria-label={article.title}
-            className="w-24 sm:w-28 aspect-video shrink-0 overflow-hidden bg-[#F4F4F6] dark:bg-[#0A0A0C] rounded-xl"
+          <BendingPhotoZoom
+            maxTiltDeg={7}
+            zoomScale={1.08}
+            baseRadiusPx={12}
+            className="w-24 sm:w-28 aspect-video shrink-0 bg-[#F4F4F6] dark:bg-[#0A0A0C]"
           >
-            <img
-              src={article.featuredImage.url}
-              alt={imageAlt}
-              width={1200}
-              height={675}
-              className="tls-img-zoom w-full h-full object-cover"
-            />
-          </Link>
+            <Link
+              to={articlePath}
+              aria-label={article.title}
+              className="block w-full h-full"
+            >
+              <img
+                src={article.featuredImage.url}
+                alt={imageAlt}
+                width={1200}
+                height={675}
+                className="w-full h-full object-cover"
+              />
+            </Link>
+          </BendingPhotoZoom>
         )}
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
@@ -144,19 +152,27 @@ export function ArticleCard({
           className="tls-accent-rule h-[3px] w-full shrink-0"
         />
         {showImage && (
-          <Link
-            to={articlePath}
-            aria-label={article.title}
-            className="block aspect-video w-full overflow-hidden bg-[#F4F4F6] dark:bg-[#0A0A0C]"
+          <BendingPhotoZoom
+            maxTiltDeg={5}
+            zoomScale={1.06}
+            baseRadiusPx={0}
+            warpRadius={false}
+            className="block aspect-video w-full bg-[#F4F4F6] dark:bg-[#0A0A0C]"
           >
-            <img
-              src={article.featuredImage.url}
-              alt={imageAlt}
-              width={1200}
-              height={675}
-              className="tls-img-zoom w-full h-full object-cover"
-            />
-          </Link>
+            <Link
+              to={articlePath}
+              aria-label={article.title}
+              className="block w-full h-full"
+            >
+              <img
+                src={article.featuredImage.url}
+                alt={imageAlt}
+                width={1200}
+                height={675}
+                className="w-full h-full object-cover"
+              />
+            </Link>
+          </BendingPhotoZoom>
         )}
         <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4 min-w-0">
           <div className="space-y-3 min-w-0">
@@ -222,19 +238,27 @@ export function ArticleCard({
       )}
     >
       {showImage && (
-        <Link
-          to={articlePath}
-          aria-label={article.title}
-          className="block aspect-video w-full overflow-hidden bg-[#F4F4F6] dark:bg-[#0A0A0C]"
+        <BendingPhotoZoom
+          maxTiltDeg={6}
+          zoomScale={1.07}
+          baseRadiusPx={0}
+          warpRadius={false}
+          className="block aspect-video w-full bg-[#F4F4F6] dark:bg-[#0A0A0C]"
         >
-          <img
-            src={article.featuredImage.url}
-            alt={imageAlt}
-            width={1200}
-            height={675}
-            className="tls-img-zoom w-full h-full object-cover"
-          />
-        </Link>
+          <Link
+            to={articlePath}
+            aria-label={article.title}
+            className="block w-full h-full"
+          >
+            <img
+              src={article.featuredImage.url}
+              alt={imageAlt}
+              width={1200}
+              height={675}
+              className="w-full h-full object-cover"
+            />
+          </Link>
+        </BendingPhotoZoom>
       )}
       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3 min-w-0">
         <div className="space-y-2 min-w-0">

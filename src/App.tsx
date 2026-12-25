@@ -11,6 +11,7 @@ import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { LoadingState } from './components/common/LoadingState';
 import { MainLayout } from './components/layout/MainLayout';
 import { ToastViewport } from './components/motion/ToastViewport';
+import { TravelingTooltipProvider } from './components/motion/TravelingTooltip';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { AboutPage } from './pages/AboutPage';
@@ -207,11 +208,13 @@ export function App() {
   return (
     <ToastProvider>
       <AuthProvider>
-        <BrowserRouter>
-          <ScrollToTopOnRouteChange />
-          <RoutedApp />
-        </BrowserRouter>
-        <ToastViewport />
+        <TravelingTooltipProvider>
+          <BrowserRouter>
+            <ScrollToTopOnRouteChange />
+            <RoutedApp />
+          </BrowserRouter>
+          <ToastViewport />
+        </TravelingTooltipProvider>
       </AuthProvider>
     </ToastProvider>
   );

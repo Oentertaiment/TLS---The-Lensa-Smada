@@ -5,6 +5,8 @@ import { EmptyState } from '../components/common/EmptyState';
 import { ErrorState } from '../components/common/ErrorState';
 import { LoadingState } from '../components/common/LoadingState';
 import { PageContainer } from '../components/layout/PageContainer';
+import { BlurredSlidePanel } from '../components/motion/BlurredSlidePanel';
+import { StaggeredFadeIn } from '../components/motion/StaggeredFadeIn';
 import { LightboxModal } from '../components/multimedia/LightboxModal';
 import { MediaCard } from '../components/multimedia/MediaCard';
 import { MULTIMEDIA_META } from '../data/categories';
@@ -221,6 +223,10 @@ export function MultimediaPage() {
           </div>
         </section>
 
+        <BlurredSlidePanel
+          transitionKey={`${selectedType}-${selectedCategory}`}
+          direction={selectedType === 'video' ? 1 : -1}
+        >
         {error ? (
           <ErrorState
             title="Gagal Memuat Galeri Multimedia"
@@ -261,12 +267,14 @@ export function MultimediaPage() {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                    {photoItems.map((item) => (
-                      <MediaCard
-                        key={item.id}
-                        item={item}
-                        onOpen={handleOpenItem}
-                      />
+                    {photoItems.map((item, idx) => (
+                      <StaggeredFadeIn key={item.id} index={idx} stepMs={60} className="flex flex-col">
+                        <MediaCard
+                          item={item}
+                          onOpen={handleOpenItem}
+                          className="flex-1"
+                        />
+                      </StaggeredFadeIn>
                     ))}
                   </div>
                 </section>
@@ -295,18 +303,21 @@ export function MultimediaPage() {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    {videoItems.map((item) => (
-                      <MediaCard
-                        key={item.id}
-                        item={item}
-                        onOpen={handleOpenItem}
-                      />
+                    {videoItems.map((item, idx) => (
+                      <StaggeredFadeIn key={item.id} index={idx} stepMs={65} className="flex flex-col">
+                        <MediaCard
+                          item={item}
+                          onOpen={handleOpenItem}
+                          className="flex-1"
+                        />
+                      </StaggeredFadeIn>
                     ))}
                   </div>
                 </section>
               )}
           </div>
         )}
+        </BlurredSlidePanel>
       </PageContainer>
 
       <LightboxModal

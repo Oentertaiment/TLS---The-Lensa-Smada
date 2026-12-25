@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { ROUTES } from '../../data/navigation';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -8,6 +7,7 @@ import { PageContainer } from '../layout/PageContainer';
 import { EditorialAvatarGroup } from '../motion/EditorialAvatarGroup';
 import { MaskedTextReveal } from '../motion/MaskedTextReveal';
 import { PremotioCardVortex } from '../motion/PremotioCardVortex';
+import { RimGlowLink } from '../motion/RimGlowButton';
 
 export interface HeroHeadlineSectionProps {
   featured: Article;
@@ -146,13 +146,15 @@ export function HeroHeadlineSection({
                 <p>Edisi Terkini SMADA</p>
                 <p className="text-[#EEFF73]">Official Student Journalism</p>
               </div>
-              <Link
+              <RimGlowLink
                 to={ROUTES.BERITA}
+                glowColor="#EEFF73"
+                secondaryGlowColor="#5D2BFF"
                 className="group tls-pressable cursor-pointer inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-full border border-white/25 hover:border-[#EEFF73] text-[#FFFFFF] hover:text-[#EEFF73]"
               >
                 <span>Semua Berita</span>
                 <ArrowRight className="tls-arrow-nudge w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
+              </RimGlowLink>
             </div>
           </div>
         </div>

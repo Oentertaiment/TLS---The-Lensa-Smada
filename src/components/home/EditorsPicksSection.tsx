@@ -4,8 +4,10 @@ import { getArticleDetailPath } from '../../data/navigation';
 import type { Article } from '../../types/editorial';
 import { formatShortIndonesianDate } from '../../utils/date';
 import { CategoryBadge } from '../articles/CategoryBadge';
+import { BendingPhotoZoom } from '../motion/BendingPhotoZoom';
 import { MaskedTextReveal } from '../motion/MaskedTextReveal';
 import { ParallaxImage } from '../motion/ParallaxImage';
+import { StaggeredFadeIn } from '../motion/StaggeredFadeIn';
 import { Tilt3D } from '../motion/Tilt3D';
 
 export interface EditorsPicksSectionProps {
@@ -95,24 +97,29 @@ export function EditorsPicksSection({ articles }: EditorsPicksSectionProps) {
 
         {/* Right 3 Stacked Horizontal Article Rows */}
         <div className="lg:col-span-7 flex flex-col justify-between gap-4 min-w-0">
-          {sideArticles.map((article) => (
-            <article
-              key={article.id}
-              className="group tls-card tls-card-lift p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 min-w-0"
-            >
-              <Link
-                to={getArticleDetailPath(article.slug)}
-                className="block relative w-full sm:w-44 aspect-[4/3] shrink-0 overflow-hidden rounded-xl bg-[#F4F4F6] dark:bg-[#0A0A0C]"
-              >
-                <img
-                  src={article.featuredImage.url}
-                  alt={article.featuredImage.alt || article.title}
-                  width={800}
-                  height={600}
-                  loading="lazy"
-                  className="tls-img-zoom w-full h-full object-cover"
-                />
-              </Link>
+          {sideArticles.map((article, idx) => (
+            <StaggeredFadeIn key={article.id} index={idx} stepMs={70}>
+              <article className="group tls-card tls-card-lift p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 min-w-0">
+                <BendingPhotoZoom
+                  maxTiltDeg={7}
+                  zoomScale={1.08}
+                  baseRadiusPx={12}
+                  className="block relative w-full sm:w-44 aspect-[4/3] shrink-0 bg-[#F4F4F6] dark:bg-[#0A0A0C]"
+                >
+                  <Link
+                    to={getArticleDetailPath(article.slug)}
+                    className="block w-full h-full"
+                  >
+                    <img
+                      src={article.featuredImage.url}
+                      alt={article.featuredImage.alt || article.title}
+                      width={800}
+                      height={600}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </Link>
+                </BendingPhotoZoom>
 
               <div className="flex-1 min-w-0 flex flex-col justify-between gap-2.5">
                 <div className="space-y-1.5 min-w-0">
@@ -157,7 +164,8 @@ export function EditorsPicksSection({ articles }: EditorsPicksSectionProps) {
                   </Link>
                 </div>
               </div>
-            </article>
+              </article>
+            </StaggeredFadeIn>
           ))}
         </div>
       </div>

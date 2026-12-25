@@ -1,5 +1,5 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
-import { Check, Film, Loader2, Upload, X } from 'lucide-react';
+import { Check, Film, Upload, X } from 'lucide-react';
 import {
   adminService,
   type ImageUploadKind,
@@ -9,6 +9,8 @@ import { cn } from '../../utils/cn';
 import { getMediaKindLabel } from '../../utils/mediaLabels';
 import { ErrorState } from '../common/ErrorState';
 import { LoadingState } from '../common/LoadingState';
+import { DotMatrixLoader } from '../motion/DotMatrixLoader';
+import { FastExitModal } from '../motion/FastExitModal';
 
 export interface MediaPickerModalProps {
   open: boolean;
@@ -77,8 +79,6 @@ export function MediaPickerModal({
     };
   }, [open, effectiveKind]);
 
-  if (!open) return null;
-
   const handleUploadChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = '';
@@ -111,16 +111,17 @@ export function MediaPickerModal({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
-      className="fixed inset-0 z-50 bg-[#0A0A0C]/80 flex items-center justify-center p-4 overflow-y-auto"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+    <FastExitModal
+      open={open}
+      onBackdropClick={onClose}
+      backdropClassName="bg-[#0A0A0C]/80"
     >
-      <div className="tls-card w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className="tls-card w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden"
+      >
         <div className="px-5 py-4 border-b border-[#E6E6EA] dark:border-[#27272E] flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#5D2BFF] dark:text-[#EEFF73]">
@@ -159,7 +160,7 @@ export function MediaPickerModal({
             <label className="tls-btn-primary cursor-pointer inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-full text-xs font-extrabold uppercase tracking-wider">
               {isUploading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                  <DotMatrixLoader size={3} dotSizePx={3} dotClassName="bg-current" />
                   <span>
                     {uploadProgress !== null
                       ? `Mengunggah Video... ${uploadProgress}%`
@@ -284,6 +285,6 @@ export function MediaPickerModal({
           )}
         </div>
       </div>
-    </div>
+    </FastExitModal>
   );
 }

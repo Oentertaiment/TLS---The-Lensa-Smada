@@ -73,6 +73,8 @@ export function TopInfoBar() {
               aria-expanded={searchOpen}
               aria-controls="topbar-inline-search"
               aria-label={searchOpen ? 'Tutup bilah pencarian' : 'Buka bilah pencarian'}
+              data-tooltip={searchOpen ? 'Tutup pencarian' : 'Cari berita'}
+              data-tooltip-placement="bottom"
               className="tls-pressable cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-1 min-w-[68px] min-h-[44px] lg:min-h-[30px] bg-[#141418] hover:bg-[#5D2BFF] border border-white/20 hover:border-[#5D2BFF] text-[#FFFFFF] text-[11px] font-bold uppercase tracking-wider rounded-full"
             >
               <IconSwap
@@ -92,6 +94,8 @@ export function TopInfoBar() {
                   : 'Aktifkan mode gelap'
               }
               aria-pressed={theme === 'dark'}
+              data-tooltip={theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
+              data-tooltip-placement="bottom"
               className="tls-pressable cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-1 min-w-[84px] min-h-[44px] lg:min-h-[30px] bg-[#141418] hover:border-[#EEFF73] border border-white/20 text-[#FFFFFF] text-[11px] font-bold uppercase tracking-wider rounded-full"
             >
               <IconSwap
