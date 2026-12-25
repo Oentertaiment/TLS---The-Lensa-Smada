@@ -1014,7 +1014,26 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tls-div-float,
-  .tls-div-spin-slow {
+  .tls-div-spin-slow,
+  .tls-symbiosme-bar,
+  .tls-symbiosme-glow {
     animation: none !important;
   }
+}
+
+/* Symbiosme bento histogram bar pulse */
+@keyframes tls-symbiosme-pulse {
+  0%, 100% {
+    transform: scaleY(0.55);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.tls-symbiosme-bar {
+  transform-origin: bottom;
+  animation: tls-symbiosme-pulse 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
