@@ -14,7 +14,10 @@ import { MultimediaPreviewSection } from '../components/home/MultimediaPreviewSe
 import { SchoolSpotlightSection } from '../components/home/SchoolSpotlightSection';
 import { TrendingNowSection } from '../components/home/TrendingNowSection';
 import { PageContainer } from '../components/layout/PageContainer';
-import { SymbiosmeShowcase } from '../components/motion/SymbiosmeShowcase';
+import {
+  SymbiosmeShowcase,
+  SymbiosmeStepperShowcase,
+} from '../components/motion/SymbiosmeShowcase';
 import { ROUTES } from '../data/navigation';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -109,10 +112,7 @@ export function HomePage() {
 
       <BreakingNewsStrip articles={homepage.breakingNews} />
 
-      <SymbiosmeShowcase
-        articleCount={Math.max(combinedHomepageArticles.length, 12)}
-        multimediaCount={Math.max(homepage.multimediaPreview.length, 6)}
-      />
+      <SymbiosmeShowcase />
 
       <PageContainer className="py-10 sm:py-12 space-y-14 sm:space-y-16">
         <LatestStoriesSection articles={homepage.latestStories} />
@@ -143,6 +143,8 @@ export function HomePage() {
         <AchievementsSection articles={homepage.achievements} />
 
         <MultimediaPreviewSection items={homepage.multimediaPreview} />
+
+        <SymbiosmeStepperShowcase />
 
         <ArchivePreviewSection
           summary={homepage.archiveSummary}

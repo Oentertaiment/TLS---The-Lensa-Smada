@@ -1015,7 +1015,7 @@ export const SEED_SITE_PAGES: SeedSitePage[] = [
     title: 'Tentang Kami',
     contentJson: {
       title: 'Tentang Kami',
-      subtitle: 'Profil Redaksi Ekstrakurikuler Jurnalistik',
+      subtitle: 'Profil Ekstrakurikuler Jurnalistik',
       tagline: 'Stories • Facts • Perspectives',
       descriptionLabel: 'Media Jurnalisme Resmi Pelajar SMA Negeri 2 Baubau',
       summary:
@@ -1029,7 +1029,7 @@ export const SEED_SITE_PAGES: SeedSitePage[] = [
         'Merawat arsip digital publikasi sekolah agar mudah diakses lintas angkatan.',
       ],
       history: [
-        'Berawal dari buletin cetak dan majalah dinding mingguan ekstrakurikuler jurnalistik sekolah, para anggota redaksi pelajar berinisiatif memperluas jangkauan informasi ke format portal digital terstruktur.',
+        'Berawal dari buletin cetak dan majalah dinding mingguan ekstrakurikuler jurnalistik sekolah, para anggota jurnalistik pelajar berinisiatif memperluas jangkauan informasi ke format portal digital terstruktur.',
         'Nama THE LENSA SMADA (TLS) dipilih sebagai cerminan ketelitian melihat fakta di lapangan (lensa) serta keterbukaan terhadap beragam kisah dan sudut pandang warga sekolah.',
       ],
       principles: [
@@ -1046,7 +1046,7 @@ export const SEED_SITE_PAGES: SeedSitePage[] = [
         {
           title: 'Independensi dan Etika Pelajar',
           description:
-            'Redaksi menolak plagiarisme, menjaga kerahasiaan data pribadi siswa, dan selalu mencantumkan kredit karya visual.',
+            'Jurnalistik menolak plagiarisme, menjaga kerahasiaan data pribadi siswa, dan selalu mencantumkan kredit karya visual.',
         },
         {
           title: 'Kejernihan Bahasa Jurnalistik',
@@ -1054,7 +1054,7 @@ export const SEED_SITE_PAGES: SeedSitePage[] = [
             'Naskah ditulis dengan bahasa Indonesia yang efektif, lugas, dan mudah dipahami seluruh kalangan pembaca.',
         },
       ],
-      demoNotice: 'Data resmi redaksi THE LENSA SMADA (TLS) yang disajikan melalui Backend REST API.',
+      demoNotice: 'Data resmi jurnalistik THE LENSA SMADA (TLS) yang disajikan melalui Backend REST API.',
     },
   },
   {

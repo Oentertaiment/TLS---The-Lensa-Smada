@@ -37,7 +37,7 @@ export function AboutPage() {
     title: 'Tentang Kami — THE LENSA SMADA (TLS)',
     description:
       about?.summary ??
-      'Profil redaksi ekstrakurikuler jurnalistik THE LENSA SMADA (TLS).',
+      'Profil ekstrakurikuler jurnalistik THE LENSA SMADA (TLS).',
     canonicalPath: ROUTES.TENTANG_KAMI,
   });
 
@@ -45,7 +45,7 @@ export function AboutPage() {
     return (
       <PageContainer className="py-6 sm:py-8 space-y-6">
         <Breadcrumb items={[{ label: 'Tentang Kami' }]} />
-        <LoadingState label="Memuat profil redaksi THE LENSA SMADA..." rows={5} />
+        <LoadingState label="Memuat profil jurnalistik THE LENSA SMADA..." rows={5} />
       </PageContainer>
     );
   }
@@ -144,7 +144,7 @@ export function AboutPage() {
           <div className="flex items-center gap-2 text-[#5D2BFF] dark:text-[#EEFF73]">
             <Target className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span className="text-xs font-extrabold uppercase tracking-[0.12em]">
-              Mandat Redaksi
+              Mandat Jurnalistik
             </span>
           </div>
           <h2 className="font-sans text-xl font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]">
@@ -183,7 +183,7 @@ export function AboutPage() {
           </h2>
           <div className="pt-1 space-y-1.5">
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#5D2BFF] dark:text-[#EEFF73]">
-              Visi Redaksi
+              Visi Jurnalistik
             </h3>
             <p className="font-sans text-base sm:text-lg font-bold leading-relaxed text-[#0A0A0C] dark:text-[#FFFFFF]">
               “{about.vision}”
@@ -280,16 +280,16 @@ export function AboutPage() {
       </section>
 
       <section
-        aria-label="Navigasi Halaman Redaksi Terkait"
+        aria-label="Navigasi Halaman Jurnalistik Terkait"
         className="tls-panel p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
       >
         <div className="space-y-1">
           <h2 className="font-sans text-lg font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]">
-            Kenali Redaksi &amp; Standar Publikasi TLS
+            Kenali Jurnalistik &amp; Standar Publikasi TLS
           </h2>
           <p className="text-sm text-[#5C5C66] dark:text-[#A1A1AA]">
-            Telusuri susunan peran redaksi, pedoman etik, atau hubungi meja
-            redaksi kami.
+            Telusuri susunan peran jurnalistik, pedoman etik, atau hubungi meja
+            jurnalistik kami.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -297,14 +297,14 @@ export function AboutPage() {
             to={ROUTES.TIM_REDAKSI}
             className="tls-btn-primary tls-pressable cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] text-xs font-extrabold uppercase tracking-wider rounded-full"
           >
-            <span>Tim Redaksi</span>
+            <span>Tim Jurnalistik</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
           <Link
             to={ROUTES.PEDOMAN_REDAKSI}
             className="tls-btn-outline tls-pressable cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] text-xs font-extrabold uppercase tracking-wider rounded-full bg-[#FFFFFF] dark:bg-[#0A0A0C]"
           >
-            <span>Pedoman Redaksi</span>
+            <span>Pedoman Jurnalistik</span>
           </Link>
           <Link
             to={ROUTES.KONTAK}

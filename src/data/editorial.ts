@@ -68,7 +68,7 @@ export interface ContactInfo {
 
 export const ABOUT_CONTENT: AboutContent = {
   title: 'Tentang Kami',
-  subtitle: 'Profil Redaksi Ekstrakurikuler Jurnalistik',
+  subtitle: 'Profil Ekstrakurikuler Jurnalistik',
   tagline: 'Stories • Facts • Perspectives',
   descriptionLabel: 'Official Student Journalism Media.',
   summary:
@@ -82,9 +82,9 @@ export const ABOUT_CONTENT: AboutContent = {
     'Merawat arsip digital publikasi sekolah agar mudah diakses lintas angkatan.',
   ],
   history: [
-    'Berawal dari buletin cetak dan majalah dinding mingguan ekstrakurikuler jurnalistik sekolah, para anggota redaksi pelajar berinisiatif memperluas jangkauan informasi ke format portal digital terstruktur.',
+    'Berawal dari buletin cetak dan majalah dinding mingguan ekstrakurikuler jurnalistik sekolah, para anggota jurnalistik pelajar berinisiatif memperluas jangkauan informasi ke format portal digital terstruktur.',
     'Nama THE LENSA SMADA (TLS) dipilih sebagai cerminan ketelitian melihat fakta di lapangan (lensa) serta keterbukaan terhadap beragam kisah dan sudut pandang warga sekolah.',
-    'Pada versi demonstrasi frontend ini, arsitektur data dan layanan disusun siap terhubung ke API redaksi di masa mendatang tanpa mengubah antarmuka pembaca.',
+    'Pada versi demonstrasi frontend ini, arsitektur data dan layanan disusun siap terhubung ke API jurnalistik di masa mendatang tanpa mengubah antarmuka pembaca.',
   ],
   principles: [
     {
@@ -100,7 +100,7 @@ export const ABOUT_CONTENT: AboutContent = {
     {
       title: 'Independensi dan Etika Pelajar',
       description:
-        'Redaksi menolak plagiarisme, menjaga kerahasiaan data pribadi siswa, dan selalu mencantumkan kredit karya visual.',
+        'Jurnalistik menolak plagiarisme, menjaga kerahasiaan data pribadi siswa, dan selalu mencantumkan kredit karya visual.',
     },
     {
       title: 'Kejernihan Bahasa Jurnalistik',
