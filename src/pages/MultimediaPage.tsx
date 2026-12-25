@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Camera, Info, Video } from 'lucide-react';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { EmptyState } from '../components/common/EmptyState';
@@ -150,20 +151,28 @@ export function MultimediaPage() {
                 {TYPE_OPTIONS.map((option) => {
                   const active = selectedType === option.value;
                   return (
-                    <button
+                    <motion.button
                       key={option.value}
                       type="button"
+                      whileTap={{ scale: 0.96 }}
                       onClick={() => setSelectedType(option.value)}
                       aria-pressed={active}
                       className={cn(
-                        'tls-pressable cursor-pointer min-h-[44px] px-4 text-xs font-extrabold uppercase tracking-wider border rounded-full transition-all',
+                        'relative cursor-pointer min-h-[44px] px-4 text-xs font-extrabold uppercase tracking-wider border rounded-full transition-colors',
                         active
-                          ? 'bg-[#0A0A0C] border-[#0A0A0C] text-[#FFFFFF] dark:bg-[#EEFF73] dark:border-[#EEFF73] dark:text-[#0A0A0C]'
+                          ? 'border-[#0A0A0C] text-[#FFFFFF] dark:border-[#EEFF73] dark:text-[#0A0A0C]'
                           : 'bg-[#FFFFFF] dark:bg-[#0A0A0C] border-[#E6E6EA] dark:border-[#27272E] text-[#0A0A0C] dark:text-[#FFFFFF] hover:border-[#5D2BFF] dark:hover:border-[#EEFF73]',
                       )}
                     >
-                      {option.label}
-                    </button>
+                      {active && (
+                        <motion.span
+                          layoutId="multimedia-type-pill"
+                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 rounded-full bg-[#0A0A0C] dark:bg-[#EEFF73]"
+                        />
+                      )}
+                      <span className="relative z-10">{option.label}</span>
+                    </motion.button>
                   );
                 })}
               </div>
@@ -181,20 +190,28 @@ export function MultimediaPage() {
                 {categoryOptions.map((category) => {
                   const active = selectedCategory === category;
                   return (
-                    <button
+                    <motion.button
                       key={category}
                       type="button"
+                      whileTap={{ scale: 0.96 }}
                       onClick={() => setSelectedCategory(category)}
                       aria-pressed={active}
                       className={cn(
-                        'tls-pressable cursor-pointer min-h-[44px] px-4 text-xs font-extrabold uppercase tracking-wider border rounded-full transition-all',
+                        'relative cursor-pointer min-h-[44px] px-4 text-xs font-extrabold uppercase tracking-wider border rounded-full transition-colors',
                         active
-                          ? 'bg-[#5D2BFF] border-[#5D2BFF] text-[#FFFFFF] dark:bg-[#EEFF73] dark:border-[#EEFF73] dark:text-[#0A0A0C]'
+                          ? 'border-[#5D2BFF] text-[#FFFFFF] dark:border-[#EEFF73] dark:text-[#0A0A0C]'
                           : 'bg-[#FFFFFF] dark:bg-[#0A0A0C] border-[#E6E6EA] dark:border-[#27272E] text-[#0A0A0C] dark:text-[#FFFFFF] hover:border-[#5D2BFF] dark:hover:border-[#EEFF73]',
                       )}
                     >
-                      {category}
-                    </button>
+                      {active && (
+                        <motion.span
+                          layoutId="multimedia-category-pill"
+                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 rounded-full bg-[#5D2BFF] dark:bg-[#EEFF73]"
+                        />
+                      )}
+                      <span className="relative z-10">{category}</span>
+                    </motion.button>
                   );
                 })}
               </div>

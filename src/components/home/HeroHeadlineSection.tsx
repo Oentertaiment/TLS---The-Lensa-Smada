@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { getArticleDetailPath, ROUTES } from '../../data/navigation';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -9,6 +10,7 @@ import { PageContainer } from '../layout/PageContainer';
 import { EditorialAvatarGroup } from '../motion/EditorialAvatarGroup';
 import { MaskedTextReveal } from '../motion/MaskedTextReveal';
 import { Tilt3D } from '../motion/Tilt3D';
+import { HeroLens3D } from '../three/HeroLens3D';
 
 export interface HeroHeadlineSectionProps {
   featured: Article;
@@ -84,6 +86,9 @@ export function HeroHeadlineSection({
         />
       </svg>
 
+      {/* Lazy-loaded Interactive 3D Camera Lens (desktop + mobile lightweight, safe fallback) */}
+      <HeroLens3D className="pointer-events-none absolute right-[-14%] sm:right-[-6%] lg:right-[2%] top-1/2 -translate-y-1/2 w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[460px] lg:h-[460px] opacity-55 sm:opacity-75 z-[1]" />
+
       <PageContainer className="relative z-10 pt-8 pb-10 sm:pt-12 sm:pb-14 lg:pt-14 lg:pb-16">
         <div className="relative flex flex-col items-center justify-center min-h-[420px] sm:min-h-[490px] lg:min-h-[540px]">
           {/* Giant horizontal display typography with masking text reveal */}
@@ -100,7 +105,12 @@ export function HeroHeadlineSection({
           </h1>
 
           {/* Central 3-card tilted stacked photo deck with fan-out hover & 3D tilt */}
-          <div className="tls-card-stack relative mt-6 sm:mt-8 lg:mt-10 flex items-center justify-center w-full max-w-[360px] sm:max-w-[440px]">
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="tls-card-stack relative mt-6 sm:mt-8 lg:mt-10 flex items-center justify-center w-full max-w-[360px] sm:max-w-[440px]"
+          >
             {/* Left tilted card */}
             <button
               type="button"
@@ -198,7 +208,7 @@ export function HeroHeadlineSection({
                 </div>
               </article>
             </Tilt3D>
-          </div>
+          </motion.div>
 
           {/* Left shimmer copy + avatar stack & right CTA */}
           <div className="w-full mt-8 pt-6 border-t border-white/10 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">

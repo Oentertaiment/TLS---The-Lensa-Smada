@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   BookOpen,
@@ -271,61 +272,81 @@ export function EditorialTeamPage() {
           aria-label="Filter divisi tim jurnalis"
           className="flex flex-wrap gap-2"
         >
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.96 }}
             aria-pressed={selectedDivision === 'Semua'}
             onClick={() => handleSelectDivision('Semua')}
             className={cn(
-              'tls-pressable cursor-pointer inline-flex items-center gap-2 px-4 py-2 min-h-[44px] text-xs font-extrabold uppercase tracking-wider border transition-all rounded-full',
+              'relative cursor-pointer inline-flex items-center gap-2 px-4 py-2 min-h-[44px] text-xs font-extrabold uppercase tracking-wider border transition-colors rounded-full',
               selectedDivision === 'Semua'
-                ? 'bg-[#0A0A0C] border-[#0A0A0C] text-[#FFFFFF] dark:bg-[#EEFF73] dark:border-[#EEFF73] dark:text-[#0A0A0C]'
+                ? 'border-[#0A0A0C] text-[#FFFFFF] dark:border-[#EEFF73] dark:text-[#0A0A0C]'
                 : 'bg-[#FFFFFF] dark:bg-[#0A0A0C] border-[#E6E6EA] dark:border-[#27272E] text-[#0A0A0C] dark:text-[#FFFFFF] hover:border-[#5D2BFF] dark:hover:border-[#EEFF73]',
             )}
           >
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Semua</span>
-            <span
-              className={cn(
-                'text-[11px] font-bold tabular-nums',
-                selectedDivision === 'Semua'
-                  ? 'text-[#EEFF73] dark:text-[#0A0A0C]'
-                  : 'text-[#5C5C66] dark:text-[#A1A1AA]',
-              )}
-            >
-              ({allMembers.length})
+            {selectedDivision === 'Semua' && (
+              <motion.span
+                layoutId="team-division-active-pill"
+                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                className="absolute inset-0 rounded-full bg-[#0A0A0C] dark:bg-[#EEFF73]"
+              />
+            )}
+            <span className="relative z-10 inline-flex items-center gap-2">
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Semua</span>
+              <span
+                className={cn(
+                  'text-[11px] font-bold tabular-nums',
+                  selectedDivision === 'Semua'
+                    ? 'text-[#EEFF73] dark:text-[#0A0A0C]'
+                    : 'text-[#5C5C66] dark:text-[#A1A1AA]',
+                )}
+              >
+                ({allMembers.length})
+              </span>
             </span>
-          </button>
+          </motion.button>
 
           {JURNALIS_DIVISIONS_LIST.map((div) => {
             const Icon = DIVISION_ICONS[div.id];
             const count = membersByDivision.get(div.id)?.length ?? 0;
             const isSelected = selectedDivision === div.id;
             return (
-              <button
+              <motion.button
                 key={div.id}
                 type="button"
+                whileTap={{ scale: 0.96 }}
                 aria-pressed={isSelected}
                 onClick={() => handleSelectDivision(div.id)}
                 className={cn(
-                  'tls-pressable cursor-pointer inline-flex items-center gap-2 px-4 py-2 min-h-[44px] text-xs font-extrabold uppercase tracking-wider border transition-all rounded-full',
+                  'relative cursor-pointer inline-flex items-center gap-2 px-4 py-2 min-h-[44px] text-xs font-extrabold uppercase tracking-wider border transition-colors rounded-full',
                   isSelected
-                    ? cn(div.badgeBgClass, div.badgeTextClass, div.borderActiveClass, 'shadow-md')
+                    ? cn(div.badgeTextClass, div.borderActiveClass, 'shadow-md')
                     : 'bg-[#FFFFFF] dark:bg-[#0A0A0C] border-[#E6E6EA] dark:border-[#27272E] text-[#0A0A0C] dark:text-[#FFFFFF] hover:border-[#5D2BFF] dark:hover:border-[#EEFF73]',
                 )}
               >
-                <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>{div.name}</span>
-                <span
-                  className={cn(
-                    'text-[11px] font-bold tabular-nums',
-                    isSelected
-                      ? 'opacity-80'
-                      : 'text-[#5C5C66] dark:text-[#A1A1AA]',
-                  )}
-                >
-                  ({count})
+                {isSelected && (
+                  <motion.span
+                    layoutId="team-division-active-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className={cn('absolute inset-0 rounded-full', div.badgeBgClass)}
+                  />
+                )}
+                <span className="relative z-10 inline-flex items-center gap-2">
+                  <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{div.name}</span>
+                  <span
+                    className={cn(
+                      'text-[11px] font-bold tabular-nums',
+                      isSelected
+                        ? 'opacity-80'
+                        : 'text-[#5C5C66] dark:text-[#A1A1AA]',
+                    )}
+                  >
+                    ({count})
+                  </span>
                 </span>
-              </button>
+              </motion.button>
             );
           })}
         </div>
@@ -342,13 +363,18 @@ export function EditorialTeamPage() {
       ) : (
         <>
           {/* Animated Division Spotlight Banner (when a specific division is active) */}
+          <AnimatePresence mode="wait">
           {activeDivisionMeta && (() => {
             const ActiveIcon = DIVISION_ICONS[activeDivisionMeta.id];
             return (
-              <section
+              <motion.section
                 key={activeDivisionMeta.id}
+                initial={{ opacity: 0, y: 14, scale: 0.99 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -10, scale: 0.99 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 aria-labelledby="active-division-heading"
-                className="tls-content-reveal relative overflow-hidden rounded-3xl bg-[#0A0A0C] text-[#FFFFFF] border border-white/15 p-6 sm:p-8 shadow-xl"
+                className="relative overflow-hidden rounded-3xl bg-[#0A0A0C] text-[#FFFFFF] border border-white/15 p-6 sm:p-8 shadow-xl"
               >
                 <span
                   aria-hidden="true"
@@ -429,9 +455,10 @@ export function EditorialTeamPage() {
                     </div>
                   </div>
                 </div>
-              </section>
+              </motion.section>
             );
           })()}
+          </AnimatePresence>
 
           {/* 6 Division Cards Grid when viewing "Semua" */}
           {selectedDivision === 'Semua' && (
