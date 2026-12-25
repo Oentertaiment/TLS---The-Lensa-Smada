@@ -30,7 +30,7 @@ export async function publicTeamRoutes(app: FastifyInstance): Promise<void> {
         const parsed = parseEditorialRoleInput(query.role);
         if (!parsed) {
           throw badRequest('Peran redaksi tidak dikenal.', {
-            role: 'Gunakan salah satu dari 8 peran resmi Youth Broadcasting Corporation.',
+            role: 'Gunakan salah satu dari 8 peran resmi THE LENSA SMADA.',
           });
         }
         prismaRole = parsed;

@@ -88,5 +88,5 @@ export const MULTIMEDIA_META: MultimediaMeta = {
   label: 'Multimedia',
   accentLabel: 'Dokumentasi Visual',
   description:
-    'Galeri foto liputan dan rekaman dokumentasi video kegiatan resmi sekolah oleh tim fotografer dan videografer Youth Broadcasting Corporation.',
+    'Galeri foto liputan dan rekaman dokumentasi video kegiatan resmi sekolah oleh tim fotografer dan videografer THE LENSA SMADA.',
 };

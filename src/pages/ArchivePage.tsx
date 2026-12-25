@@ -89,9 +89,9 @@ export function ArchivePage() {
   latestSearchParamsRef.current = new URLSearchParams(searchParams);
 
   useDocumentMeta({
-    title: 'Arsip Digital — Youth Broadcasting Corporation (YBC)',
+    title: 'Arsip Digital — THE LENSA SMADA (TLS)',
     description:
-      'Arsip penerbitan digital Youth Broadcasting Corporation berdasarkan tahun, bulan, dan rubrik.',
+      'Arsip penerbitan digital THE LENSA SMADA berdasarkan tahun, bulan, dan rubrik.',
     canonicalPath: '/arsip',
   });
 

@@ -92,7 +92,7 @@ export function HeroHeadlineSection({
             className="w-full text-center font-sans select-none space-y-2"
           >
             <span className="block text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-[#EEFF73]">
-              Youth Broadcasting Corporation — Portal Berita SMA Negeri 2 Baubau
+              THE LENSA SMADA — Portal Berita SMA Negeri 2 Baubau
             </span>
             <span className="block font-black uppercase tracking-[-0.045em] leading-[0.88] text-[#FFFFFF] text-[clamp(2.5rem,9.2vw,7.1rem)]">
               <MaskedTextReveal immediate>EXPLORE SMADA</MaskedTextReveal>

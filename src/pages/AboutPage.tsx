@@ -34,10 +34,10 @@ export function AboutPage() {
   } = useAsyncData((signal) => editorialService.fetchAboutContent(signal), []);
 
   useDocumentMeta({
-    title: 'Tentang Kami — Youth Broadcasting Corporation (YBC)',
+    title: 'Tentang Kami — THE LENSA SMADA (TLS)',
     description:
       about?.summary ??
-      'Profil redaksi ekstrakurikuler jurnalistik Youth Broadcasting Corporation (YBC).',
+      'Profil redaksi ekstrakurikuler jurnalistik THE LENSA SMADA (TLS).',
     canonicalPath: ROUTES.TENTANG_KAMI,
   });
 
@@ -45,7 +45,7 @@ export function AboutPage() {
     return (
       <PageContainer className="py-6 sm:py-8 space-y-6">
         <Breadcrumb items={[{ label: 'Tentang Kami' }]} />
-        <LoadingState label="Memuat profil redaksi Youth Broadcasting Corporation..." rows={5} />
+        <LoadingState label="Memuat profil redaksi THE LENSA SMADA..." rows={5} />
       </PageContainer>
     );
   }
@@ -129,7 +129,7 @@ export function AboutPage() {
             id="about-profile-heading"
             className="font-sans text-xl sm:text-2xl font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]"
           >
-            Identitas &amp; Peran Youth Broadcasting Corporation
+            Identitas &amp; Peran THE LENSA SMADA
           </h2>
           <p className="text-sm sm:text-base leading-relaxed text-[#5C5C66] dark:text-[#A1A1AA]">
             {about.summary}
@@ -285,7 +285,7 @@ export function AboutPage() {
       >
         <div className="space-y-1">
           <h2 className="font-sans text-lg font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]">
-            Kenali Redaksi &amp; Standar Publikasi YBC
+            Kenali Redaksi &amp; Standar Publikasi TLS
           </h2>
           <p className="text-sm text-[#5C5C66] dark:text-[#A1A1AA]">
             Telusuri susunan peran redaksi, pedoman etik, atau hubungi meja

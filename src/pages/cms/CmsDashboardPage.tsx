@@ -36,8 +36,8 @@ export function CmsDashboardPage() {
     user?.accessLevel === 'SUPER_ADMIN' || user?.accessLevel === 'EDITOR';
 
   useDocumentMeta({
-    title: 'Ringkasan Ruang Web — Youth Broadcasting Corporation (YBC)',
-    description: 'Dasbor ringkasan pengelolaan website Youth Broadcasting Corporation.',
+    title: 'Ringkasan Ruang Web — THE LENSA SMADA (TLS)',
+    description: 'Dasbor ringkasan pengelolaan website THE LENSA SMADA.',
     canonicalPath: ROUTES.REDAKSI,
   });
 

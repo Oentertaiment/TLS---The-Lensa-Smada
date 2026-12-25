@@ -124,7 +124,7 @@ export function MediaPickerModal({
         <div className="px-5 py-4 border-b border-[#E6E6EA] dark:border-[#27272E] flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#5D2BFF] dark:text-[#EEFF73]">
-              Pustaka Media YBC
+              Pustaka Media TLS
             </p>
             <h2 className="font-sans text-lg font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]">
               {title}

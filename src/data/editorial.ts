@@ -72,7 +72,7 @@ export const ABOUT_CONTENT: AboutContent = {
   tagline: 'Stories • Facts • Perspectives',
   descriptionLabel: 'Official Student Journalism Media.',
   summary:
-    'Youth Broadcasting Corporation (YBC) adalah portal jurnalisme dan berita sekolah yang dikelola oleh ekstrakurikuler jurnalistik SMA Negeri 2 Baubau sebagai ruang informasi faktual, dokumentasi kegiatan, dan wadah gagasan pelajar bagi siswa, guru, orang tua, alumni, serta masyarakat umum.',
+    'THE LENSA SMADA (TLS) adalah portal jurnalisme dan berita sekolah yang dikelola oleh ekstrakurikuler jurnalistik SMA Negeri 2 Baubau sebagai ruang informasi faktual, dokumentasi kegiatan, dan wadah gagasan pelajar bagi siswa, guru, orang tua, alumni, serta masyarakat umum.',
   vision:
     'Menjadi media jurnalisme pelajar yang kredibel, beretika, informatif, dan inspiratif dalam merekam denyut kehidupan serta prestasi warga sekolah.',
   mission: [
@@ -83,7 +83,7 @@ export const ABOUT_CONTENT: AboutContent = {
   ],
   history: [
     'Berawal dari buletin cetak dan majalah dinding mingguan ekstrakurikuler jurnalistik sekolah, para anggota redaksi pelajar berinisiatif memperluas jangkauan informasi ke format portal digital terstruktur.',
-    'Nama Youth Broadcasting Corporation (YBC) dipilih sebagai identitas media penyiaran dan jurnalisme pelajar yang terbuka terhadap beragam kisah serta sudut pandang warga sekolah.',
+    'Nama THE LENSA SMADA (TLS) dipilih sebagai cerminan ketelitian melihat fakta di lapangan (lensa) serta keterbukaan terhadap beragam kisah dan sudut pandang warga sekolah.',
     'Pada versi demonstrasi frontend ini, arsitektur data dan layanan disusun siap terhubung ke API redaksi di masa mendatang tanpa mengubah antarmuka pembaca.',
   ],
   principles: [
@@ -109,14 +109,14 @@ export const ABOUT_CONTENT: AboutContent = {
     },
   ],
   demoNotice:
-    'Catatan Demo: Profil institusional ini merupakan materi contoh frontend untuk portal Youth Broadcasting Corporation (YBC) tanpa koneksi basis data langsung.',
+    'Catatan Demo: Profil institusional ini merupakan materi contoh frontend untuk portal THE LENSA SMADA (TLS) tanpa koneksi basis data langsung.',
 };
 
 export const EDITORIAL_GUIDELINES: EditorialGuidelinesContent = {
   title: 'Pedoman Redaksi',
   subtitle: 'Kode Etik Jurnalistik Sekolah & Standar Publikasi',
   intro:
-    'Pedoman Redaksi Youth Broadcasting Corporation menjadi acuan bagi seluruh reporter, editor, fotografer, videografer, desainer, dan kontributor siswa dalam memproduksi karya jurnalistik yang bertanggung jawab.',
+    'Pedoman Redaksi THE LENSA SMADA menjadi acuan bagi seluruh reporter, editor, fotografer, videografer, desainer, dan kontributor siswa dalam memproduksi karya jurnalistik yang bertanggung jawab.',
   sections: [
     {
       id: 'verifikasi-fakta',
@@ -155,7 +155,7 @@ export const EDITORIAL_GUIDELINES: EditorialGuidelinesContent = {
     },
   ],
   demoNotice:
-    'Edisi Demonstrasi: Pedoman ini disusun sebagai standar editorial contoh pada platform frontend Youth Broadcasting Corporation.',
+    'Edisi Demonstrasi: Pedoman ini disusun sebagai standar editorial contoh pada platform frontend THE LENSA SMADA.',
 };
 
 export const PRIVACY_POLICY: PrivacyPolicyContent = {
@@ -163,7 +163,7 @@ export const PRIVACY_POLICY: PrivacyPolicyContent = {
   subtitle: 'Tata Kelola Data & Penyimpanan Preferensi Lokal',
   updatedAt: '2026-11-26',
   intro:
-    'Youth Broadcasting Corporation (YBC) menghargai privasi setiap pembaca—siswa, guru, orang tua, alumni, dan publik. Pada tahap demonstrasi frontend ini, portal beroperasi sepenuhnya di peramban tanpa pelacakan pihak ketiga dan tanpa pengiriman data ke server eksternal.',
+    'THE LENSA SMADA (TLS) menghargai privasi setiap pembaca—siswa, guru, orang tua, alumni, dan publik. Pada tahap demonstrasi frontend ini, portal beroperasi sepenuhnya di peramban tanpa pelacakan pihak ketiga dan tanpa pengiriman data ke server eksternal.',
   sections: [
     {
       id: 'tanpa-pelacakan',
@@ -198,7 +198,7 @@ export const PRIVACY_POLICY: PrivacyPolicyContent = {
     },
   ],
   demoNotice:
-    'Kebijakan ini berlaku untuk versi demonstrasi frontend Youth Broadcasting Corporation dengan penyimpanan lokal terbatas pada tls_theme dan tls_bookmarks.',
+    'Kebijakan ini berlaku untuk versi demonstrasi frontend THE LENSA SMADA dengan penyimpanan lokal terbatas pada tls_theme dan tls_bookmarks.',
 };
 
 export const CONTACT_INFO: ContactInfo = {

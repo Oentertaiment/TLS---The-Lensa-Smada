@@ -112,10 +112,10 @@ export function LoginPage() {
       : null;
 
   useDocumentMeta({
-    title: 'Login — Youth Broadcasting Corporation (YBC)',
+    title: 'Login — THE LENSA SMADA (TLS)',
     description: isRestMode
-      ? 'Halaman masuk akun internal redaksi Youth Broadcasting Corporation (YBC).'
-      : 'Halaman masuk redaksi Youth Broadcasting Corporation (Simulasi Demo Frontend).',
+      ? 'Halaman masuk akun internal redaksi THE LENSA SMADA (TLS).'
+      : 'Halaman masuk redaksi THE LENSA SMADA (Simulasi Demo Frontend).',
     canonicalPath: ROUTES.LOGIN,
   });
 
@@ -241,7 +241,7 @@ export function LoginPage() {
       showToast({
         tone: 'info',
         title: 'Sesi Redaksi Diakhiri',
-        description: 'Anda telah keluar dari akun redaksi Youth Broadcasting Corporation.',
+        description: 'Anda telah keluar dari akun redaksi THE LENSA SMADA.',
       });
       window.requestAnimationFrame(() => {
         usernameInputRef.current?.focus();
@@ -422,7 +422,7 @@ export function LoginPage() {
                     />
                     <p>
                       Sesi dilindungi cookie <code className="font-mono">HttpOnly</code>{' '}
-                      dan terhubung penuh ke Ruang Web (CMS) Youth Broadcasting Corporation.
+                      dan terhubung penuh ke Ruang Web (CMS) THE LENSA SMADA.
                     </p>
                   </div>
 
@@ -636,7 +636,7 @@ export function LoginPage() {
             Official Student Journalism Media.
           </p>
           <p className="mt-1 text-white/75">
-            &copy; 2026 Youth Broadcasting Corporation (YBC) — Portal Redaksi Sekolah
+            &copy; 2026 THE LENSA SMADA (TLS) — Portal Redaksi Sekolah
           </p>
         </footer>
       </div>

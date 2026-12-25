@@ -309,7 +309,7 @@ async function request<T>(
       error: {
         code: 'NETWORK_ERROR',
         message:
-          'Tidak dapat terhubung ke server API Youth Broadcasting Corporation. Pastikan server backend aktif.',
+          'Tidak dapat terhubung ke server API THE LENSA SMADA. Pastikan server backend aktif.',
         status: 0,
       },
       timestamp: new Date().toISOString(),

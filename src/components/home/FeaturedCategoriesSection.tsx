@@ -49,7 +49,7 @@ export function FeaturedCategoriesSection({
       label: MULTIMEDIA_META.label,
       path: ROUTES.MULTIMEDIA,
       imageUrl: firstMedia?.thumbnailUrl || '/og-cover.svg',
-      imageAlt: firstMedia?.alt || 'Galeri Multimedia Youth Broadcasting Corporation',
+      imageAlt: firstMedia?.alt || 'Galeri Multimedia THE LENSA SMADA',
     });
 
     return mapped;

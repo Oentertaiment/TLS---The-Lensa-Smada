@@ -20,7 +20,7 @@ export const EDITORIAL_TEAM: EditorialMember[] = [
     roleDescription:
       'Memimpin koordinasi program ekstrakurikuler jurnalistik, rapat proyeksi mingguan, serta menjaga standar etika dan independensi redaksi sekolah.',
     division: 'Pimpinan Umum & Redaksi',
-    bio: 'Siswa kelas XII (karakter sampel) yang memimpin rapat koordinasi lintas divisi Youth Broadcasting Corporation dan membimbing kaderisasi anggota baru.',
+    bio: 'Siswa kelas XII (karakter sampel) yang memimpin rapat koordinasi lintas divisi THE LENSA SMADA dan membimbing kaderisasi anggota baru.',
     photoUrl: TEAM_IMAGES['team-01'],
     photoAlt: 'Ilustrasi potret profil demo Nadia Kusuma, Pemimpin Ekskul Jurnalistik',
     isDemo: true,
@@ -32,9 +32,9 @@ export const EDITORIAL_TEAM: EditorialMember[] = [
     roleDescription:
       'Menyusun kalender liputan tiap rubrik, membagi penugasan reporter, serta memastikan keseimbangan sudut pandang berita utama.',
     division: 'Meja Redaktur Berita & Opini',
-    bio: 'Bertanggung jawab atas penjadwalan penerbitan artikel Berita, Kegiatan Sekolah, dan Opini pada edisi demonstrasi YBC.',
+    bio: 'Bertanggung jawab atas penjadwalan penerbitan artikel Berita, Kegiatan Sekolah, dan Opini pada edisi demonstrasi TLS.',
     photoUrl: TEAM_IMAGES['team-02'],
-    photoAlt: 'Ilustrasi potret profil demo Bagas Wijaya, Redaktur Youth Broadcasting Corporation',
+    photoAlt: 'Ilustrasi potret profil demo Bagas Wijaya, Redaktur THE LENSA SMADA',
     isDemo: true,
   },
   {
@@ -46,7 +46,7 @@ export const EDITORIAL_TEAM: EditorialMember[] = [
     division: 'Penyuntingan & Verifikasi Fakta',
     bio: 'Memeriksa kelengkapan unsur 5W+1H, akurasi ejaan, serta kelayakan judul sebelum naskah ditayangkan ke portal.',
     photoUrl: TEAM_IMAGES['team-03'],
-    photoAlt: 'Ilustrasi potret profil demo Alya Permata, Editor Youth Broadcasting Corporation',
+    photoAlt: 'Ilustrasi potret profil demo Alya Permata, Editor THE LENSA SMADA',
     isDemo: true,
   },
   {
@@ -58,7 +58,7 @@ export const EDITORIAL_TEAM: EditorialMember[] = [
     division: 'Peliputan Berita & Akademik',
     bio: 'Aktif meliput agenda akademik, pembaruan fasilitas belajar, dan forum komunikasi warga sekolah.',
     photoUrl: TEAM_IMAGES['team-04'],
-    photoAlt: 'Ilustrasi potret profil demo Rafi Santoso, Reporter Youth Broadcasting Corporation',
+    photoAlt: 'Ilustrasi potret profil demo Rafi Santoso, Reporter THE LENSA SMADA',
     isDemo: true,
   },
   {
@@ -70,7 +70,7 @@ export const EDITORIAL_TEAM: EditorialMember[] = [
     division: 'Peliputan Cerita Siswa & Prestasi',
     bio: 'Menggarap rubrik Cerita Siswa dan Prestasi dengan pendekatan naratif yang hangat serta berimbang.',
     photoUrl: TEAM_IMAGES['team-05'],
-    photoAlt: 'Ilustrasi potret profil demo Tari Lestari, Reporter Youth Broadcasting Corporation',
+    photoAlt: 'Ilustrasi potret profil demo Tari Lestari, Reporter THE LENSA SMADA',
     isDemo: true,
   },
   {
@@ -82,7 +82,7 @@ export const EDITORIAL_TEAM: EditorialMember[] = [
     division: 'Divisi Fotografi Jurnalistik',
     bio: 'Memastikan setiap berita utama dan galeri multimedia memiliki dokumentasi visual yang informatif dengan kredit jelas.',
     photoUrl: TEAM_IMAGES['team-06'],
-    photoAlt: 'Ilustrasi potret profil demo Dimas Aditya, Fotografer Youth Broadcasting Corporation',
+    photoAlt: 'Ilustrasi potret profil demo Dimas Aditya, Fotografer THE LENSA SMADA',
     isDemo: true,
   },
   {
@@ -94,7 +94,7 @@ export const EDITORIAL_TEAM: EditorialMember[] = [
     division: 'Divisi Video & Dokumenter',
     bio: 'Menyusun naskah visual dan rekaman dokumenter kegiatan tahunan serta profil inspiratif pelajar SMADA.',
     photoUrl: TEAM_IMAGES['team-07'],
-    photoAlt: 'Ilustrasi potret profil demo Fajar Nugroho, Videografer Youth Broadcasting Corporation',
+    photoAlt: 'Ilustrasi potret profil demo Fajar Nugroho, Videografer THE LENSA SMADA',
     isDemo: true,
   },
   {
@@ -102,11 +102,11 @@ export const EDITORIAL_TEAM: EditorialMember[] = [
     name: 'Kirana Putri (Profil Demo)',
     role: 'Desainer',
     roleDescription:
-      'Merancang tata letak infografis editorial, ilustrasi tajuk, denah liputan, serta menjaga konsistensi identitas visual YBC.',
+      'Merancang tata letak infografis editorial, ilustrasi tajuk, denah liputan, serta menjaga konsistensi identitas visual TLS.',
     division: 'Tata Letak & Grafis Editorial',
     bio: 'Mengembangkan ilustrasi visual dan infografis pendukung artikel agar data sekolah mudah dipahami pembaca.',
     photoUrl: TEAM_IMAGES['team-08'],
-    photoAlt: 'Ilustrasi potret profil demo Kirana Putri, Desainer Youth Broadcasting Corporation',
+    photoAlt: 'Ilustrasi potret profil demo Kirana Putri, Desainer THE LENSA SMADA',
     isDemo: true,
   },
   {
@@ -118,7 +118,7 @@ export const EDITORIAL_TEAM: EditorialMember[] = [
     division: 'Riset & Arsip Digital',
     bio: 'Mendukung tim redaksi dalam pencatatan kliping, klasifikasi rubrik, dan penelusuran arsip edisi terdahulu.',
     photoUrl: TEAM_IMAGES['team-09'],
-    photoAlt: 'Ilustrasi potret profil demo Siti Rahmawati, Anggota tim Youth Broadcasting Corporation',
+    photoAlt: 'Ilustrasi potret profil demo Siti Rahmawati, Anggota tim THE LENSA SMADA',
     isDemo: true,
   },
   {
@@ -130,7 +130,7 @@ export const EDITORIAL_TEAM: EditorialMember[] = [
     division: 'Operasional & Publikasi Redaksi',
     bio: 'Berperan aktif membantu kelancaran liputan festival sekolah serta pencatatan umpan balik pembaca.',
     photoUrl: TEAM_IMAGES['team-10'],
-    photoAlt: 'Ilustrasi potret profil demo Hendra Pratama, Anggota tim Youth Broadcasting Corporation',
+    photoAlt: 'Ilustrasi potret profil demo Hendra Pratama, Anggota tim THE LENSA SMADA',
     isDemo: true,
   },
 ];

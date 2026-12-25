@@ -212,7 +212,7 @@ async function handleArticleOgHtml(req, res, rawSlug) {
         }
 
         html = injectOpenGraphTags(template, {
-          title: `${article.title} — Youth Broadcasting Corporation (YBC)`,
+          title: `${article.title} — THE LENSA SMADA (TLS)`,
           description: article.subheadline || article.excerpt,
           url: `${siteOrigin}/artikel/${encodeURIComponent(article.slug)}`,
           imageUrl,
@@ -223,13 +223,13 @@ async function handleArticleOgHtml(req, res, rawSlug) {
       } else {
         statusCode = 404;
         html = injectOpenGraphTags(template, {
-          title: 'Artikel Tidak Ditemukan — Youth Broadcasting Corporation (YBC)',
+          title: 'Artikel Tidak Ditemukan — THE LENSA SMADA (TLS)',
           description:
-            'Artikel yang Anda cari tidak tersedia atau telah dipindahkan di portal Youth Broadcasting Corporation.',
+            'Artikel yang Anda cari tidak tersedia atau telah dipindahkan di portal THE LENSA SMADA.',
           url: `${siteOrigin}/artikel/${encodeURIComponent(normalizedSlug)}`,
           imageUrl: `${siteOrigin}/og-cover.png`,
           imageType: 'image/png',
-          imageAlt: 'Youth Broadcasting Corporation (YBC)',
+          imageAlt: 'THE LENSA SMADA (TLS)',
           ogType: 'website',
           noindex: true,
         });
@@ -237,13 +237,13 @@ async function handleArticleOgHtml(req, res, rawSlug) {
     } else {
       statusCode = 404;
       html = injectOpenGraphTags(template, {
-        title: 'Artikel Tidak Ditemukan — Youth Broadcasting Corporation (YBC)',
+        title: 'Artikel Tidak Ditemukan — THE LENSA SMADA (TLS)',
         description:
-          'Artikel yang Anda cari tidak tersedia di portal Youth Broadcasting Corporation.',
+          'Artikel yang Anda cari tidak tersedia di portal THE LENSA SMADA.',
         url: `${siteOrigin}/artikel`,
         imageUrl: `${siteOrigin}/og-cover.png`,
         imageType: 'image/png',
-        imageAlt: 'Youth Broadcasting Corporation (YBC)',
+        imageAlt: 'THE LENSA SMADA (TLS)',
         ogType: 'website',
         noindex: true,
       });

@@ -109,7 +109,7 @@ export function ArticleEngagementSection({
       showToast({
         tone: 'success',
         title: 'Tanggapan Terkirim',
-        description: 'Terima kasih atas partisipasi Anda di ruang diskusi YBC.',
+        description: 'Terima kasih atas partisipasi Anda di ruang diskusi TLS.',
       });
     } catch (err: unknown) {
       setFormError(

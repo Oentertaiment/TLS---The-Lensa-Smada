@@ -106,7 +106,7 @@ export function Footer() {
           <div className="space-y-4">
             <Link
               to="/"
-              aria-label="Youth Broadcasting Corporation — Homepage"
+              aria-label="THE LENSA SMADA — Homepage"
               className="inline-block"
             >
               <TlsLogo variant="dark" size="md" showTagline />
@@ -218,7 +218,7 @@ export function Footer() {
 
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[#A1A1AA]">
           <p>
-            &copy; {currentYear} Youth Broadcasting Corporation (YBC). Seluruh hak cipta
+            &copy; {currentYear} THE LENSA SMADA (TLS). Seluruh hak cipta
             dilindungi.
           </p>
           <p>

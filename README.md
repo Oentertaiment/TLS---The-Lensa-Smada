@@ -1,4 +1,4 @@
-# Youth Broadcasting Corporation (YBC)
+# THE LENSA SMADA (TLS)
 
 **Stories • Facts • Perspectives** — *Official Student Journalism Media.*
 

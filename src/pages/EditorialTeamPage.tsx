@@ -126,9 +126,9 @@ function DivisionOrnament({ division }: { division: JurnalisDivisionMeta }) {
 
 export function EditorialTeamPage() {
   useDocumentMeta({
-    title: 'Tim Jurnalis — Youth Broadcasting Corporation (YBC)',
+    title: 'Tim Jurnalis — THE LENSA SMADA (TLS)',
     description:
-      'Struktur 6 divisi resmi ekstrakurikuler jurnalistik Youth Broadcasting Corporation: INTI, DOKUMENTER, EDITOR, REDAKTUR, REPORTER, dan PEMBINA.',
+      'Struktur 6 divisi resmi ekstrakurikuler jurnalistik THE LENSA SMADA: INTI, DOKUMENTER, EDITOR, REDAKTUR, REPORTER, dan PEMBINA.',
     canonicalPath: ROUTES.TIM_REDAKSI,
   });
 
@@ -208,7 +208,7 @@ export function EditorialTeamPage() {
         </h1>
         <p className="max-w-3xl text-sm sm:text-base text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed">
           Pilih salah satu dari enam divisi resmi ekstrakurikuler jurnalistik
-          Youth Broadcasting Corporation untuk melihat fokus kerja, susunan jabatan, dan
+          THE LENSA SMADA untuk melihat fokus kerja, susunan jabatan, dan
           anggota yang bertugas.
         </p>
 
@@ -232,8 +232,8 @@ export function EditorialTeamPage() {
             />
             <p>
               <strong>Catatan Profil Sampel:</strong> Profil bertanda demo
-              merupakan data awal pratinjau untuk struktur divisi Youth Broadcasting
-              Corporation.
+              merupakan data awal pratinjau untuk struktur divisi THE LENSA
+              SMADA.
             </p>
           </aside>
         )}
@@ -436,7 +436,7 @@ export function EditorialTeamPage() {
           {/* 6 Division Cards Grid when viewing "Semua" */}
           {selectedDivision === 'Semua' && (
             <section
-              aria-label="Daftar 6 Divisi Resmi Youth Broadcasting Corporation"
+              aria-label="Daftar 6 Divisi Resmi THE LENSA SMADA"
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
             >
               {JURNALIS_DIVISIONS_LIST.map((div) => {

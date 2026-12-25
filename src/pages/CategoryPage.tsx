@@ -74,7 +74,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
   );
 
   useDocumentMeta({
-    title: `${meta.label} — Youth Broadcasting Corporation (YBC)`,
+    title: `${meta.label} — THE LENSA SMADA (TLS)`,
     description: meta.description,
     ogType: 'website',
     canonicalPath: `/${categorySlug}`,

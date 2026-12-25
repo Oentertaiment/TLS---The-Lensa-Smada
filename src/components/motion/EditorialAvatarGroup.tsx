@@ -86,7 +86,7 @@ export function EditorialAvatarGroup({
             : 'text-[#5C5C66] dark:text-[#A1A1AA] hover:text-[#5D2BFF] dark:hover:text-[#EEFF73]',
         )}
       >
-        Tim Jurnalis YBC
+        Tim Jurnalis TLS
       </Link>
     </div>
   );

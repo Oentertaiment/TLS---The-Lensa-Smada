@@ -328,7 +328,7 @@ export function Header() {
 
           <Link
             to={ROUTES.HOME}
-            aria-label="Youth Broadcasting Corporation — Homepage"
+            aria-label="THE LENSA SMADA — Homepage"
             className="tls-pressable inline-flex items-center py-1 min-w-0 min-h-[44px] shrink-0"
           >
             <TlsLogo variant="dark" size="md" />

@@ -102,10 +102,10 @@ export function SearchResultsPage() {
 
   useDocumentMeta({
     title: query
-      ? `Search Results: ${query} — Youth Broadcasting Corporation (YBC)`
-      : 'Search Results — Youth Broadcasting Corporation (YBC)',
+      ? `Search Results: ${query} — THE LENSA SMADA (TLS)`
+      : 'Search Results — THE LENSA SMADA (TLS)',
     description:
-      'Hasil pencarian berita, liputan kegiatan, prestasi, opini, dan cerita siswa di Youth Broadcasting Corporation.',
+      'Hasil pencarian berita, liputan kegiatan, prestasi, opini, dan cerita siswa di THE LENSA SMADA.',
     canonicalPath: '/search',
   });
 
@@ -165,7 +165,7 @@ export function SearchResultsPage() {
           <p className="mt-2 min-w-0 [overflow-wrap:anywhere] text-sm sm:text-base text-[#5C5C66] dark:text-[#A1A1AA]">
             {query
               ? `Menampilkan hasil pencarian untuk kata kunci: "${query}"`
-              : 'Masukkan kata kunci untuk menelusuri artikel, liputan, dan rubrik Youth Broadcasting Corporation.'}
+              : 'Masukkan kata kunci untuk menelusuri artikel, liputan, dan rubrik THE LENSA SMADA.'}
           </p>
         </div>
 
@@ -194,7 +194,7 @@ export function SearchResultsPage() {
       ) : results.length === 0 ? (
         <EmptyState
           title={`Tidak ada hasil untuk "${query}"`}
-          description="Coba gunakan kata kunci lain yang lebih umum atau telusuri kategori utama di Youth Broadcasting Corporation."
+          description="Coba gunakan kata kunci lain yang lebih umum atau telusuri kategori utama di THE LENSA SMADA."
           actionLabel="Reset Pencarian"
           onAction={handleClear}
         />

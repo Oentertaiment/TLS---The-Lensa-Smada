@@ -134,7 +134,7 @@ export function JurnalisClipsShowcase({
           'Unggah video MP4/WebM melalui Ruang Web → Multimedia agar otomatis tampil dan diputar di sini.',
         category: 'MULTIMEDIA',
         duration: '0:15',
-        creatorName: 'Tim Jurnalis YBC',
+        creatorName: 'Tim Jurnalis TLS',
         documentedAt: new Date().toISOString(),
         posterUrl: fallbackPoster,
         accent: 'lime',
@@ -307,7 +307,7 @@ export function JurnalisClipsShowcase({
             </span>
 
             <span className="text-[11px] font-bold text-[#A1A1AA] uppercase tracking-wider">
-              Video &amp; Dokumentasi Multimedia YBC
+              Video &amp; Dokumentasi Multimedia TLS
             </span>
           </div>
 

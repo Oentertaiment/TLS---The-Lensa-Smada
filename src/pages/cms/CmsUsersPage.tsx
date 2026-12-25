@@ -294,7 +294,7 @@ export function CmsUsersPage() {
             Manajemen Akun Pengelola
           </h1>
           <p className="text-xs text-[#5C5C66] dark:text-[#A1A1AA] mt-1">
-            Kelola akun internal pengelola web, peran struktural YBC,
+            Kelola akun internal pengelola web, peran struktural TLS,
             level akses CMS, serta reset password.
           </p>
         </div>
@@ -359,7 +359,7 @@ export function CmsUsersPage() {
                       username: e.target.value.toLowerCase(),
                     }))
                   }
-                  placeholder="contoh: fotografer.ybc"
+                  placeholder="contoh: fotografer.tls"
                   className="w-full min-h-[42px] px-3 text-sm font-mono bg-[#FFFFFF] dark:bg-[#0A0A0C] border border-[#D1D1D9] dark:border-[#3A3A44] rounded-xl"
                 />
                 {createFieldErrors.username && (

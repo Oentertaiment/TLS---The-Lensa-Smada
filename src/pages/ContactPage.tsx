@@ -46,9 +46,9 @@ export function ContactPage() {
   } = useAsyncData((signal) => editorialService.fetchContactInfo(signal), []);
 
   useDocumentMeta({
-    title: 'Kontak — Youth Broadcasting Corporation (YBC)',
+    title: 'Kontak — THE LENSA SMADA (TLS)',
     description:
-      'Saluran informasi, jam operasional, pengiriman rilis kegiatan, serta formulir kontak redaksi Youth Broadcasting Corporation.',
+      'Saluran informasi, jam operasional, pengiriman rilis kegiatan, serta formulir kontak redaksi THE LENSA SMADA.',
     canonicalPath: ROUTES.KONTAK,
   });
 
@@ -224,7 +224,7 @@ export function ContactPage() {
           <p className="max-w-3xl text-sm sm:text-base text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed">
             Kirimkan informasi liputan kegiatan sekolah, naskah opini atau
             cerita siswa, permohonan hak jawab, serta pertanyaan kepada tim
-            redaksi Youth Broadcasting Corporation.
+            redaksi THE LENSA SMADA.
           </p>
 
           {!isRestMode && contactInfo.demoNotice && (
@@ -397,7 +397,7 @@ export function ContactPage() {
               </div>
               <p className="text-sm text-[#5C5C66] dark:text-[#A1A1AA]">
                 {isRestMode
-                  ? 'Pesan yang Anda kirimkan akan masuk langsung ke kotak masuk redaksi Youth Broadcasting Corporation untuk ditindaklanjuti.'
+                  ? 'Pesan yang Anda kirimkan akan masuk langsung ke kotak masuk redaksi THE LENSA SMADA untuk ditindaklanjuti.'
                   : 'Isian formulir divalidasi secara lokal untuk mode demo tanpa mengirim data ke server.'}
               </p>
             </div>

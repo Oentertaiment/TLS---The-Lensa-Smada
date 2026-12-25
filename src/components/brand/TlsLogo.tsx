@@ -55,7 +55,7 @@ const VARIANT_MAP = {
   },
 } as const;
 
-const LETTERS = ['Y', 'B', 'C'] as const;
+const LETTERS = ['T', 'L', 'S'] as const;
 
 export function TlsLogo({
   variant = 'dark',
@@ -106,7 +106,7 @@ export function TlsLogo({
             variantStyles.wordmark,
           )}
         >
-          YOUTH BROADCASTING CORPORATION
+          THE LENSA SMADA
         </span>
         {showTagline && (
           <span
