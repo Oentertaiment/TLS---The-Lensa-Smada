@@ -15,7 +15,7 @@ const SLUG_SOLID_CLASSES: Record<CategorySlug, string> = {
   berita:
     'bg-[#5D2BFF] text-[#FFFFFF] border-[#5D2BFF] hover:bg-[#4A1EE0]',
   'kegiatan-sekolah':
-    'bg-[#0284C7] text-[#FFFFFF] border-[#0284C7] hover:bg-[#0369A1]',
+    'bg-[#0369A1] text-[#FFFFFF] border-[#0369A1] hover:bg-[#075985]',
   prestasi:
     'bg-[#EEFF73] text-[#0A0A0C] border-[#0A0A0C]/15 hover:bg-[#E2F750]',
   'cerita-siswa':

@@ -61,6 +61,11 @@ export function HeroHeadlineSection({
       aria-labelledby="hero-headline-heading"
       className="relative overflow-hidden bg-[#0A0A0C] text-[#FFFFFF] border-b border-white/10"
     >
+      {/* Ambient electric-purple & cyan radial glow behind hero deck */}
+      <div
+        aria-hidden="true"
+        className="tls-hero-glow pointer-events-none absolute inset-0"
+      />
       {/* Decorative sweeping white vector line behind hero deck (parallax synced) */}
       <svg
         ref={svgRef}

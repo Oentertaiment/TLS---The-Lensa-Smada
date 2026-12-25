@@ -1,0 +1,180 @@
+/* ============================================================================
+ * THE LENSA SMADA (TLS) — Three-Layer Design Token Architecture
+ * Primitive -> Semantic -> Component (Light & Dark Modes)
+ * Generated & standardized following /design-system and /brand guidelines
+ * ============================================================================ */
+
+:root {
+  /* --------------------------------------------------------------------------
+   * Layer 1: Primitive Tokens (raw brand & neutral values)
+   * -------------------------------------------------------------------------- */
+  --primitive-obsidian-950: #0A0A0C;
+  --primitive-obsidian-900: #141418;
+  --primitive-obsidian-850: #1A1A20;
+  --primitive-obsidian-800: #27272E;
+  --primitive-obsidian-700: #3A3A44;
+
+  --primitive-neutral-0: #FFFFFF;
+  --primitive-neutral-50: #F4F4F6;
+  --primitive-neutral-150: #E6E6EA;
+  --primitive-neutral-250: #D1D1D9;
+  --primitive-neutral-400: #A1A1AA;
+  --primitive-neutral-600: #5C5C66;
+
+  --primitive-purple-600: #5D2BFF;
+  --primitive-purple-700: #4A1EE0;
+  --primitive-purple-500: #7C3AED;
+  --primitive-purple-800: #6D28D9;
+
+  --primitive-lime-300: #EEFF73;
+  --primitive-lime-400: #E2F750;
+
+  --primitive-cyan-500: #0EA5E9;
+  --primitive-cyan-700: #0369A1;
+  --primitive-cyan-800: #075985;
+
+  /* Spacing scale (4/8px rhythm) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-14: 3.5rem;  /* 56px */
+  --space-16: 4rem;    /* 64px */
+
+  /* Radius scale */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+  --radius-pill: 9999px;
+
+  /* Elevation / Shadow scale */
+  --shadow-card-light: 0 1px 2px rgba(10, 10, 12, 0.04);
+  --shadow-card-hover-light: 0 18px 34px -20px rgba(10, 10, 12, 0.25);
+  --shadow-card-dark: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover-dark: 0 20px 38px -18px rgba(0, 0, 0, 0.82);
+  --shadow-nav-scrolled: 0 10px 30px -14px rgba(0, 0, 0, 0.65);
+
+  /* Layout measurements */
+  --header-sticky-offset: 6.5rem;
+
+  /* Typography */
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-editorial-serif: var(--font-serif);
+
+  /* --------------------------------------------------------------------------
+   * Layer 2: Semantic Tokens (Light Mode default)
+   * -------------------------------------------------------------------------- */
+  --bg-canvas: var(--primitive-neutral-0);
+  --bg-surface: var(--primitive-neutral-0);
+  --bg-subtle: var(--primitive-neutral-50);
+  --bg-inverse: var(--primitive-obsidian-950);
+  --bg-inverse-elevated: var(--primitive-obsidian-900);
+
+  --text-primary: var(--primitive-obsidian-950);
+  --text-secondary: var(--primitive-neutral-600);
+  --text-inverse: var(--primitive-neutral-0);
+  --text-inverse-muted: var(--primitive-neutral-400);
+
+  --border-hairline: var(--primitive-neutral-150);
+  --border-strong: var(--primitive-neutral-250);
+
+  --accent-brand: var(--primitive-purple-600);
+  --accent-brand-hover: var(--primitive-purple-700);
+  --accent-highlight: var(--primitive-lime-300);
+  --accent-info: var(--primitive-cyan-700);
+
+  --focus-ring-color: var(--primitive-purple-600);
+  --selection-bg: var(--primitive-lime-300);
+  --selection-fg: var(--primitive-obsidian-950);
+
+  /* --------------------------------------------------------------------------
+   * Layer 3: Component Tokens
+   * -------------------------------------------------------------------------- */
+  --card-bg: var(--bg-surface);
+  --card-border: var(--border-hairline);
+  --card-border-hover: var(--accent-brand);
+  --card-radius: var(--radius-lg);
+  --card-shadow: var(--shadow-card-light);
+  --card-shadow-hover: var(--shadow-card-hover-light);
+
+  --panel-bg: var(--bg-subtle);
+  --panel-border: var(--border-hairline);
+  --panel-radius: var(--radius-lg);
+
+  --btn-primary-bg: var(--primitive-obsidian-950);
+  --btn-primary-fg: var(--primitive-neutral-0);
+  --btn-primary-border: var(--primitive-obsidian-950);
+  --btn-primary-hover-bg: var(--primitive-purple-600);
+  --btn-primary-hover-fg: var(--primitive-neutral-0);
+
+  --btn-outline-fg: var(--primitive-obsidian-950);
+  --btn-outline-border: var(--border-strong);
+  --btn-outline-hover-bg: var(--bg-subtle);
+  --btn-outline-hover-border: var(--primitive-obsidian-950);
+
+  --nav-bg: var(--primitive-obsidian-950);
+  --nav-fg: var(--primitive-neutral-0);
+  --nav-border: rgba(255, 255, 255, 0.12);
+  --nav-indicator: var(--primitive-lime-300);
+
+  --banner-lime-bg: var(--primitive-lime-300);
+  --banner-lime-fg: var(--primitive-obsidian-950);
+  --featured-purple-bg: var(--primitive-purple-600);
+  --featured-purple-fg: var(--primitive-neutral-0);
+
+  /* Legacy alias parity (keeps existing references valid) */
+  --tls-black: var(--primitive-obsidian-950);
+  --tls-surface-dark: var(--primitive-obsidian-900);
+  --tls-white: var(--primitive-neutral-0);
+  --tls-subtle: var(--primitive-neutral-50);
+  --tls-purple: var(--primitive-purple-600);
+  --tls-lime: var(--primitive-lime-300);
+  --tls-cyan: var(--primitive-cyan-500);
+  --tls-muted: var(--primitive-neutral-600);
+}
+
+.dark {
+  /* Layer 2: Semantic Tokens (Dark Mode) */
+  --bg-canvas: var(--primitive-obsidian-950);
+  --bg-surface: var(--primitive-obsidian-900);
+  --bg-subtle: var(--primitive-obsidian-850);
+
+  --text-primary: var(--primitive-neutral-0);
+  --text-secondary: var(--primitive-neutral-400);
+
+  --border-hairline: var(--primitive-obsidian-800);
+  --border-strong: var(--primitive-obsidian-700);
+
+  --accent-brand: var(--primitive-lime-300);
+  --accent-brand-hover: var(--primitive-lime-400);
+  --focus-ring-color: var(--primitive-lime-300);
+
+  /* Layer 3: Component Tokens (Dark Mode) */
+  --card-bg: var(--primitive-obsidian-900);
+  --card-border: var(--primitive-obsidian-800);
+  --card-border-hover: var(--primitive-lime-300);
+  --card-shadow: var(--shadow-card-dark);
+  --card-shadow-hover: var(--shadow-card-hover-dark);
+
+  --panel-bg: var(--primitive-obsidian-900);
+  --panel-border: var(--primitive-obsidian-800);
+
+  --btn-primary-bg: var(--primitive-lime-300);
+  --btn-primary-fg: var(--primitive-obsidian-950);
+  --btn-primary-border: var(--primitive-lime-300);
+  --btn-primary-hover-bg: var(--primitive-neutral-0);
+  --btn-primary-hover-fg: var(--primitive-obsidian-950);
+
+  --btn-outline-fg: var(--primitive-neutral-0);
+  --btn-outline-border: var(--primitive-obsidian-700);
+  --btn-outline-hover-bg: var(--primitive-obsidian-850);
+  --btn-outline-hover-border: var(--primitive-lime-300);
+}

@@ -193,7 +193,7 @@ function renderArticleBlock(
       return (
         <blockquote
           key={key}
-          className="tls-panel my-6 border-l-4 border-l-[#5D2BFF] dark:border-l-[#EEFF73] px-5 py-4 italic text-[#0A0A0C] dark:text-[#FFFFFF]"
+          className="tls-panel my-6 border-l-4 border-l-[#5D2BFF] dark:border-l-[#EEFF73] px-5 py-4 font-serif text-lg sm:text-xl leading-relaxed italic text-[#0A0A0C] dark:text-[#FFFFFF]"
         >
           <p>{renderInlineRichText(block.text)}</p>
         </blockquote>

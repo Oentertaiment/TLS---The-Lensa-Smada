@@ -31,7 +31,7 @@ export function ArchivePreviewSection({
 
           <h2
             id="archive-preview-heading"
-            className="font-sans text-3xl sm:text-4xl lg:text-5xl font-black uppercase leading-[0.95] text-[#0A0A0C]"
+            className="font-sans text-3xl sm:text-4xl lg:text-5xl font-black uppercase leading-[0.95] text-balance text-[#0A0A0C]"
           >
             <MaskedTextReveal>
               Dapatkan Akses Arsip Lengkap — Jelajahi Edisi SMADA!
