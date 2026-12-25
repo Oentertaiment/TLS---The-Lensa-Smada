@@ -164,7 +164,7 @@ export function GapOpeningReorderList<T extends { id: string }>({
     setPreviewOrder(null);
   };
 
-  const handleKeyDown = (id: string, index: number, event: KeyboardEvent<HTMLDivElement>) => {
+  const handleKeyDown = (index: number, event: KeyboardEvent<HTMLDivElement>) => {
     if (!event.altKey) return;
     if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown' && event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
       return;
@@ -207,7 +207,7 @@ export function GapOpeningReorderList<T extends { id: string }>({
             data-dragging={isDragging ? 'true' : 'false'}
             data-drop-target={isDropTarget ? 'true' : 'false'}
             onDragOver={(event) => handleDragOverItem(item.id, event)}
-            onKeyDown={(event) => handleKeyDown(item.id, index, event)}
+            onKeyDown={(event) => handleKeyDown(index, event)}
             className={cn(
               'tls-reorder-item relative min-w-0 rounded-2xl',
               isDragging && 'ring-2 ring-[#5D2BFF] dark:ring-[#EEFF73] scale-[0.98]',
