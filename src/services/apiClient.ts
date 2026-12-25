@@ -189,7 +189,56 @@ function createAbortSignalWithTimeout(
   };
 }
 
+const TRANSIENT_RETRY_STATUSES = new Set([502, 503, 504]);
+const GET_RETRY_DELAY_MS = 800;
+
+function waitWithSignal(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException('The operation was aborted.', 'AbortError'));
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      if (signal) {
+        signal.removeEventListener('abort', onAbort);
+      }
+      resolve();
+    }, ms);
+    const onAbort = () => {
+      window.clearTimeout(timer);
+      reject(new DOMException('The operation was aborted.', 'AbortError'));
+    };
+    if (signal) {
+      signal.addEventListener('abort', onAbort, { once: true });
+    }
+  });
+}
+
 async function request<T>(
+  method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE',
+  path: string,
+  body?: unknown,
+  options?: ApiRequestOptions,
+): Promise<ApiResponse<T>> {
+  const maxAttempts = method === 'GET' ? 2 : 1;
+  let lastResult: ApiResponse<T> | null = null;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    lastResult = await executeRequest<T>(method, path, body, options);
+    if (
+      lastResult.ok ||
+      attempt >= maxAttempts ||
+      !TRANSIENT_RETRY_STATUSES.has(lastResult.status)
+    ) {
+      return lastResult;
+    }
+    await waitWithSignal(GET_RETRY_DELAY_MS * attempt, options?.signal);
+  }
+
+  return lastResult!;
+}
+
+async function executeRequest<T>(
   method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE',
   path: string,
   body?: unknown,
@@ -218,10 +267,12 @@ async function request<T>(
   }
 
   try {
+    const isPrivateEndpoint =
+      path.startsWith('/admin/') || path.startsWith('/auth/');
     const response = await fetch(url, {
       method,
       credentials: 'include',
-      cache: method === 'GET' ? 'no-store' : 'default',
+      cache: method === 'GET' && isPrivateEndpoint ? 'no-store' : 'default',
       headers,
       body: serializedBody,
       signal,

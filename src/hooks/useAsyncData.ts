@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { subscribeLiveContentUpdates } from '../utils/liveSync';
 
-const LIVE_POLL_INTERVAL_MS = 20_000;
+const LIVE_POLL_INTERVAL_MS = 60_000;
 
 export interface AsyncDataState<T> {
   data: T | null;

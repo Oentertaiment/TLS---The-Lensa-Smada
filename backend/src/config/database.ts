@@ -20,14 +20,22 @@ export function normalizeServerlessDatabaseUrl(
       return databaseUrl;
     }
 
+    const isSupabasePooler = parsed.hostname.includes('pooler.supabase.com');
+
+    // Supabase Supavisor Session Mode (port 5432) caps total clients to 15.
+    // Serverless functions must use Transaction Mode (port 6543) to avoid EMAXCONNSESSION.
+    if (isSupabasePooler && (parsed.port === '' || parsed.port === '5432')) {
+      parsed.port = '6543';
+    }
+
     if (
-      (parsed.hostname.includes('pooler.supabase.com') || parsed.port === '6543') &&
+      (isSupabasePooler || parsed.port === '6543') &&
       !parsed.searchParams.has('pgbouncer')
     ) {
       parsed.searchParams.set('pgbouncer', 'true');
     }
     if (!parsed.searchParams.has('connection_limit')) {
-      parsed.searchParams.set('connection_limit', '3');
+      parsed.searchParams.set('connection_limit', '1');
     }
     if (!parsed.searchParams.has('pool_timeout')) {
       parsed.searchParams.set('pool_timeout', '20');
@@ -40,6 +48,48 @@ export function normalizeServerlessDatabaseUrl(
   } catch {
     return databaseUrl;
   }
+}
+
+const TRANSIENT_DB_CODES = new Set([
+  'P1001', // Can't reach database server
+  'P1002', // Database server timed out
+  'P1008', // Operations timed out
+  'P1017', // Server has closed the connection
+  'P2024', // Timed out fetching a new connection from the connection pool
+  'P2037', // Too many database connections opened
+]);
+
+const TRANSIENT_DB_PATTERNS = [
+  'emaxconnsession',
+  'max clients reached',
+  'too many connections',
+  'too many clients',
+  'connection pool',
+  'timed out fetching a new connection',
+  'connection terminated unexpectedly',
+  'server has closed the connection',
+  'econnreset',
+  'etimedout',
+];
+
+export function isTransientDatabaseError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') {
+    return false;
+  }
+
+  const maybeCode = (err as { code?: unknown }).code;
+  if (typeof maybeCode === 'string' && TRANSIENT_DB_CODES.has(maybeCode)) {
+    return true;
+  }
+
+  const message =
+    err instanceof Error
+      ? err.message
+      : typeof (err as { message?: unknown }).message === 'string'
+        ? String((err as { message: unknown }).message)
+        : '';
+  const lower = message.toLowerCase();
+  return TRANSIENT_DB_PATTERNS.some((pattern) => lower.includes(pattern));
 }
 
 export function createPrismaClient(databaseUrl?: string): PrismaClient {

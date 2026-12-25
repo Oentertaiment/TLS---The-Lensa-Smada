@@ -7,7 +7,7 @@ import {
   type MultimediaItemDto,
 } from '../../utils/editorial.js';
 import {
-  getArchiveSummary,
+  buildArchiveSummaryFromDates,
   type ArchiveYearSummary,
 } from '../archive/archive.service.js';
 
@@ -321,26 +321,29 @@ export interface HomepagePayload {
 export async function getHomepagePayload(
   prisma: PrismaClient,
 ): Promise<HomepagePayload> {
-  const [articleRecords, multimediaRecords, archiveSummary] = await Promise.all([
-    prisma.article.findMany({
-      where: {
-        status: 'PUBLISHED',
-        deletedAt: null,
-      },
-      include: ARTICLE_PUBLIC_INCLUDE,
-      orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
-    }),
-    prisma.multimediaItem.findMany({
-      where: { status: 'PUBLISHED' },
-      include: {
-        thumbnailAsset: { select: { publicUrl: true, thumbnailUrl: true } },
-        mediaAsset: { select: { publicUrl: true } },
-      },
-      orderBy: [{ documentedAt: 'desc' }, { createdAt: 'desc' }],
-      take: 12,
-    }),
-    getArchiveSummary(prisma),
-  ]);
+  // Run sequentially so serverless functions with connection_limit=1 reuse a single connection cleanly.
+  const articleRecords = await prisma.article.findMany({
+    where: {
+      status: 'PUBLISHED',
+      deletedAt: null,
+    },
+    include: ARTICLE_PUBLIC_INCLUDE,
+    orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
+  });
+
+  const multimediaRecords = await prisma.multimediaItem.findMany({
+    where: { status: 'PUBLISHED' },
+    include: {
+      thumbnailAsset: { select: { publicUrl: true, thumbnailUrl: true } },
+      mediaAsset: { select: { publicUrl: true } },
+    },
+    orderBy: [{ documentedAt: 'desc' }, { createdAt: 'desc' }],
+    take: 12,
+  });
+
+  const archiveSummary = buildArchiveSummaryFromDates(
+    articleRecords.map((record) => record.publishedAt),
+  );
 
   const latest = articleRecords.map(formatArticleDto);
   const featuredHeadline =

@@ -1,5 +1,6 @@
 import type { FastifyError, FastifyReply, FastifyRequest } from 'fastify';
 import { ZodError } from 'zod';
+import { isTransientDatabaseError } from '../config/database.js';
 import { AppError } from '../utils/errors.js';
 import { sendError } from '../utils/response.js';
 import { formatZodFields } from '../utils/validation.js';
@@ -129,6 +130,18 @@ export function globalErrorHandler(
       );
       return;
     }
+  }
+
+  if (isTransientDatabaseError(error)) {
+    request.log.warn({ err: error }, 'Transient database error');
+    reply.header('Retry-After', '5');
+    void sendError(
+      reply,
+      503,
+      'SERVICE_UNAVAILABLE',
+      'Server sedang sibuk memproses permintaan. Silakan coba beberapa saat lagi.',
+    );
+    return;
   }
 
   request.log.error({ err: error }, 'Unhandled error');

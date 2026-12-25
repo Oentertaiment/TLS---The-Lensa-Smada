@@ -57,7 +57,10 @@ export async function publicArticlesRoutes(app: FastifyInstance): Promise<void> 
       },
     },
     async (_request, reply) => {
-      reply.header('Cache-Control', 'no-store');
+      reply.header(
+        'Cache-Control',
+        'public, max-age=0, s-maxage=30, stale-while-revalidate=120',
+      );
       const payload = await getHomepagePayload(app.prisma);
       return sendSuccess(reply, payload);
     },

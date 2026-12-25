@@ -13,26 +13,15 @@ export interface ArchiveYearSummary {
   months: ArchiveMonthSummary[];
 }
 
-export async function getArchiveSummary(
-  prisma: PrismaClient,
-): Promise<ArchiveYearSummary[]> {
-  const articles = await prisma.article.findMany({
-    where: {
-      status: 'PUBLISHED',
-      deletedAt: null,
-      publishedAt: { not: null },
-    },
-    select: {
-      publishedAt: true,
-    },
-  });
-
+export function buildArchiveSummaryFromDates(
+  publishedDates: ReadonlyArray<Date | null | undefined>,
+): ArchiveYearSummary[] {
   const yearMap = new Map<number, Map<number, number>>();
 
-  for (const row of articles) {
-    if (!row.publishedAt) continue;
-    const year = row.publishedAt.getUTCFullYear();
-    const month = row.publishedAt.getUTCMonth() + 1;
+  for (const publishedAt of publishedDates) {
+    if (!publishedAt) continue;
+    const year = publishedAt.getUTCFullYear();
+    const month = publishedAt.getUTCMonth() + 1;
 
     let monthMap = yearMap.get(year);
     if (!monthMap) {
@@ -70,4 +59,21 @@ export async function getArchiveSummary(
   }
 
   return summary;
+}
+
+export async function getArchiveSummary(
+  prisma: PrismaClient,
+): Promise<ArchiveYearSummary[]> {
+  const articles = await prisma.article.findMany({
+    where: {
+      status: 'PUBLISHED',
+      deletedAt: null,
+      publishedAt: { not: null },
+    },
+    select: {
+      publishedAt: true,
+    },
+  });
+
+  return buildArchiveSummaryFromDates(articles.map((row) => row.publishedAt));
 }

@@ -1,7 +1,10 @@
 import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp } from '../../src/app.js';
-import { normalizeServerlessDatabaseUrl } from '../../src/config/database.js';
+import {
+  isTransientDatabaseError,
+  normalizeServerlessDatabaseUrl,
+} from '../../src/config/database.js';
 import { loadEnv } from '../../src/config/env.js';
 import { EDITORIAL_ROLE_ORDER } from '../../src/utils/editorial.js';
 import { createMockPrismaClient } from '../helpers/mockPrisma.js';
@@ -213,13 +216,36 @@ describe('Public REST API Contract Tests (/api/v1)', () => {
     });
   });
 
-  it('normalizes serverless DATABASE_URL to cap connection pool size', () => {
+  it('normalizes serverless Supabase pooler DATABASE_URL to transaction mode and caps pool size', () => {
     const normalized = normalizeServerlessDatabaseUrl(
       'postgresql://user:pass@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres',
       true,
     );
-    expect(normalized).toContain('connection_limit=2');
+    expect(normalized).toContain('pooler.supabase.com:6543/');
+    expect(normalized).toContain('pgbouncer=true');
+    expect(normalized).toContain('connection_limit=1');
     expect(normalized).toContain('pool_timeout=20');
+    expect(normalized).toContain('connect_timeout=15');
+
+    const preserved = normalizeServerlessDatabaseUrl(
+      'postgresql://user:pass@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres?connection_limit=2&pgbouncer=true',
+      true,
+    );
+    expect(preserved).toContain('connection_limit=2');
+  });
+
+  it('detects transient database pool exhaustion errors', () => {
+    expect(
+      isTransientDatabaseError(
+        new Error(
+          'FATAL: (EMAXCONNSESSION) max clients reached in session mode - max clients are limited to pool_size: 15',
+        ),
+      ),
+    ).toBe(true);
+    expect(isTransientDatabaseError({ code: 'P2024', message: 'timeout' })).toBe(
+      true,
+    );
+    expect(isTransientDatabaseError(new Error('Syntax error'))).toBe(false);
   });
 
   it('GET /categories, /archive/summary, /multimedia, /team, and /pages/:slug match contracts', async () => {
