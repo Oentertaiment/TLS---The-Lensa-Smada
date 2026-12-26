@@ -22,7 +22,7 @@ export function EditorialGuidelinesPage() {
   );
 
   useDocumentMeta({
-    title: 'Pedoman Redaksi — THE LENSA SMADA (TLS)',
+    title: 'Pedoman Jurnalis — THE LENSA SMADA (TLS)',
     description:
       guidelines?.intro ??
       'Kode etik jurnalistik sekolah dan standar publikasi THE LENSA SMADA (TLS).',
@@ -32,8 +32,8 @@ export function EditorialGuidelinesPage() {
   if (isLoading && !guidelines) {
     return (
       <PageContainer className="py-6 sm:py-8 space-y-6">
-        <Breadcrumb items={[{ label: 'Pedoman Redaksi' }]} />
-        <LoadingState label="Memuat pedoman redaksi..." rows={5} />
+        <Breadcrumb items={[{ label: 'Pedoman Jurnalis' }]} />
+        <LoadingState label="Memuat pedoman jurnalis..." rows={5} />
       </PageContainer>
     );
   }
@@ -41,10 +41,10 @@ export function EditorialGuidelinesPage() {
   if (error || !guidelines) {
     return (
       <PageContainer className="py-6 sm:py-8 space-y-6">
-        <Breadcrumb items={[{ label: 'Pedoman Redaksi' }]} />
+        <Breadcrumb items={[{ label: 'Pedoman Jurnalis' }]} />
         <ErrorState
-          title="Gagal Memuat Pedoman Redaksi"
-          message={error ?? 'Konten pedoman redaksi tidak tersedia.'}
+          title="Gagal Memuat Pedoman Jurnalis"
+          message={error ?? 'Konten pedoman jurnalis tidak tersedia.'}
           onRetry={retry}
         />
       </PageContainer>
@@ -56,7 +56,7 @@ export function EditorialGuidelinesPage() {
 
   return (
     <PageContainer className="py-6 sm:py-8 space-y-8">
-      <Breadcrumb items={[{ label: 'Pedoman Redaksi' }]} />
+      <Breadcrumb items={[{ label: 'Pedoman Jurnalis' }]} />
 
       <header className="tls-card relative overflow-hidden p-6 sm:p-7 space-y-4">
         <span
@@ -81,7 +81,7 @@ export function EditorialGuidelinesPage() {
         {showDemoNotice && (
           <aside
             role="note"
-            aria-label="Keterangan Pedoman Redaksi Demo"
+            aria-label="Keterangan Pedoman Jurnalis Demo"
             className="tls-panel flex items-start gap-2.5 border-l-4 border-l-[#5D2BFF] dark:border-l-[#EEFF73] px-4 py-3 text-xs sm:text-sm text-[#0A0A0C] dark:text-[#FFFFFF]"
           >
             <Info
@@ -94,13 +94,13 @@ export function EditorialGuidelinesPage() {
       </header>
 
       <nav
-        aria-label="Daftar Bagian Pedoman Redaksi"
+        aria-label="Daftar Bagian Pedoman Jurnalis"
         className="tls-panel p-5 space-y-3"
       >
         <div className="flex items-center gap-2 text-[#5D2BFF] dark:text-[#EEFF73]">
           <BookMarked className="w-4 h-4 shrink-0" aria-hidden="true" />
           <p className="text-xs font-extrabold uppercase tracking-[0.12em]">
-            Navigasi Cepat Standar Redaksi
+            Navigasi Cepat Standar Jurnalis
           </p>
         </div>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

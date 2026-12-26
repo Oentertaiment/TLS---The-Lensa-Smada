@@ -455,7 +455,7 @@ export function ArchivePage() {
             <AnimatedCheckbox
               checked={editorsPickOnly}
               onChange={setEditorsPickOnly}
-              label="Hanya Pilihan Redaksi"
+              label="Hanya Pilihan Jurnalis"
             />
           </div>
 

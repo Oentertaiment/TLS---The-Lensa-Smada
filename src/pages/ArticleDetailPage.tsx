@@ -478,7 +478,7 @@ export function ArticleDetailPage() {
             className="tls-accent-rule absolute top-0 left-0 right-0 h-[3px]"
           />
           <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#5D2BFF] dark:text-[#EEFF73]">
-            Arsip Redaksi
+            Arsip Jurnalis
           </p>
           <h1 className="mt-1 font-sans text-2xl sm:text-4xl font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]">
             Artikel Tidak Ditemukan
@@ -490,7 +490,7 @@ export function ArticleDetailPage() {
           description={
             slug
               ? `Liputan dengan alamat "${slug}" tidak ditemukan dalam indeks artikel THE LENSA SMADA.`
-              : 'Artikel yang Anda cari tidak ditemukan dalam indeks redaksi.'
+              : 'Artikel yang Anda cari tidak ditemukan dalam indeks jurnalis.'
           }
           actionLabel="Jelajahi Berita"
           actionTo="/berita"
@@ -559,12 +559,12 @@ export function ArticleDetailPage() {
                 />
                 <span>
                   <Link
-                    to={`/penulis/${encodeURIComponent(article.authorName?.trim() || article.authorRole || 'Redaksi TLS')}`}
+                    to={`/penulis/${encodeURIComponent(article.authorName?.trim() || article.authorRole || 'Jurnalis TLS')}`}
                     className="font-bold text-[#0A0A0C] dark:text-[#FFFFFF] hover:text-[#5D2BFF] dark:hover:text-[#EEFF73] underline-offset-4 hover:underline"
                   >
                     {article.authorName?.trim() ||
                       article.authorRole ||
-                      'Redaksi TLS'}
+                      'Jurnalis TLS'}
                   </Link>
                   {article.authorRole &&
                     article.authorName?.trim().toLowerCase() !==

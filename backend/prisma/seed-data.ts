@@ -1059,12 +1059,12 @@ export const SEED_SITE_PAGES: SeedSitePage[] = [
   },
   {
     slug: 'pedoman-redaksi',
-    title: 'Pedoman Redaksi',
+    title: 'Pedoman Jurnalis',
     contentJson: {
-      title: 'Pedoman Redaksi',
+      title: 'Pedoman Jurnalis',
       subtitle: 'Kode Etik Jurnalistik Sekolah & Standar Publikasi',
       intro:
-        'Pedoman Redaksi THE LENSA SMADA menjadi acuan bagi seluruh reporter, editor, fotografer, videografer, desainer, dan kontributor siswa dalam memproduksi karya jurnalistik yang bertanggung jawab.',
+        'Pedoman Jurnalis THE LENSA SMADA menjadi acuan bagi seluruh reporter, editor, fotografer, videografer, desainer, dan kontributor siswa dalam memproduksi karya jurnalistik yang bertanggung jawab.',
       sections: [
         {
           id: 'verifikasi-fakta',
@@ -1079,7 +1079,7 @@ export const SEED_SITE_PAGES: SeedSitePage[] = [
           title: '2. Keberimbangan Berita dan Hak Jawab',
           points: [
             'Berita yang menyangkut kebijakan atau kepentingan bersama wajib memuat konfirmasi lebih dari satu pihak.',
-            'Warga sekolah yang menemukan kekeliruan faktual berhak mengajukan hak jawab atau permohonan ralat melalui kanal kontak redaksi.',
+            'Warga sekolah yang menemukan kekeliruan faktual berhak mengajukan hak jawab atau permohonan ralat melalui kanal kontak jurnalis.',
           ],
         },
         {
@@ -1094,7 +1094,7 @@ export const SEED_SITE_PAGES: SeedSitePage[] = [
           id: 'anti-plagiarisme',
           title: '4. Orisinalitas Naskah dan Anti-Plagiarisme',
           points: [
-            'Seluruh artikel, esai, dan karya multimedia merupakan hasil liputan atau olah kreatif asli tim redaksi dan kontributor siswa.',
+            'Seluruh artikel, esai, dan karya multimedia merupakan hasil liputan atau olah kreatif asli tim jurnalis dan kontributor siswa.',
             'Pengutipan rujukan data atau pernyataan pihak lain wajib menyebutkan sumber secara jelas.',
           ],
         },
@@ -1115,7 +1115,7 @@ export const SEED_SITE_PAGES: SeedSitePage[] = [
         {
           id: 'pengelolaan-kontak',
           title: '1. Pengelolaan Pesan Formulir Kontak',
-          body: 'Data nama, alamat surel, topik, subjek, dan isi pesan yang dikirimkan melalui formulir kontak hanya digunakan redaksi untuk menindaklanjuti masukan, ralat, atau permintaan liputan.',
+          body: 'Data nama, alamat surel, topik, subjek, dan isi pesan yang dikirimkan melalui formulir kontak hanya digunakan jurnalis untuk menindaklanjuti masukan, ralat, atau permintaan liputan.',
         },
         {
           id: 'preferensi-lokal',
@@ -1125,7 +1125,7 @@ export const SEED_SITE_PAGES: SeedSitePage[] = [
         {
           id: 'perlindungan-media',
           title: '3. Penghapusan Metadata EXIF/GPS pada Foto',
-          body: 'Setiap foto yang diunggah redaksi ke server diproses otomatis untuk menghapus metadata EXIF dan koordinat lokasi GPS demi melindungi privasi siswa.',
+          body: 'Setiap foto yang diunggah jurnalis ke server diproses otomatis untuk menghapus metadata EXIF dan koordinat lokasi GPS demi melindungi privasi siswa.',
         },
       ],
       storageKeys: [
@@ -1152,12 +1152,12 @@ export const SEED_SITE_PAGES: SeedSitePage[] = [
         'Senin – Jumat, pukul 14.30 – 17.00 WITA (Jam Ekstrakurikuler)',
       channels: [
         {
-          label: 'Surel Redaksi',
+          label: 'Surel Jurnalis',
           value: 'redaksi@thelensa-smada.sch.id',
           note: 'Untuk pengiriman rilis kegiatan, naskah opini siswa, dan hak jawab.',
         },
         {
-          label: 'Alamat Sekolah & Sekretariat Redaksi',
+          label: 'Alamat Sekolah & Sekretariat Jurnalis',
           value:
             'SMA Negeri 2 Baubau — Jl. Betoambari No. 67, Kel. Tanganapada, Kec. Murhum, Kota Baubau, Sulawesi Tenggara 93725',
           note: 'Ruang Ekstrakurikuler Jurnalistik SMA Negeri 2 Baubau.',
@@ -1174,7 +1174,7 @@ export const SEED_SITE_PAGES: SeedSitePage[] = [
         'Koreksi & Hak Jawab',
         'Informasi Kemitraan & Alumni',
       ],
-      demoNotice: 'Pesan yang dikirim melalui halaman Kontak akan langsung masuk ke kotak masuk redaksi TLS.',
+      demoNotice: 'Pesan yang dikirim melalui halaman Kontak akan langsung masuk ke kotak masuk jurnalis TLS.',
     },
   },
 ];

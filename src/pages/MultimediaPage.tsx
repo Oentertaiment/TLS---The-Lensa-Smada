@@ -129,7 +129,7 @@ export function MultimediaPage() {
               <strong className="text-[#0A0A0C] dark:text-[#FFFFFF]">
                 Konten Sampel/Demo:
               </strong>{' '}
-              Sebagian item galeri menggunakan materi sampel awal redaksi. Klik
+              Sebagian item galeri menggunakan materi sampel awal jurnalis. Klik
               item mana saja untuk membuka pratinjau lightbox.
             </p>
           </aside>

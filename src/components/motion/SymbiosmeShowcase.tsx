@@ -30,14 +30,14 @@ const STEPS: readonly EditorialStep[] = [
   },
   {
     number: '02',
-    label: 'Kurasi Redaksi',
+    label: 'Kurasi Jurnalis',
     title: 'Editorial tajam, verifikasi berlapis, sudut pandang segar.',
     description:
       'Setiap naskah melewati penyuntingan fakta, bahasa, dan tata letak visual bersama enam divisi jurnalis SMADA.',
     metric: '6',
-    metricLabel: 'Divisi redaksi aktif',
+    metricLabel: 'Divisi jurnalis aktif',
     to: ROUTES.TIM_REDAKSI,
-    cta: 'Kenali Tim Redaksi',
+    cta: 'Kenali Tim Jurnalis',
   },
   {
     number: '03',

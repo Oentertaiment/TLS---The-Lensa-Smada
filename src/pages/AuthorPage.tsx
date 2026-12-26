@@ -31,7 +31,7 @@ export function AuthorPage() {
 
   const articles = result?.items ?? [];
   const displayAuthor = articles[0]?.authorName ?? decodedName;
-  const authorRole = articles[0]?.authorRole ?? 'Kontributor Redaksi';
+  const authorRole = articles[0]?.authorRole ?? 'Kontributor Jurnalis';
 
   useDocumentMeta({
     title: displayAuthor
@@ -45,7 +45,7 @@ export function AuthorPage() {
     <PageContainer className="py-6 sm:py-8 space-y-6">
       <Breadcrumb
         items={[
-          { label: 'Tim Redaksi', path: '/tim-redaksi' },
+          { label: 'Tim Jurnalis', path: '/tim-redaksi' },
           { label: displayAuthor || 'Penulis' },
         ]}
       />

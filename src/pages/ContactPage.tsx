@@ -48,7 +48,7 @@ export function ContactPage() {
   useDocumentMeta({
     title: 'Kontak — THE LENSA SMADA (TLS)',
     description:
-      'Saluran informasi, jam operasional, pengiriman rilis kegiatan, serta formulir kontak redaksi THE LENSA SMADA.',
+      'Saluran informasi, jam operasional, pengiriman rilis kegiatan, serta formulir kontak jurnalis THE LENSA SMADA.',
     canonicalPath: ROUTES.KONTAK,
   });
 
@@ -160,7 +160,7 @@ export function ContactPage() {
           tone: 'success',
           title:
             result.mode === 'rest'
-              ? 'Pesan Terkirim ke Redaksi'
+              ? 'Pesan Terkirim ke Jurnalis'
               : 'Simulasi Pesan Terkirim',
           description: result.message,
         });
@@ -186,7 +186,7 @@ export function ContactPage() {
     return (
       <PageContainer className="py-6 sm:py-8 space-y-6">
         <Breadcrumb items={[{ label: 'Kontak' }]} />
-        <LoadingState label="Memuat saluran kontak redaksi..." rows={4} />
+        <LoadingState label="Memuat saluran kontak jurnalis..." rows={4} />
       </PageContainer>
     );
   }
@@ -216,7 +216,7 @@ export function ContactPage() {
             className="tls-accent-rule absolute top-0 left-0 right-0 h-[3px]"
           />
           <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#5D2BFF] dark:text-[#EEFF73]">
-            Hubungi Redaksi
+            Hubungi Jurnalis
           </p>
           <h1 className="font-sans text-3xl sm:text-4xl font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]">
             Kontak
@@ -224,7 +224,7 @@ export function ContactPage() {
           <p className="max-w-3xl text-sm sm:text-base text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed">
             Kirimkan informasi liputan kegiatan sekolah, naskah opini atau
             cerita siswa, permohonan hak jawab, serta pertanyaan kepada tim
-            redaksi THE LENSA SMADA.
+            jurnalis THE LENSA SMADA.
           </p>
 
           {!isRestMode && contactInfo.demoNotice && (
@@ -256,7 +256,7 @@ export function ContactPage() {
                 id="contact-channels-heading"
                 className="font-sans text-xl font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]"
               >
-                Informasi &amp; Saluran Redaksi
+                Informasi &amp; Saluran Jurnalis
               </h2>
 
               <dl className="space-y-4 text-sm">
@@ -267,7 +267,7 @@ export function ContactPage() {
                   />
                   <div className="min-w-0">
                     <dt className="text-xs font-extrabold uppercase tracking-wider text-[#5C5C66] dark:text-[#A1A1AA]">
-                      {isRestMode ? 'Surel Resmi Redaksi' : 'Surel Resmi (Demo)'}
+                      {isRestMode ? 'Surel Resmi Jurnalis' : 'Surel Resmi (Demo)'}
                     </dt>
                     <dd className="mt-0.5 font-semibold text-[#0A0A0C] dark:text-[#FFFFFF] break-all">
                       {contactInfo.email}
@@ -282,7 +282,7 @@ export function ContactPage() {
                   />
                   <div className="min-w-0 space-y-2">
                     <dt className="text-xs font-extrabold uppercase tracking-wider text-[#5C5C66] dark:text-[#A1A1AA]">
-                      Alamat Sekolah &amp; Sekretariat Redaksi
+                      Alamat Sekolah &amp; Sekretariat Jurnalis
                     </dt>
                     <dd className="mt-0.5 text-[#0A0A0C] dark:text-[#FFFFFF] break-words leading-relaxed">
                       {contactInfo.address}
@@ -387,7 +387,7 @@ export function ContactPage() {
                   id="contact-form-heading"
                   className="font-sans text-xl sm:text-2xl font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]"
                 >
-                  Kirim Informasi atau Pesan Redaksi
+                  Kirim Informasi atau Pesan Jurnalis
                 </h2>
                 {!isRestMode && (
                   <span className="inline-block px-3 py-1 bg-[#F4F4F6] dark:bg-[#0A0A0C] border border-[#E6E6EA] dark:border-[#27272E] text-[11px] font-bold uppercase tracking-wider text-[#5C5C66] dark:text-[#EEFF73] rounded-full">
@@ -397,7 +397,7 @@ export function ContactPage() {
               </div>
               <p className="text-sm text-[#5C5C66] dark:text-[#A1A1AA]">
                 {isRestMode
-                  ? 'Pesan yang Anda kirimkan akan masuk langsung ke kotak masuk redaksi THE LENSA SMADA untuk ditindaklanjuti.'
+                  ? 'Pesan yang Anda kirimkan akan masuk langsung ke kotak masuk jurnalis THE LENSA SMADA untuk ditindaklanjuti.'
                   : 'Isian formulir divalidasi secara lokal untuk mode demo tanpa mengirim data ke server.'}
               </p>
             </div>

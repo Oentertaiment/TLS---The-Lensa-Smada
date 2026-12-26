@@ -74,7 +74,7 @@ export async function simulateDemoLogin(
       'Simulasi masuk berhasil (Mode Demo Frontend — siap terhubung ke API autentikasi di masa mendatang).',
     user: {
       displayName: username.trim(),
-      roleLabel: 'Anggota Redaksi (Demo)',
+      roleLabel: 'Anggota Jurnalis (Demo)',
     },
   };
 }

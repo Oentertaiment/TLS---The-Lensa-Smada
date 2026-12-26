@@ -113,10 +113,10 @@ export const ABOUT_CONTENT: AboutContent = {
 };
 
 export const EDITORIAL_GUIDELINES: EditorialGuidelinesContent = {
-  title: 'Pedoman Redaksi',
+  title: 'Pedoman Jurnalis',
   subtitle: 'Kode Etik Jurnalistik Sekolah & Standar Publikasi',
   intro:
-    'Pedoman Redaksi THE LENSA SMADA menjadi acuan bagi seluruh reporter, editor, fotografer, videografer, desainer, dan kontributor siswa dalam memproduksi karya jurnalistik yang bertanggung jawab.',
+    'Pedoman Jurnalis THE LENSA SMADA menjadi acuan bagi seluruh reporter, editor, fotografer, videografer, desainer, dan kontributor siswa dalam memproduksi karya jurnalistik yang bertanggung jawab.',
   sections: [
     {
       id: 'verifikasi-fakta',
@@ -132,7 +132,7 @@ export const EDITORIAL_GUIDELINES: EditorialGuidelinesContent = {
       title: '2. Keberimbangan Berita dan Hak Jawab',
       points: [
         'Berita yang menyangkut kebijakan atau kepentingan bersama wajib memuat konfirmasi lebih dari satu pihak.',
-        'Warga sekolah yang merasa dirugikan atau menemukan kekeliruan faktual berhak mengajukan hak jawab maupun permohonan ralat melalui kanal kontak redaksi.',
+        'Warga sekolah yang merasa dirugikan atau menemukan kekeliruan faktual berhak mengajukan hak jawab maupun permohonan ralat melalui kanal kontak jurnalis.',
         'Koreksi terhadap kekeliruan informasi dicantumkan secara terbuka pada bagian akhir artikel terkait.',
       ],
     },
@@ -142,14 +142,14 @@ export const EDITORIAL_GUIDELINES: EditorialGuidelinesContent = {
       points: [
         'Pengambilan foto maupun video di lingkungan sekolah dilakukan dengan izin kegiatan serta menghormati privasi subjek.',
         'Setiap foto, poster video, dan infografis wajib mencantumkan takarir yang informatif serta kredit pembuat karya.',
-        'Redaksi dilarang memanipulasi gambar berita yang dapat menyesatkan konteks peristiwa.',
+        'Jurnalis dilarang memanipulasi gambar berita yang dapat menyesatkan konteks peristiwa.',
       ],
     },
     {
       id: 'anti-plagiarisme',
       title: '4. Orisinalitas Naskah dan Anti-Plagiarisme',
       points: [
-        'Seluruh artikel, esai, dan karya multimedia merupakan hasil liputan atau olah kreatif asli tim redaksi dan kontributor siswa.',
+        'Seluruh artikel, esai, dan karya multimedia merupakan hasil liputan atau olah kreatif asli tim jurnalis dan kontributor siswa.',
         'Pengutipan rujukan data atau pernyataan pihak lain wajib menyebutkan sumber secara jelas.',
       ],
     },
@@ -177,13 +177,13 @@ export const PRIVACY_POLICY: PrivacyPolicyContent = {
     },
     {
       id: 'simulasi-formulir',
-      title: '3. Simulasi Formulir Kontak dan Login Redaksi',
-      body: 'Formulir kontak serta halaman Login anggota redaksi berfungsi sebagai simulasi antarmuka (mode demo) untuk kesiapan integrasi API di masa mendatang. Masukan pada formulir tersebut tidak disimpan ke server ataupun ke localStorage.',
+      title: '3. Simulasi Formulir Kontak dan Login Jurnalis',
+      body: 'Formulir kontak serta halaman Login anggota jurnalis berfungsi sebagai simulasi antarmuka (mode demo) untuk kesiapan integrasi API di masa mendatang. Masukan pada formulir tersebut tidak disimpan ke server ataupun ke localStorage.',
     },
     {
       id: 'perlindungan-narasumber',
       title: '4. Perlindungan Identitas dalam Materi Sampel',
-      body: 'Seluruh artikel, profil tim redaksi, dan dokumentasi multimedia pada edisi ini menggunakan nama serta peristiwa fiktif sebagai materi sampel agar tidak mengungkap data pribadi siswa atau pihak nyata.',
+      body: 'Seluruh artikel, profil tim jurnalis, dan dokumentasi multimedia pada edisi ini menggunakan nama serta peristiwa fiktif sebagai materi sampel agar tidak mengungkap data pribadi siswa atau pihak nyata.',
     },
   ],
   storageKeys: [
@@ -208,12 +208,12 @@ export const CONTACT_INFO: ContactInfo = {
   operationalHours: 'Senin – Jumat, pukul 14.30 – 17.00 WITA (Jam Ekstrakurikuler)',
   channels: [
     {
-      label: 'Surel Redaksi',
+      label: 'Surel Jurnalis',
       value: 'redaksi@thelensa-smada.sch.id',
       note: 'Untuk pengiriman rilis kegiatan, naskah opini siswa, dan hak jawab.',
     },
     {
-      label: 'Sekretariat Redaksi',
+      label: 'Sekretariat Jurnalis',
       value:
         'SMA Negeri 2 Baubau — Jl. Betoambari No. 67, Kel. Tanganapada, Kec. Murhum, Kota Baubau, Sulawesi Tenggara 93725',
       note: 'Koordinasi tatap muka dan penyerahan kliping cetak.',

@@ -114,8 +114,8 @@ export function LoginPage() {
   useDocumentMeta({
     title: 'Login — THE LENSA SMADA (TLS)',
     description: isRestMode
-      ? 'Halaman masuk akun internal redaksi THE LENSA SMADA (TLS).'
-      : 'Halaman masuk redaksi THE LENSA SMADA (Simulasi Demo Frontend).',
+      ? 'Halaman masuk akun internal jurnalis THE LENSA SMADA (TLS).'
+      : 'Halaman masuk jurnalis THE LENSA SMADA (Simulasi Demo Frontend).',
     canonicalPath: ROUTES.LOGIN,
   });
 
@@ -203,9 +203,9 @@ export function LoginPage() {
           tone: 'success',
           title:
             result.mode === 'rest'
-              ? 'Login Redaksi Berhasil'
+              ? 'Login Jurnalis Berhasil'
               : 'Simulasi Login Berhasil',
-          description: `Masuk sebagai ${result.user?.displayName ?? 'Anggota Redaksi'} (${result.user?.editorialRole ?? 'Redaksi'}).`,
+          description: `Masuk sebagai ${result.user?.displayName ?? 'Anggota Jurnalis'} (${result.user?.editorialRole ?? 'Jurnalis'}).`,
         });
         if (redirectFrom && redirectFrom.startsWith('/redaksi')) {
           navigate(redirectFrom, { replace: true });
@@ -240,8 +240,8 @@ export function LoginPage() {
       setStatusMessage(null);
       showToast({
         tone: 'info',
-        title: 'Sesi Redaksi Diakhiri',
-        description: 'Anda telah keluar dari akun redaksi THE LENSA SMADA.',
+        title: 'Sesi Jurnalis Diakhiri',
+        description: 'Anda telah keluar dari akun jurnalis THE LENSA SMADA.',
       });
       window.requestAnimationFrame(() => {
         usernameInputRef.current?.focus();
@@ -358,7 +358,7 @@ export function LoginPage() {
                     className="w-5 h-5 animate-spin text-[#5D2BFF]"
                     aria-hidden="true"
                   />
-                  <span>Memeriksa sesi redaksi...</span>
+                  <span>Memeriksa sesi jurnalis...</span>
                 </div>
               ) : isAuthenticated && user ? (
                 <div
@@ -636,7 +636,7 @@ export function LoginPage() {
             Official Student Journalism Media.
           </p>
           <p className="mt-1 text-white/75">
-            &copy; 2026 THE LENSA SMADA (TLS) — Portal Redaksi Sekolah
+            &copy; 2026 THE LENSA SMADA (TLS) — Portal Jurnalis Sekolah
           </p>
         </footer>
       </div>

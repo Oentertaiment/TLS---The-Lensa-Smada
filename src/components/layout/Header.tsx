@@ -291,10 +291,10 @@ export function Header() {
       className="tls-nav-header sticky top-0 z-40"
     >
       <PageContainer>
-        <div className="h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="h-16 flex items-center justify-between gap-2 sm:gap-3">
           <nav
             aria-label="Navigasi Utama"
-            className="hidden xl:flex items-center gap-0.5 min-w-0"
+            className="hidden xl:flex items-center gap-0.5 shrink-0"
           >
             {PRIMARY_NAV_ITEMS.slice(0, 4).map((item) => {
               const isHomeActive =
@@ -308,7 +308,7 @@ export function Header() {
                   className={({ isActive }) => {
                     const active = isActive || isHomeActive;
                     return cn(
-                      'tls-nav-link tls-pressable px-2 py-2 text-[11px] font-bold uppercase tracking-[0.08em] whitespace-nowrap transition-colors',
+                      'tls-nav-link tls-pressable px-1.5 2xl:px-2 py-2 text-[11px] font-bold uppercase tracking-[0.06em] 2xl:tracking-[0.08em] whitespace-nowrap transition-colors',
                       active
                         ? 'text-[#EEFF73]'
                         : 'text-white/80 hover:text-[#EEFF73]',
@@ -336,7 +336,7 @@ export function Header() {
           </Link>
 
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            <div className="hidden xl:flex items-center gap-0.5 mr-1">
+            <div className="hidden xl:flex items-center gap-0.5 mr-0.5 2xl:mr-1">
               {PRIMARY_NAV_ITEMS.slice(4).map((item) => {
                 const isArchiveActive =
                   item.path === ROUTES.ARSIP &&
@@ -347,9 +347,9 @@ export function Header() {
                     to={item.path}
                     end={item.exact}
                     className={({ isActive }) => {
-                      const active = isActive || isArchiveActive;
+                      const active = isArchiveActive || isActive;
                       return cn(
-                        'tls-nav-link tls-pressable px-2 py-2 text-[11px] font-bold uppercase tracking-[0.08em] whitespace-nowrap transition-colors',
+                        'tls-nav-link tls-pressable px-1.5 2xl:px-2 py-2 text-[11px] font-bold uppercase tracking-[0.06em] 2xl:tracking-[0.08em] whitespace-nowrap transition-colors',
                         active
                           ? 'text-[#EEFF73]'
                           : 'text-white/80 hover:text-[#EEFF73]',
@@ -405,12 +405,15 @@ export function Header() {
                 </RimGlowLink>
                 <Link
                   to={ROUTES.LOGIN}
+                  aria-label={`${user.displayName} — ${user.editorialRole}`}
                   data-tooltip={`${user.displayName} — ${user.editorialRole}`}
                   data-tooltip-placement="bottom"
-                  className="tls-pressable cursor-pointer hidden md:inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-bold rounded-full border border-white/25 text-white/90 hover:border-[#EEFF73] hover:text-[#EEFF73] whitespace-nowrap max-w-[140px]"
+                  className="tls-pressable cursor-pointer hidden md:inline-flex items-center justify-center gap-1.5 px-2.5 2xl:px-3 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-bold rounded-full border border-white/25 text-white/90 hover:border-[#EEFF73] hover:text-[#EEFF73] whitespace-nowrap max-w-[140px]"
                 >
                   <User className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{user.displayName}</span>
+                  <span className="truncate md:inline xl:hidden 2xl:inline">
+                    {user.displayName}
+                  </span>
                 </Link>
                 <button
                   type="button"
@@ -418,7 +421,7 @@ export function Header() {
                   aria-label="Keluar dari akun pengelola"
                   data-tooltip="Keluar dari akun"
                   data-tooltip-placement="bottom"
-                  className="tls-pressable cursor-pointer hidden sm:inline-flex items-center justify-center px-3 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-black uppercase tracking-[0.08em] rounded-full border border-white/30 text-white/90 hover:border-[#EEFF73] hover:text-[#EEFF73]"
+                  className="tls-pressable cursor-pointer hidden sm:inline-flex items-center justify-center px-2.5 py-2 min-h-[44px] lg:min-h-[36px] text-[11px] font-black uppercase tracking-[0.08em] rounded-full border border-white/30 text-white/90 hover:border-[#EEFF73] hover:text-[#EEFF73]"
                 >
                   <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>

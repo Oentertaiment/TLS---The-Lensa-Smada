@@ -189,7 +189,7 @@ export function PrivacyPolicyPage() {
             </ul>
 
             <p className="text-xs text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed pt-2 border-t border-[#E6E6EA] dark:border-[#27272E]">
-              Sesi login redaksi dikelola aman melalui cookie{' '}
+              Sesi login jurnalis dikelola aman melalui cookie{' '}
               <code className="font-mono">HttpOnly</code> tanpa menyimpan token
               autentikasi di <code className="font-mono">localStorage</code>.
             </p>
@@ -200,7 +200,7 @@ export function PrivacyPolicyPage() {
               Pertanyaan Terkait Privasi &amp; Etika
             </h3>
             <p className="text-xs sm:text-sm text-[#5C5C66] dark:text-[#A1A1AA]">
-              Lihat standar publikasi kami atau hubungi tim redaksi untuk
+              Lihat standar publikasi kami atau hubungi tim jurnalis untuk
               klarifikasi lebih lanjut.
             </p>
             <div className="flex flex-wrap gap-2">
@@ -208,13 +208,13 @@ export function PrivacyPolicyPage() {
                 to={ROUTES.PEDOMAN_REDAKSI}
                 className="tls-btn-primary tls-pressable cursor-pointer inline-flex items-center px-4 py-2 min-h-[44px] text-xs font-extrabold uppercase tracking-wider rounded-full"
               >
-                Pedoman Redaksi
+                Pedoman Jurnalis
               </Link>
               <Link
                 to={ROUTES.KONTAK}
                 className="tls-btn-outline tls-pressable cursor-pointer inline-flex items-center px-4 py-2 min-h-[44px] text-xs font-extrabold uppercase tracking-wider rounded-full"
               >
-                Kontak Redaksi
+                Kontak Jurnalis
               </Link>
             </div>
           </div>
