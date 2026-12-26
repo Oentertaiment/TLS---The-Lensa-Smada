@@ -1107,38 +1107,40 @@ export const SEED_SITE_PAGES: SeedSitePage[] = [
     title: 'Kebijakan Privasi',
     contentJson: {
       title: 'Kebijakan Privasi',
-      subtitle: 'Tata Kelola Data & Penyimpanan Preferensi Pembaca',
-      updatedAt: '2026-12-15',
+      subtitle: 'Bagaimana Kami Menjaga Data & Kenyamananmu',
+      updatedAt: '2026-12-26',
       intro:
-        'THE LENSA SMADA (TLS) menghargai privasi setiap pembaca—siswa, guru, orang tua, alumni, dan publik.',
+        'THE LENSA SMADA (TLS) menghargai privasi setiap pembaca—siswa, guru, orang tua, alumni, dan masyarakat umum.',
       sections: [
         {
           id: 'pengelolaan-kontak',
-          title: '1. Pengelolaan Pesan Formulir Kontak',
-          body: 'Data nama, alamat surel, topik, subjek, dan isi pesan yang dikirimkan melalui formulir kontak hanya digunakan jurnalis untuk menindaklanjuti masukan, ralat, atau permintaan liputan.',
+          title: '1. Pesan dari Formulir Kontak',
+          body: 'Nama, email, dan isi pesan yang kamu kirim lewat formulir kontak hanya dipakai oleh tim jurnalis untuk membalas masukan, koreksi berita, atau permintaan liputan.',
         },
         {
           id: 'preferensi-lokal',
-          title: '2. Penggunaan localStorage Terbatas',
-          body: 'Penyimpanan peramban lokal (localStorage) dipakai untuk menyimpan preferensi tampilan tema (terang/gelap) dan daftar artikel yang Anda tandai (bookmark).',
+          title: '2. Menyimpan Pilihan Pribadi di Perangkatmu',
+          body: 'Website ini hanya menyimpan pilihan tampilan (terang atau gelap) dan daftar berita yang kamu simpan supaya tetap rapi saat kamu membukanya lagi.',
         },
         {
           id: 'perlindungan-media',
-          title: '3. Penghapusan Metadata EXIF/GPS pada Foto',
-          body: 'Setiap foto yang diunggah jurnalis ke server diproses otomatis untuk menghapus metadata EXIF dan koordinat lokasi GPS demi melindungi privasi siswa.',
+          title: '3. Keamanan Lokasi pada Foto',
+          body: 'Sebelum ditayangkan, data lokasi yang menempel pada foto dihapus secara otomatis agar tempat dan privasi siswa tetap aman.',
         },
       ],
       storageKeys: [
         {
           key: 'tls_theme',
-          purpose: 'Menyimpan pilihan mode tampilan antarmuka (light atau dark).',
+          purpose:
+            'Mengingat apakah kamu lebih suka tampilan layar terang atau gelap saat membuka website ini lagi.',
         },
         {
           key: 'tls_bookmarks',
-          purpose: 'Menyimpan daftar ID artikel yang ditandai pembaca pada perangkat ini.',
+          purpose:
+            'Menyimpan daftar berita yang kamu tandai agar bisa dibaca kembali kapan saja.',
         },
       ],
-      demoNotice: 'Kebijakan privasi resmi portal THE LENSA SMADA (TLS).',
+      demoNotice: 'Kebijakan privasi resmi website THE LENSA SMADA (TLS).',
     },
   },
   {

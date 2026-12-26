@@ -160,45 +160,46 @@ export const EDITORIAL_GUIDELINES: EditorialGuidelinesContent = {
 
 export const PRIVACY_POLICY: PrivacyPolicyContent = {
   title: 'Kebijakan Privasi',
-  subtitle: 'Tata Kelola Data & Penyimpanan Preferensi Lokal',
+  subtitle: 'Bagaimana Kami Menjaga Data & Kenyamananmu',
   updatedAt: '2026-11-26',
   intro:
-    'THE LENSA SMADA (TLS) menghargai privasi setiap pembaca—siswa, guru, orang tua, alumni, dan publik. Pada tahap demonstrasi frontend ini, portal beroperasi sepenuhnya di peramban tanpa pelacakan pihak ketiga dan tanpa pengiriman data ke server eksternal.',
+    'THE LENSA SMADA (TLS) menghargai privasi setiap pembaca—siswa, guru, orang tua, alumni, dan masyarakat umum. Berikut penjelasan sederhana tentang data yang kami gunakan di website ini.',
   sections: [
     {
       id: 'tanpa-pelacakan',
-      title: '1. Tanpa Server Backend dan Tanpa Pelacakan Pihak Ketiga',
-      body: 'Situs ini tidak menggunakan basis data jarak jauh, tidak menanamkan skrip analitik iklan, dan tidak mengirimkan aktivitas membaca Anda ke layanan eksternal mana pun.',
+      title: '1. Tidak Melacak Aktivitas Membaca',
+      body: 'Website ini tidak menampilkan iklan pelacak dan tidak membagikan kebiasaan membaca kamu kepada pihak lain.',
     },
     {
       id: 'preferensi-lokal',
-      title: '2. Penggunaan localStorage Terbatas',
-      body: 'Penyimpanan peramban lokal (localStorage) hanya dipakai untuk menyimpan preferensi tampilan tema (terang/gelap) dan daftar artikel yang Anda tandai (bookmark) agar tetap tersedia saat halaman dimuat ulang.',
+      title: '2. Menyimpan Pilihan Pribadi di Perangkatmu',
+      body: 'Kami hanya menyimpan pilihan tampilan (terang atau gelap) dan daftar berita yang kamu simpan supaya tidak hilang saat halaman dibuka ulang.',
     },
     {
       id: 'simulasi-formulir',
-      title: '3. Simulasi Formulir Kontak dan Login Jurnalis',
-      body: 'Formulir kontak serta halaman Login anggota jurnalis berfungsi sebagai simulasi antarmuka (mode demo) untuk kesiapan integrasi API di masa mendatang. Masukan pada formulir tersebut tidak disimpan ke server ataupun ke localStorage.',
+      title: '3. Formulir Kontak & Login Jurnalis',
+      body: 'Pada mode demo, formulir kontak dan halaman login jurnalis hanya digunakan sebagai contoh tampilan dan tidak mengirim data ke mana pun.',
     },
     {
       id: 'perlindungan-narasumber',
-      title: '4. Perlindungan Identitas dalam Materi Sampel',
-      body: 'Seluruh artikel, profil tim jurnalis, dan dokumentasi multimedia pada edisi ini menggunakan nama serta peristiwa fiktif sebagai materi sampel agar tidak mengungkap data pribadi siswa atau pihak nyata.',
+      title: '4. Perlindungan Identitas Siswa',
+      body: 'Untuk contoh berita, profil tim, dan galeri foto pada edisi demo, kami menggunakan nama dan cerita contoh agar privasi siswa tetap terjaga.',
     },
   ],
   storageKeys: [
     {
       key: 'tls_theme',
-      purpose: 'Menyimpan pilihan mode tampilan antarmuka (light atau dark).',
+      purpose:
+        'Mengingat apakah kamu lebih suka tampilan layar terang atau gelap saat membuka website ini lagi.',
     },
     {
       key: 'tls_bookmarks',
       purpose:
-        'Menyimpan daftar ID artikel yang ditandai pembaca pada perangkat ini.',
+        'Menyimpan daftar berita yang kamu tandai agar bisa dibaca kembali kapan saja.',
     },
   ],
   demoNotice:
-    'Kebijakan ini berlaku untuk versi demonstrasi frontend THE LENSA SMADA dengan penyimpanan lokal terbatas pada tls_theme dan tls_bookmarks.',
+    'Kebijakan ini berlaku untuk tampilan contoh website THE LENSA SMADA.',
 };
 
 export const CONTACT_INFO: ContactInfo = {

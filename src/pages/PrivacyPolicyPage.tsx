@@ -36,7 +36,7 @@ export function PrivacyPolicyPage() {
     title: 'Kebijakan Privasi — THE LENSA SMADA (TLS)',
     description:
       policy?.intro ??
-      'Tata kelola data dan penyimpanan preferensi pembaca portal THE LENSA SMADA.',
+      'Penjelasan singkat dan sederhana tentang bagaimana kami menjaga data serta kenyamanan pembaca THE LENSA SMADA.',
     canonicalPath: ROUTES.KEBIJAKAN_PRIVASI,
   });
 
@@ -149,49 +149,60 @@ export function PrivacyPolicyPage() {
             <div className="flex items-center gap-2 text-[#5D2BFF] dark:text-[#EEFF73]">
               <Database className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="text-xs font-extrabold uppercase tracking-[0.12em]">
-                Transparansi Penyimpanan Lokal
+                Data yang Tersimpan di Perangkatmu
               </span>
             </div>
             <h2
               id="privacy-storage-heading"
               className="font-sans text-xl font-black uppercase text-[#0A0A0C] dark:text-[#FFFFFF]"
             >
-              Kunci localStorage yang Digunakan
+              Kami Hanya Menyimpan Dua Hal Sederhana
             </h2>
             <p className="text-sm text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed">
-              Portal membatasi penggunaan{' '}
-              <code className="font-mono text-xs px-1.5 py-0.5 bg-[#FFFFFF] dark:bg-[#0A0A0C] border border-[#E6E6EA] dark:border-[#27272E] text-[#0A0A0C] dark:text-[#FFFFFF] rounded">
-                localStorage
-              </code>{' '}
-              hanya pada dua kunci preferensi pembaca berikut:
+              Supaya pengalaman membaca lebih nyaman, website ini hanya
+              menyimpan dua pengaturan berikut di perangkat yang kamu pakai:
             </p>
 
             <ul className="space-y-3">
-              {policy.storageKeys.map((item) => (
-                <li
-                  key={item.key}
-                  className="tls-card p-4 space-y-1.5 rounded-xl"
-                >
-                  <div className="flex items-center gap-2">
-                    <Lock
-                      className="w-3.5 h-3.5 shrink-0 text-[#5D2BFF] dark:text-[#EEFF73]"
-                      aria-hidden="true"
-                    />
-                    <code className="font-mono text-xs sm:text-sm font-bold text-[#5D2BFF] dark:text-[#EEFF73] break-all">
-                      {item.key}
-                    </code>
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed">
-                    {item.purpose}
-                  </p>
-                </li>
-              ))}
+              {policy.storageKeys.map((item) => {
+                const isTheme = item.key === 'tls_theme';
+                const isBookmarks = item.key === 'tls_bookmarks';
+                const friendlyTitle = isTheme
+                  ? 'Pilihan Tampilan (Terang / Gelap)'
+                  : isBookmarks
+                    ? 'Artikel yang Kamu Simpan'
+                    : item.key;
+                const friendlyDesc = isTheme
+                  ? 'Mengingat apakah kamu lebih suka tampilan layar terang atau gelap saat membuka website ini lagi.'
+                  : isBookmarks
+                    ? 'Menyimpan daftar berita yang kamu tandai agar bisa dibaca kembali kapan saja.'
+                    : item.purpose;
+
+                return (
+                  <li
+                    key={item.key}
+                    className="tls-card p-4 space-y-1.5 rounded-xl"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Lock
+                        className="w-3.5 h-3.5 shrink-0 text-[#5D2BFF] dark:text-[#EEFF73]"
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm font-bold text-[#5D2BFF] dark:text-[#EEFF73]">
+                        {friendlyTitle}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed">
+                      {friendlyDesc}
+                    </p>
+                  </li>
+                );
+              })}
             </ul>
 
             <p className="text-xs text-[#5C5C66] dark:text-[#A1A1AA] leading-relaxed pt-2 border-t border-[#E6E6EA] dark:border-[#27272E]">
-              Sesi login jurnalis dikelola aman melalui cookie{' '}
-              <code className="font-mono">HttpOnly</code> tanpa menyimpan token
-              autentikasi di <code className="font-mono">localStorage</code>.
+              Data akun jurnalis yang sedang login dijaga dengan aman dan tidak
+              disimpan sembarangan di browser.
             </p>
           </section>
 
