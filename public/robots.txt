@@ -4,4 +4,4 @@ Disallow: /redaksi
 Disallow: /redaksi/
 Disallow: /login
 
-Sitemap: https://tls-the-lensa-smada.vercel.app/sitemap.xml
+Sitemap: https://tlsmada.vercel.app/sitemap.xml

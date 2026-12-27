@@ -164,7 +164,7 @@ async function handleArticleOgHtml(req, res, rawSlug) {
     const env = getEnv();
     const prisma = getPrismaClient(env.DATABASE_URL);
     const siteOrigin = (
-      env.SITE_PUBLIC_URL || 'https://tls-the-lensa-smada.vercel.app'
+      env.SITE_PUBLIC_URL || 'https://tlsmada.vercel.app'
     ).replace(/\/+$/, '');
     const normalizedSlug = decodeURIComponent(rawSlug).trim().toLowerCase();
 
