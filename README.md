@@ -1,92 +1,148 @@
-# THE LENSA SMADA (TLS)
+<div align="center">
 
-**Stories • Facts • Perspectives** — *Official Student Journalism Media.*
+# 📰 THE LENSA SMADA (TLS)
 
-Portal berita dan jurnalisme sekolah yang dikelola ekstrakurikuler jurnalistik. Repositori ini berisi **frontend** (tahap 1). Belum ada backend, database, API, atau layanan autentikasi eksternal. Seluruh artikel, foto, tim, dan akun adalah **konten sampel/demo**.
+**Stories • Facts • Perspectives**  
+*Portal berita dan jurnalisme sekolah resmi Ekskul Jurnalistik **SMA Negeri 2 Baubau***
 
-## Teknologi
+<br />
 
-React 19 · TypeScript · Vite 8 · Tailwind CSS v4 · React Router · Lucide React · Playwright (E2E)
+[![Live Website](https://img.shields.io/badge/LIVE_DEMO-tlsmada.vercel.app-EAB308?style=for-the-badge&logo=vercel&logoColor=111111)](https://tlsmada.vercel.app)
+[![CI Status](https://github.com/Oentertaiment/TLS---The-Lensa-Smada/actions/workflows/ci.yml/badge.svg)](https://github.com/Oentertaiment/TLS---The-Lensa-Smada/actions/workflows/ci.yml)
 
-## Struktur Folder
+<br />
 
+![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite_8-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Fastify](https://img.shields.io/badge/Fastify_5-000000?style=flat-square&logo=fastify&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma_6-2D3748?style=flat-square&logo=prisma&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL_(Supabase)-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)
+
+<br />
+
+<img src="docs/assets/preview-home.jpg" alt="THE LENSA SMADA Homepage Preview" width="100%" />
+
+</div>
+
+---
+
+## Tentang Proyek
+
+**THE LENSA SMADA (TLS)** adalah platform portal berita full-stack yang dirancang dan dikelola oleh ekstrakurikuler jurnalistik **SMA Negeri 2 Baubau**. Dibangun untuk pengalaman membaca modern di desktop maupun mobile, lengkap dengan sistem manajemen konten (CMS) jurnalis, unggah media otomatis, analitik pembaca, dan SEO dinamis.
+
+- 🌐 **Production:** [https://tlsmada.vercel.app](https://tlsmada.vercel.app)
+- 📚 **API Docs (lokal):** `http://localhost:4000/docs` (OpenAPI / Swagger UI)
+
+---
+
+## Fitur Utama
+
+### Portal Pembaca
+- **Explore SMADA Hero & Card Deck** — tampilan headline utama interaktif dengan animasi modern dan navigasi cepat.
+- **Kategori & Kurasi Lengkap** — *Berita*, *Kegiatan Sekolah*, *Prestasi*, *Cerita Siswa*, *Opini*, *Multimedia*, serta halaman *Penulis* dan *Topik/Tag*.
+- **Pencarian Global & Arsip Digital** — filter artikel berdasarkan kata kunci, kategori, tahun/bulan, dan pengurutan (*terbaru* / *terpopuler*).
+- **Pengalaman Membaca Nyaman** — dark/light mode, pengatur ukuran font, progress baca, artikel tersimpan (bookmark), tombol bagikan, dan tampilan lightbox.
+- **Interaksi Pembaca** — reaksi artikel, komentar, dan penghitung views otomatis dengan deduplikasi.
+
+### Backend, CMS Jurnalis & SEO
+- **Dashboard CMS Berbasis Role (RBAC)** — autentikasi aman untuk pengelolaan artikel, kategori, multimedia, tim jurnalis, halaman statis, dan pengguna.
+- **Pipeline Media Pintar** — validasi *magic bytes* gambar, penghapusan metadata EXIF, konversi otomatis ke **WebP**, thumbnail `640px`, dan gambar OG `1200×630` menggunakan `sharp` + S3 object storage.
+- **SEO & Syndication Otomatis** — endpoint dinamis `/sitemap.xml`, `/rss.xml`, `/og/:slug`, serta injeksi meta Open Graph untuk rute `/artikel/:slug`.
+- **Keamanan & Keandalan** — Helmet, CORS ketat, rate limiting, validasi schema dengan Zod, dan koneksi PostgreSQL ramah serverless (transaction pooler).
+
+---
+
+## Tech Stack
+
+| Layer | Teknologi |
+| :--- | :--- |
+| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router 7, Lucide React |
+| **Typography** | Plus Jakarta Sans (Variable) & Source Serif 4 (Variable) |
+| **Backend API** | Fastify 5, TypeScript, Zod, OpenAPI/Swagger, bcryptjs |
+| **Database & ORM** | PostgreSQL (Supabase Pooler), Prisma 6 |
+| **Media & Storage** | S3-compatible Storage (`@aws-sdk/client-s3`), Sharp |
+| **Testing & CI** | Vitest (unit & integration), Playwright Core (E2E), GitHub Actions |
+| **Deployment** | Vercel (Static Frontend + Serverless API `api/index.mjs`) |
+
+---
+
+## Struktur Proyek
+
+```text
+.
+├── api/                  # Vercel Serverless entrypoint (api/index.mjs)
+├── backend/              # REST API Fastify, Prisma schema, seed & Vitest tests
+│   ├── prisma/           # Schema PostgreSQL, migrasi & seed script
+│   ├── src/modules/      # archive, articles, auth, contact, engagement, health,
+│   │                     # media, multimedia, pages, seo, team, users
+│   └── tests/            # Unit & integration contract tests
+├── docs/                 # Dokumentasi & aset preview README
+├── e2e/                  # Suite pengujian End-to-End (Playwright)
+├── public/               # Aset statis publik
+├── src/                  # Frontend React + TypeScript + Tailwind CSS v4
+│   ├── components/       # Komponen UI reusable & section halaman utama
+│   ├── hooks/            # Custom hooks (theme, bookmarks, font scale, dll.)
+│   ├── pages/            # 16+ halaman publik & panel CMS Jurnalis
+│   ├── services/         # Integrasi REST API (apiClient & services)
+│   ├── types/            # Definisi tipe TypeScript
+│   └── utils/            # Utilitas format, search, share, storage
+├── .github/workflows/    # CI: Frontend Typecheck/Build + Backend Prisma/Test
+└── vercel.json           # Konfigurasi routing, redirect, rewrite & headers Vercel
 ```
-src/
-  assets/       Gambar SVG lokal (artikel, multimedia, tim)
-  components/   Komponen reusable (articles, brand, common, home, layout, multimedia)
-  data/         Data dummy terstruktur (artikel, kategori, multimedia, tim, navigasi)
-  hooks/        useTheme, useBookmarks, useFontScale, useReadingProgress, dll.
-  pages/        16 halaman + 404
-  services/     Data layer siap-API (apiClient, article/archive/multimedia/editorial/auth)
-  types/        Tipe TypeScript
-  utils/        Util tanggal, search, share, storage, dll.
-e2e/            Suite E2E Playwright (219 test, Tier 1–5)
-```
 
-## Halaman
+---
 
-| Halaman | Rute |
-| --- | --- |
-| Homepage | `/` (alias `/homepage`) |
-| Berita | `/berita` |
-| Kegiatan Sekolah | `/kegiatan-sekolah` |
-| Prestasi | `/prestasi` |
-| Cerita Siswa | `/cerita-siswa` |
-| Opini | `/opini` |
-| Multimedia | `/multimedia` |
-| Detail Artikel | `/artikel/:slug` (alias `/artikel`) |
-| Search Results | `/search` (alias `/cari`) |
-| Arsip Digital | `/arsip` (alias `/arsip-digital`) |
-| Tentang Kami | `/tentang-kami` |
-| Tim Redaksi | `/tim-redaksi` |
-| Kontak | `/kontak` |
-| Kebijakan Privasi | `/kebijakan-privasi` |
-| Pedoman Redaksi | `/pedoman-redaksi` |
-| Login | `/login` |
+## Menjalankan Secara Lokal
 
-Rute lain menampilkan halaman 404.
-
-## Palet Warna
-
-Primary Maroon `#641E2B` · Deep Maroon `#43131D` · Charcoal `#202124` · White `#FFFFFF` · Off White `#F7F7F5` · Muted Gold `#C5A15B` · Neutral Gray `#777777`
-
-## Fitur & Kebijakan Penyimpanan
-
-Pencarian global, filter & sorting kategori, pagination / Muat Lebih Banyak, dark/light mode, navigasi mobile, bookmark, share WhatsApp/Facebook, salin tautan, progress baca, ukuran font, lightbox, scroll-to-top, dan Error Boundary.
-
-`localStorage` hanya dipakai untuk preferensi frontend: `tls_theme` dan `tls_bookmarks`.
-
-### Simulasi Demo
-
-- **Login** hanya memiliki `Nama Pengguna` dan `Password`. Ini **simulasi** tanpa autentikasi nyata dan tanpa sesi tersimpan. Nama pengguna `gagal`, `invalid`, `error`, atau `tolak` memicu simulasi gagal. Validasi kredensial sesungguhnya harus dilakukan backend.
-- **Kontak** adalah formulir demo yang divalidasi lokal dan tidak mengirim data ke jaringan.
-
-## Menjalankan
+### 1. Frontend
 
 ```bash
 npm install
-npm run dev          # server pengembangan
-npm run typecheck    # pengecekan TypeScript
-npm run build        # build produksi (dist/)
-npm run preview      # pratinjau build
+npm run dev          # jalankan dev server (Vite)
+npm run typecheck    # cek tipe TypeScript
+npm run build        # build produksi ke dist/
 ```
 
-## Pengujian E2E
+### 2. Backend
 
 ```bash
-npm run test:e2e          # seluruh suite (219 test)
-npm run test:e2e:smoke    # smoke
-npm run test:e2e:tier1    # Tier 1
-npm run test:e2e:tier5    # Tier 5 (adversarial)
+cd backend
+npm install
+npm run prisma:generate
+npm run dev          # jalankan server Fastify (tsx watch)
 ```
 
-Membutuhkan Google Chrome terpasang. Suite memeriksa 16 rute, fitur interaktif, error konsol, gambar rusak, overflow responsif, dan aksesibilitas.
+### 3. Pengujian
 
-## Integrasi Backend/API Tahap Berikutnya
+```bash
+# Backend unit & integration tests
+npm --prefix backend test
 
-Seluruh akses data melewati `src/services/*`. Untuk menghubungkan backend:
+# Backend typecheck & build
+npm --prefix backend run typecheck
+npm --prefix backend run build
 
-1. Setel `VITE_API_BASE_URL` pada environment.
-2. Ubah `API_CLIENT_CONFIG.mode` di `src/services/apiClient.ts` dari `demo` ke `rest` dan implementasikan pemanggilan HTTP pada `resolveLocalRepository`.
-3. Ganti sumber data di `articleService`, `archiveService`, `multimediaService`, `editorialService`, dan `authService`.
-4. Pindahkan autentikasi ke backend (sesi/token aman), jangan memvalidasi kredensial di frontend.
+# End-to-End (Playwright, butuh Google Chrome terpasang)
+npm run test:e2e
+npm run test:e2e:smoke
+```
+
+---
+
+## Palet Identitas Visual
+
+| Dark Mode (Hero) | Primary Maroon | Muted Gold | Charcoal | Off White |
+| :---: | :---: | :---: | :---: | :---: |
+| ![#0A0A0A](https://img.shields.io/badge/-%230A0A0A-0A0A0A?style=flat-square) | ![#641E2B](https://img.shields.io/badge/-%23641E2B-641E2B?style=flat-square) | ![#C5A15B](https://img.shields.io/badge/-%23C5A15B-C5A15B?style=flat-square) | ![#202124](https://img.shields.io/badge/-%23202124-202124?style=flat-square) | ![#F7F7F5](https://img.shields.io/badge/-%23F7F7F5-F7F7F5?style=flat-square) |
+
+---
+
+<div align="center">
+
+Dikembangkan dengan semangat literasi oleh **Ekskul Jurnalistik SMA Negeri 2 Baubau**  
+[Kunjungi THE LENSA SMADA →](https://tlsmada.vercel.app)
+
+</div>
