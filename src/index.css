@@ -1496,6 +1496,67 @@
   animation: tls-heart-pop 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* CMS Mobile Drawer (GPU-composited slide-down overlay with staggered items) */
+.tls-cms-drawer-backdrop {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 200ms cubic-bezier(0.4, 0, 1, 1),
+    visibility 0ms linear 200ms;
+}
+
+.tls-cms-drawer-backdrop[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0ms linear 0ms;
+}
+
+.tls-cms-drawer-panel {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, -18px, 0) scale(0.985);
+  transform-origin: top center;
+  will-change: transform, opacity;
+  transition:
+    transform 210ms cubic-bezier(0.4, 0, 1, 1),
+    opacity 180ms cubic-bezier(0.4, 0, 1, 1),
+    visibility 0ms linear 210ms;
+}
+
+.tls-cms-drawer-panel[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0ms linear 0ms;
+}
+
+.tls-cms-drawer-item {
+  opacity: 0;
+  transform: translate3d(0, -8px, 0);
+  transition:
+    opacity 140ms cubic-bezier(0.4, 0, 1, 1),
+    transform 140ms cubic-bezier(0.4, 0, 1, 1);
+  transition-delay: 0ms;
+}
+
+.tls-cms-drawer-panel[data-open="true"] .tls-cms-drawer-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--cms-item-delay, 0ms);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tls-mood-thumb,
   .tls-skeleton-handoff-veil,
@@ -1504,9 +1565,17 @@
   .tls-heart-liquid,
   .tls-heart-wave,
   .tls-heart-wave-back,
-  .tls-heart-pop {
+  .tls-heart-pop,
+  .tls-cms-drawer-backdrop,
+  .tls-cms-drawer-panel,
+  .tls-cms-drawer-item {
     animation: none !important;
     transition: none !important;
+  }
+
+  .tls-cms-drawer-panel,
+  .tls-cms-drawer-item {
+    transform: none !important;
   }
 
   .tls-skeleton-handoff-veil {

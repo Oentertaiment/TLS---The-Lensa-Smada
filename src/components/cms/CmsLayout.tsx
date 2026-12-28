@@ -1,5 +1,11 @@
-import { useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   BookOpenText,
@@ -20,10 +26,21 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { ROUTES } from '../../data/navigation';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useTheme } from '../../hooks/useTheme';
 import type { AuthAccessLevel } from '../../types/editorial';
 import { cn } from '../../utils/cn';
+import {
+  computePointerVelocity,
+  projectMomentum,
+  rubberband,
+  type PointerSample,
+} from '../../utils/motion';
 import { TlsLogo } from '../brand/TlsLogo';
+import { IconSwap } from '../motion/IconSwap';
+
+const LG_BREAKPOINT_QUERY = '(min-width: 1024px)';
+const DRAG_HYSTERESIS_PX = 10;
 
 interface CmsNavItem {
   label: string;
@@ -104,13 +121,252 @@ function formatRoleBadge(role: string): string {
 export function CmsLayout() {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const prefersReducedMotion = useReducedMotion();
   const { showToast } = useToast();
+  const { pathname } = useLocation();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuBtnRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const drawerAnimRef = useRef<Animation | null>(null);
+  const dragStateRef = useRef<{
+    active: boolean;
+    committed: boolean;
+    pointerId: number;
+    startY: number;
+    currentDy: number;
+    drawerHeight: number;
+    startedOnHandle: boolean;
+    samples: PointerSample[];
+  } | null>(null);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setMobileMenuOpen(false);
+        window.requestAnimationFrame(() => {
+          mobileMenuBtnRef.current?.focus();
+        });
+      }
+    };
+
+    const mediaQuery =
+      typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+        ? window.matchMedia(LG_BREAKPOINT_QUERY)
+        : null;
+
+    const handleBreakpointChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    if (mediaQuery) {
+      if (mediaQuery.matches) {
+        setMobileMenuOpen(false);
+      }
+      if (typeof mediaQuery.addEventListener === 'function') {
+        mediaQuery.addEventListener('change', handleBreakpointChange);
+      } else {
+        mediaQuery.addListener(handleBreakpointChange);
+      }
+    }
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      if (mediaQuery) {
+        if (typeof mediaQuery.removeEventListener === 'function') {
+          mediaQuery.removeEventListener('change', handleBreakpointChange);
+        } else {
+          mediaQuery.removeListener(handleBreakpointChange);
+        }
+      }
+    };
+  }, [mobileMenuOpen]);
 
   const visibleNavItems = CMS_NAV_ITEMS.filter(
     (item) => user && item.allowedLevels.includes(user.accessLevel),
   );
+
+  const handleDrawerPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!mobileMenuOpen || event.button !== 0 || !drawerRef.current) {
+      return;
+    }
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('a, button, input, select, textarea, label')) {
+      return;
+    }
+
+    const drawer = drawerRef.current;
+    const startedOnHandle = Boolean(target?.closest('[data-drawer-handle="true"]'));
+
+    drawerAnimRef.current?.cancel();
+    drawerAnimRef.current = null;
+
+    dragStateRef.current = {
+      active: true,
+      committed: false,
+      pointerId: event.pointerId,
+      startY: event.clientY,
+      currentDy: 0,
+      drawerHeight: Math.max(180, drawer.offsetHeight),
+      startedOnHandle,
+      samples: [{ x: event.clientX, y: event.clientY, t: performance.now() }],
+    };
+
+    try {
+      drawer.setPointerCapture(event.pointerId);
+    } catch {
+      // Ignore synthetic events without active pointerId
+    }
+  };
+
+  const handleDrawerPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragStateRef.current;
+    const drawer = drawerRef.current;
+    if (!drag || !drag.active || !drawer || event.pointerId !== drag.pointerId) {
+      return;
+    }
+
+    const dy = event.clientY - drag.startY;
+    if (!drag.committed) {
+      if (Math.abs(dy) < DRAG_HYSTERESIS_PX) {
+        return;
+      }
+      // Allow normal inner scrolling when dragging on content (not handle) and not at scroll edge
+      if (!drag.startedOnHandle) {
+        const atBottom =
+          drawer.scrollTop + drawer.clientHeight >= drawer.scrollHeight - 2;
+        const atTop = drawer.scrollTop <= 2;
+        if ((dy < 0 && !atBottom) || (dy > 0 && !atTop)) {
+          dragStateRef.current = null;
+          return;
+        }
+      }
+      drag.committed = true;
+      drawer.style.transition = 'none';
+      if (backdropRef.current) {
+        backdropRef.current.style.transition = 'none';
+      }
+    }
+
+    const visualY = dy < 0 ? dy : rubberband(dy, 120, 0.45);
+    drag.currentDy = visualY;
+    drag.samples.push({ x: event.clientX, y: event.clientY, t: performance.now() });
+    if (drag.samples.length > 5) {
+      drag.samples.shift();
+    }
+
+    drawer.style.transform = `translate3d(0, ${visualY}px, 0)`;
+
+    if (backdropRef.current) {
+      const progress =
+        visualY < 0 ? Math.min(1, Math.abs(visualY) / drag.drawerHeight) : 0;
+      backdropRef.current.style.opacity = String(Math.max(0, 1 - progress * 0.9));
+    }
+  };
+
+  const finishDrawerDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragStateRef.current;
+    const drawer = drawerRef.current;
+    const backdrop = backdropRef.current;
+    if (!drag || !drag.active || event.pointerId !== drag.pointerId) {
+      return;
+    }
+    dragStateRef.current = null;
+
+    try {
+      if (drawer?.hasPointerCapture(event.pointerId)) {
+        drawer.releasePointerCapture(event.pointerId);
+      }
+    } catch {
+      // Ignore
+    }
+
+    if (!drawer || !drag.committed) {
+      return;
+    }
+
+    const { vy } = computePointerVelocity(drag.samples);
+    const projected = drag.currentDy + projectMomentum(vy, 0.998);
+    const shouldClose =
+      drag.currentDy < -64 ||
+      vy < -450 ||
+      (drag.currentDy < -20 && projected < -110);
+
+    if (shouldClose) {
+      drawer.style.transform = '';
+      drawer.style.transition = '';
+      if (backdrop) {
+        backdrop.style.opacity = '';
+        backdrop.style.transition = '';
+      }
+      setMobileMenuOpen(false);
+      window.requestAnimationFrame(() => {
+        mobileMenuBtnRef.current?.focus();
+      });
+      return;
+    }
+
+    if (prefersReducedMotion || typeof drawer.animate !== 'function') {
+      drawer.style.transform = '';
+      drawer.style.transition = '';
+      if (backdrop) {
+        backdrop.style.opacity = '';
+        backdrop.style.transition = '';
+      }
+      return;
+    }
+
+    const startY = drag.currentDy;
+    const startBackdropOpacity = backdrop?.style.opacity
+      ? Number(backdrop.style.opacity)
+      : 1;
+    drawer.style.transform = '';
+    drawer.style.transition = '';
+    if (backdrop) {
+      backdrop.style.opacity = '';
+      backdrop.style.transition = '';
+      backdrop.animate(
+        [{ opacity: startBackdropOpacity }, { opacity: 1 }],
+        {
+          duration: 240,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        },
+      );
+    }
+    const anim = drawer.animate(
+      [
+        { transform: `translate3d(0, ${startY}px, 0)` },
+        { transform: 'translate3d(0, 0, 0)' },
+      ],
+      {
+        duration: 260,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    );
+    drawerAnimRef.current = anim;
+    anim.onfinish = () => {
+      if (drawerAnimRef.current === anim) {
+        drawerAnimRef.current = null;
+      }
+    };
+  };
 
   const handleLogout = async () => {
     await logout();
@@ -122,19 +378,27 @@ export function CmsLayout() {
     navigate(ROUTES.LOGIN, { replace: true });
   };
 
-  const renderNavLinks = (onNavigate?: () => void) => (
+  const renderNavLinks = (options?: {
+    onNavigate?: () => void;
+    staggered?: boolean;
+  }) => (
     <nav aria-label="Navigasi Ruang Web" className="space-y-1">
-      {visibleNavItems.map((item) => {
+      {visibleNavItems.map((item, index) => {
         const Icon = item.icon;
+        const itemStyle = options?.staggered
+          ? ({ '--cms-item-delay': `${Math.min(index + 1, 10) * 26}ms` } as CSSProperties)
+          : undefined;
         return (
           <NavLink
             key={item.path}
             to={item.path}
             end={item.exact}
-            onClick={onNavigate}
+            onClick={options?.onNavigate}
+            style={itemStyle}
             className={({ isActive }) =>
               cn(
-                'flex items-center gap-2.5 px-3.5 py-2.5 min-h-[44px] rounded-xl text-xs font-extrabold uppercase tracking-wider transition-colors',
+                'tls-pressable flex items-center gap-2.5 px-3.5 py-2.5 min-h-[44px] rounded-xl text-xs font-extrabold uppercase tracking-wider transition-colors',
+                options?.staggered && 'tls-cms-drawer-item',
                 isActive
                   ? 'bg-[#0A0A0C] text-[#EEFF73] dark:bg-[#EEFF73] dark:text-[#0A0A0C]'
                   : 'text-[#5C5C66] dark:text-[#A1A1AA] hover:bg-[#F4F4F6] dark:hover:bg-[#1C1C22] hover:text-[#0A0A0C] dark:hover:text-[#FFFFFF]',
@@ -156,17 +420,20 @@ export function CmsLayout() {
         <div className="h-16 px-4 sm:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
+              ref={mobileMenuBtnRef}
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Tutup menu CMS' : 'Buka menu CMS'}
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden cursor-pointer inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/20 text-[#EEFF73] hover:bg-white/10"
+              aria-controls="cms-mobile-drawer"
+              className="tls-pressable lg:hidden cursor-pointer inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/20 text-[#EEFF73] hover:bg-white/10 hover:border-[#EEFF73]/60 transition-colors"
             >
-              {mobileMenuOpen ? (
-                <X className="w-5 h-5" aria-hidden="true" />
-              ) : (
-                <Menu className="w-5 h-5" aria-hidden="true" />
-              )}
+              <IconSwap
+                swapped={mobileMenuOpen}
+                primary={<Menu className="w-5 h-5" />}
+                secondary={<X className="w-5 h-5" />}
+                className="w-5 h-5"
+              />
             </button>
 
             <Link
@@ -216,11 +483,31 @@ export function CmsLayout() {
         </div>
       </header>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-[#E6E6EA] dark:border-[#27272E] bg-[#FFFFFF] dark:bg-[#141418] p-4 space-y-4">
+      {/* Mobile Overlay Drawer */}
+      <div
+        ref={backdropRef}
+        data-open={mobileMenuOpen ? 'true' : 'false'}
+        aria-hidden="true"
+        onClick={() => setMobileMenuOpen(false)}
+        className="tls-cms-drawer-backdrop lg:hidden fixed inset-0 top-16 z-30 bg-black/50 backdrop-blur-[3px]"
+      />
+      <div
+        ref={drawerRef}
+        id="cms-mobile-drawer"
+        data-open={mobileMenuOpen ? 'true' : 'false'}
+        aria-hidden={!mobileMenuOpen}
+        onPointerDown={handleDrawerPointerDown}
+        onPointerMove={handleDrawerPointerMove}
+        onPointerUp={finishDrawerDrag}
+        onPointerCancel={finishDrawerDrag}
+        className="tls-cms-drawer-panel lg:hidden fixed inset-x-0 top-16 z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-y-contain border-b border-[#E6E6EA] dark:border-[#27272E] bg-[#FFFFFF]/95 dark:bg-[#141418]/95 backdrop-blur-md shadow-2xl"
+      >
+        <div className="p-4 space-y-4">
           {user && (
-            <div className="p-3 rounded-xl bg-[#F4F4F6] dark:bg-[#0A0A0C] border border-[#E6E6EA] dark:border-[#27272E] text-xs space-y-0.5">
+            <div
+              style={{ '--cms-item-delay': '0ms' } as CSSProperties}
+              className="tls-cms-drawer-item p-3 rounded-xl bg-[#F4F4F6] dark:bg-[#0A0A0C] border border-[#E6E6EA] dark:border-[#27272E] text-xs space-y-0.5"
+            >
               <p className="font-black text-[#0A0A0C] dark:text-[#FFFFFF]">
                 {user.displayName}
               </p>
@@ -229,9 +516,20 @@ export function CmsLayout() {
               </p>
             </div>
           )}
-          {renderNavLinks(() => setMobileMenuOpen(false))}
+          {renderNavLinks({
+            onNavigate: () => setMobileMenuOpen(false),
+            staggered: true,
+          })}
+          <div
+            data-drawer-handle="true"
+            className="pt-2 pb-1 flex justify-center touch-none cursor-grab active:cursor-grabbing"
+            aria-hidden="true"
+          >
+            <span className="h-1.5 w-12 rounded-full bg-[#0A0A0C]/20 dark:bg-white/30" />
+          </div>
         </div>
-      )}
+        <div className="h-[2px] w-full tls-accent-rule" aria-hidden="true" />
+      </div>
 
       {/* Main Content Shell */}
       <div className="flex-1 flex min-w-0">
