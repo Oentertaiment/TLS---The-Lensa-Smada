@@ -72,7 +72,7 @@ describe('Public REST API Contract Tests (/api/v1)', () => {
     expect(body.data.schoolSpotlight).toHaveLength(4);
     expect(body.data.trendingNow).toHaveLength(5);
     expect(body.data.achievements.length).toBeGreaterThan(0);
-    expect(body.data.multimediaPreview).toHaveLength(4);
+    expect(body.data.multimediaPreview).toHaveLength(12);
     expect(body.data.archiveSummary.length).toBeGreaterThanOrEqual(3);
 
     // Conditional ETag check (304 Not Modified)
