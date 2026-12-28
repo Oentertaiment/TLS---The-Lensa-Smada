@@ -4,6 +4,19 @@
   "installCommand": "unset npm_config_cache_dir NPM_CONFIG_CACHE_DIR && npm install --include=dev && npm --prefix backend install --include=dev",
   "buildCommand": "unset npm_config_cache_dir NPM_CONFIG_CACHE_DIR && npm --prefix backend run prisma:generate && npm --prefix backend run build && npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "tls-the-lensa-smada.vercel.app"
+        }
+      ],
+      "destination": "https://tlsmada.vercel.app/:path*",
+      "statusCode": 308
+    }
+  ],
   "functions": {
     "api/index.mjs": {
       "maxDuration": 30,
