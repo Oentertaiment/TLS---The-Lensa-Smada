@@ -6,14 +6,25 @@
   "outputDirectory": "dist",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "tls-the-lensa-smada.vercel.app"
         }
       ],
-      "destination": "https://tlsmada.vercel.app/:path*",
+      "destination": "https://tlsmada.vercel.app/",
+      "statusCode": 308
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "tls-the-lensa-smada.vercel.app"
+        }
+      ],
+      "destination": "https://tlsmada.vercel.app/:path+",
       "statusCode": 308
     }
   ],
