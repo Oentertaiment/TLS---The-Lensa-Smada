@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react';
 import {
   Award,
   Lightbulb,
-  Loader2,
   MessageSquare,
   Send,
   Sparkles,
@@ -13,6 +12,8 @@ import { articleService } from '../../services/articleService';
 import type { ReactionKind } from '../../types/editorial';
 import { cn } from '../../utils/cn';
 import { formatIndonesianDate } from '../../utils/date';
+import { ButtonToProgress } from '../motion/ButtonToProgress';
+import { LiquidHeartButton } from '../motion/LiquidHeartButton';
 
 const REACTION_OPTIONS: ReadonlyArray<{
   kind: ReactionKind;
@@ -47,6 +48,7 @@ export function ArticleEngagementSection({
   const [body, setBody] = useState('');
   const [website, setWebsite] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitDone, setSubmitDone] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
   const handleToggleReaction = async (kind: ReactionKind) => {
@@ -106,6 +108,8 @@ export function ArticleEngagementSection({
       });
 
       setBody('');
+      setSubmitDone(true);
+      window.setTimeout(() => setSubmitDone(false), 1600);
       showToast({
         tone: 'success',
         title: 'Tanggapan Terkirim',
@@ -156,6 +160,18 @@ export function ArticleEngagementSection({
             const active = activeReactions.has(option.kind);
             const count = reactions[option.kind] ?? 0;
             const busy = pendingKind === option.kind;
+            if (option.kind === 'INSPIRATIF') {
+              return (
+                <LiquidHeartButton
+                  key={option.kind}
+                  liked={active}
+                  count={busy ? undefined : count}
+                  disabled={Boolean(pendingKind)}
+                  label={option.label}
+                  onToggle={() => void handleToggleReaction(option.kind)}
+                />
+              );
+            }
             return (
               <button
                 key={option.kind}
@@ -293,18 +309,14 @@ export function ArticleEngagementSection({
             <p className="text-[11px] text-[#5C5C66] dark:text-[#A1A1AA]">
               Tanggapan akan tampil langsung dan tetap dalam pengawasan jurnalis.
             </p>
-            <button
+            <ButtonToProgress
               type="submit"
-              disabled={isSubmitting}
-              className="tls-btn-primary tls-pressable cursor-pointer inline-flex items-center gap-2 px-4 py-2 min-h-[42px] rounded-full text-xs font-extrabold uppercase tracking-wider disabled:opacity-60"
-            >
-              {isSubmitting ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
-              ) : (
-                <Send className="w-3.5 h-3.5" aria-hidden="true" />
-              )}
-              <span>{isSubmitting ? 'Mengirim...' : 'Kirim Tanggapan'}</span>
-            </button>
+              busy={isSubmitting}
+              done={submitDone}
+              label="Kirim Tanggapan"
+              doneLabel="Terkirim"
+              icon={<Send className="w-3.5 h-3.5" aria-hidden="true" />}
+            />
           </div>
         </form>
 

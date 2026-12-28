@@ -8,6 +8,7 @@ import { LoadingState } from '../components/common/LoadingState';
 import { PageContainer } from '../components/layout/PageContainer';
 import { GapOpeningReorderList } from '../components/motion/GapOpeningReorderList';
 import { triggerGravityDissolve } from '../components/motion/GravityDissolve';
+import { HoldToConfirmButton } from '../components/motion/HoldToConfirmButton';
 import { useToast } from '../context/ToastContext';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { useBookmarks } from '../hooks/useBookmarks';
@@ -110,16 +111,13 @@ export function SavedArticlesPage() {
         </div>
 
         {bookmarkedIds.length > 0 && (
-          <button
-            type="button"
-            onClick={() => void handleClearAll()}
-            data-tooltip="Hapus semua artikel tersimpan"
-            data-tooltip-placement="bottom"
-            className="tls-btn-outline tls-pressable cursor-pointer self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full text-xs font-extrabold uppercase tracking-wider"
-          >
-            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Bersihkan ({bookmarkedIds.length})</span>
-          </button>
+          <HoldToConfirmButton
+            onConfirm={handleClearAll}
+            label={`Tahan Bersihkan (${bookmarkedIds.length})`}
+            holdingLabel="Melepas semua..."
+            icon={<Trash2 className="w-3.5 h-3.5" aria-hidden="true" />}
+            className="tls-btn-outline self-start sm:self-center px-4 py-2 min-h-[40px] text-xs font-extrabold uppercase tracking-wider"
+          />
         )}
       </header>
 

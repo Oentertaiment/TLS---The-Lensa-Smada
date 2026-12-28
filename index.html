@@ -40,18 +40,24 @@
             typeof window.matchMedia === 'function' &&
             window.matchMedia('(prefers-color-scheme: dark)').matches;
           var resolved =
-            saved === 'dark' || saved === 'light'
+            saved === 'dark' || saved === 'light' || saved === 'sunset'
               ? saved
               : prefersDark
                 ? 'dark'
                 : 'light';
           var themeMeta = document.getElementById('tls-theme-color');
-          if (resolved === 'dark') {
+          document.documentElement.dataset.theme = resolved;
+          if (resolved === 'sunset') {
+            document.documentElement.classList.add('dark', 'sunset');
+            document.documentElement.style.colorScheme = 'dark';
+            if (themeMeta) themeMeta.setAttribute('content', '#181222');
+          } else if (resolved === 'dark') {
             document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('sunset');
             document.documentElement.style.colorScheme = 'dark';
             if (themeMeta) themeMeta.setAttribute('content', '#0A0A0C');
           } else {
-            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.remove('dark', 'sunset');
             document.documentElement.style.colorScheme = 'light';
             if (themeMeta) themeMeta.setAttribute('content', '#FFFFFF');
           }

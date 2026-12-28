@@ -91,7 +91,7 @@ export function FeaturedCategoriesSection({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <MagneticPull strength={8}>
+          <MagneticPull strength={8} innerStrength={4}>
             <button
               type="button"
               onClick={handlePrev}
@@ -103,7 +103,7 @@ export function FeaturedCategoriesSection({
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             </button>
           </MagneticPull>
-          <MagneticPull strength={8}>
+          <MagneticPull strength={8} innerStrength={4}>
             <button
               type="button"
               onClick={handleNext}

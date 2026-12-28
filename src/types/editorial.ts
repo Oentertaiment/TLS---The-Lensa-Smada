@@ -266,7 +266,7 @@ export interface NavItem {
   exact?: boolean;
 }
 
-export type ThemeMode = 'light' | 'dark';
+export type ThemeMode = 'light' | 'sunset' | 'dark';
 export type FontScale = 'sm' | 'md' | 'lg' | 'xl';
 export type ArticleTimeRange = 'all' | 'week' | 'month' | 'year';
 export type ArticleSortOrder = 'latest' | 'popular';

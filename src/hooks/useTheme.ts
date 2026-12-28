@@ -4,6 +4,11 @@ import { readStorageItem, writeStorageItem } from '../utils/storage';
 
 const THEME_STORAGE_KEY = 'tls_theme';
 const THEME_CHANGE_EVENT = 'tls-theme-change';
+const THEME_CYCLE: readonly ThemeMode[] = ['light', 'sunset', 'dark'];
+
+function isValidTheme(value: unknown): value is ThemeMode {
+  return value === 'light' || value === 'sunset' || value === 'dark';
+}
 
 function getSystemPreferredTheme(): ThemeMode {
   if (
@@ -18,7 +23,7 @@ function getSystemPreferredTheme(): ThemeMode {
 
 function getStoredTheme(): ThemeMode {
   const saved = readStorageItem(THEME_STORAGE_KEY);
-  if (saved === 'dark' || saved === 'light') {
+  if (isValidTheme(saved)) {
     return saved;
   }
   return getSystemPreferredTheme();
@@ -29,11 +34,17 @@ function applyThemeToDom(theme: ThemeMode): void {
     return;
   }
   const root = document.documentElement;
-  root.classList.toggle('dark', theme === 'dark');
-  root.style.colorScheme = theme;
+  const isDarkSurface = theme === 'dark' || theme === 'sunset';
+  root.classList.toggle('dark', isDarkSurface);
+  root.classList.toggle('sunset', theme === 'sunset');
+  root.dataset.theme = theme;
+  root.style.colorScheme = isDarkSurface ? 'dark' : 'light';
   const themeMeta = document.getElementById('tls-theme-color');
   if (themeMeta) {
-    themeMeta.setAttribute('content', theme === 'dark' ? '#0A0A0C' : '#FFFFFF');
+    themeMeta.setAttribute(
+      'content',
+      theme === 'sunset' ? '#181222' : theme === 'dark' ? '#0A0A0C' : '#FFFFFF',
+    );
   }
 }
 
@@ -53,20 +64,18 @@ export function useTheme(): {
   useEffect(() => {
     const handleThemeEvent = (event: Event) => {
       const customEvent = event as CustomEvent<ThemeMode>;
-      const next: ThemeMode =
-        customEvent.detail === 'light' || customEvent.detail === 'dark'
-          ? customEvent.detail
-          : getStoredTheme();
+      const next: ThemeMode = isValidTheme(customEvent.detail)
+        ? customEvent.detail
+        : getStoredTheme();
       themeRef.current = next;
       setThemeState(next);
     };
 
     const handleStorageEvent = (event: StorageEvent) => {
       if (event.key === THEME_STORAGE_KEY || event.key === null) {
-        const next: ThemeMode =
-          event.newValue === 'dark' || event.newValue === 'light'
-            ? event.newValue
-            : getSystemPreferredTheme();
+        const next: ThemeMode = isValidTheme(event.newValue)
+          ? event.newValue
+          : getSystemPreferredTheme();
         themeRef.current = next;
         setThemeState(next);
         applyThemeToDom(next);
@@ -83,7 +92,7 @@ export function useTheme(): {
   }, []);
 
   const setTheme = useCallback((nextTheme: ThemeMode) => {
-    const normalized: ThemeMode = nextTheme === 'dark' ? 'dark' : 'light';
+    const normalized: ThemeMode = isValidTheme(nextTheme) ? nextTheme : 'light';
     themeRef.current = normalized;
     writeStorageItem(THEME_STORAGE_KEY, normalized);
     applyThemeToDom(normalized);
@@ -94,7 +103,8 @@ export function useTheme(): {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    const next: ThemeMode = themeRef.current === 'dark' ? 'light' : 'dark';
+    const idx = THEME_CYCLE.indexOf(themeRef.current);
+    const next = THEME_CYCLE[(idx + 1) % THEME_CYCLE.length] ?? 'light';
     setTheme(next);
   }, [setTheme]);
 

@@ -2,6 +2,7 @@ import { ArrowUpDown, Calendar } from 'lucide-react';
 import type { ArticleSortOrder, ArticleTimeRange } from '../../types/editorial';
 import { cn } from '../../utils/cn';
 import { NumberPopIn } from '../motion/NumberPopIn';
+import { TabPillGlide } from '../motion/TabPillGlide';
 
 export interface ArticleFiltersProps {
   timeRange: ArticleTimeRange;
@@ -50,31 +51,14 @@ export function ArticleFilters({
             <Calendar className="w-3.5 h-3.5 text-[#5D2BFF] dark:text-[#EEFF73]" aria-hidden="true" />
             <span>Rentang Waktu:</span>
           </span>
-          <div
-            role="group"
-            aria-label="Filter rentang waktu"
-            className="flex flex-wrap items-center gap-1.5"
-          >
-            {TIME_RANGE_OPTIONS.map((option) => {
-              const active = timeRange === option.value;
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() => onTimeRangeChange(option.value)}
-                  aria-pressed={active}
-                  className={cn(
-                    'tls-pressable cursor-pointer px-3.5 py-2 min-h-[44px] text-xs font-extrabold uppercase tracking-wider rounded-full border transition-all whitespace-nowrap',
-                    active
-                      ? 'bg-[#0A0A0C] border-[#0A0A0C] text-[#FFFFFF] dark:bg-[#EEFF73] dark:border-[#EEFF73] dark:text-[#0A0A0C]'
-                      : 'bg-[#FFFFFF] dark:bg-[#0A0A0C] border-[#E6E6EA] dark:border-[#27272E] text-[#0A0A0C] dark:text-[#FFFFFF] hover:border-[#5D2BFF] dark:hover:border-[#EEFF73]',
-                  )}
-                >
-                  {option.label}
-                </button>
-              );
-            })}
-          </div>
+          <TabPillGlide
+            options={TIME_RANGE_OPTIONS}
+            value={timeRange}
+            onChange={onTimeRangeChange}
+            ariaLabel="Filter rentang waktu"
+            pillClassName="bg-[#0A0A0C] dark:bg-[#EEFF73]"
+            activeTextClassName="text-[#FFFFFF] dark:text-[#0A0A0C]"
+          />
         </div>
 
         <div className="flex flex-wrap items-center gap-2 min-w-0">
@@ -82,31 +66,14 @@ export function ArticleFilters({
             <ArrowUpDown className="w-3.5 h-3.5 text-[#5D2BFF] dark:text-[#EEFF73]" aria-hidden="true" />
             <span>Urutkan:</span>
           </span>
-          <div
-            role="group"
-            aria-label="Urutkan artikel"
-            className="flex flex-wrap items-center gap-1.5"
-          >
-            {SORT_OPTIONS.map((option) => {
-              const active = sort === option.value;
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() => onSortChange(option.value)}
-                  aria-pressed={active}
-                  className={cn(
-                    'tls-pressable cursor-pointer px-3.5 py-2 min-h-[44px] text-xs font-extrabold uppercase tracking-wider rounded-full border transition-all whitespace-nowrap',
-                    active
-                      ? 'bg-[#5D2BFF] border-[#5D2BFF] text-[#FFFFFF] dark:bg-[#EEFF73] dark:border-[#EEFF73] dark:text-[#0A0A0C]'
-                      : 'bg-[#FFFFFF] dark:bg-[#0A0A0C] border-[#E6E6EA] dark:border-[#27272E] text-[#0A0A0C] dark:text-[#FFFFFF] hover:border-[#5D2BFF] dark:hover:border-[#EEFF73]',
-                  )}
-                >
-                  {option.label}
-                </button>
-              );
-            })}
-          </div>
+          <TabPillGlide
+            options={SORT_OPTIONS}
+            value={sort}
+            onChange={onSortChange}
+            ariaLabel="Urutkan artikel"
+            pillClassName="bg-[#5D2BFF] dark:bg-[#EEFF73]"
+            activeTextClassName="text-[#FFFFFF] dark:text-[#0A0A0C]"
+          />
         </div>
       </div>
 

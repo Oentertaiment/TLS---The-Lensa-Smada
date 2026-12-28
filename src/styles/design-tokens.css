@@ -178,3 +178,47 @@
   --btn-outline-hover-bg: var(--primitive-obsidian-850);
   --btn-outline-hover-border: var(--primitive-lime-300);
 }
+
+/* Sunset / Twilight Theme (Video 1 Mood Mode) */
+.sunset {
+  --bg-canvas: #181222;
+  --bg-surface: #221A30;
+  --bg-subtle: #2B213B;
+
+  --text-primary: #FAF5F0;
+  --text-secondary: #C8B8C8;
+
+  --border-hairline: #3B2E4E;
+  --border-strong: #53406A;
+
+  --accent-brand: #FF9466;
+  --accent-brand-hover: #FFA982;
+  --accent-highlight: #FFD166;
+  --focus-ring-color: #FF9466;
+
+  --selection-bg: #FF9466;
+  --selection-fg: #181222;
+
+  --card-bg: #221A30;
+  --card-border: #3B2E4E;
+  --card-border-hover: #FF9466;
+  --card-shadow: 0 2px 6px rgba(10, 6, 18, 0.42);
+  --card-shadow-hover: 0 20px 38px -18px rgba(255, 118, 72, 0.28);
+
+  --panel-bg: #221A30;
+  --panel-border: #3B2E4E;
+
+  --btn-primary-bg: #FF9466;
+  --btn-primary-fg: #181222;
+  --btn-primary-border: #FF9466;
+  --btn-primary-hover-bg: #FFD166;
+  --btn-primary-hover-fg: #181222;
+
+  --btn-outline-fg: #FAF5F0;
+  --btn-outline-border: #53406A;
+  --btn-outline-hover-bg: #2B213B;
+  --btn-outline-hover-border: #FF9466;
+
+  --nav-bg: #140F1D;
+  --nav-border: rgba(255, 168, 130, 0.16);
+}

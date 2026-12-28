@@ -10,23 +10,27 @@ import { cn } from '../../utils/cn';
 
 export interface MagneticPullProps {
   children: ReactNode;
-  /** Maximum pull distance in pixels. */
+  /** Maximum pull distance in pixels for the outer button/wrapper. */
   strength?: number;
+  /** Optional extra pull distance for the inner label/icon (Video 2 #03). */
+  innerStrength?: number;
   className?: string;
 }
 
 /**
- * 4. Magnetic Slider / Pull:
- * Gently attracts the wrapped slider button, nav control, or card toward the
- * pointer and springs back smoothly when the cursor leaves.
+ * 03 Magnetic Button / Pull (Video 2):
+ * Outer container leans gently toward the cursor while the inner label/icon
+ * leans even further, then springs smoothly back on pointer leave.
  */
 export function MagneticPull({
   children,
   strength = 10,
+  innerStrength = 0,
   className,
 }: MagneticPullProps) {
   const reducedMotion = useReducedMotion();
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLSpanElement>(null);
   const rafRef = useRef<number | null>(null);
   const [active, setActive] = useState(false);
 
@@ -42,14 +46,17 @@ export function MagneticPull({
         rafRef.current = null;
         const rect = el.getBoundingClientRect();
         if (rect.width <= 0 || rect.height <= 0) return;
-        const offsetX = (clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-        const offsetY = (clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
-        const tx = Math.max(-1, Math.min(1, offsetX)) * strength;
-        const ty = Math.max(-1, Math.min(1, offsetY)) * strength;
+        const offsetX = Math.max(-1, Math.min(1, (clientX - (rect.left + rect.width / 2)) / (rect.width / 2)));
+        const offsetY = Math.max(-1, Math.min(1, (clientY - (rect.top + rect.height / 2)) / (rect.height / 2)));
+        const tx = offsetX * strength;
+        const ty = offsetY * strength;
         el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+        if (innerRef.current && innerStrength > 0) {
+          innerRef.current.style.transform = `translate3d(${(offsetX * innerStrength).toFixed(1)}px, ${(offsetY * innerStrength).toFixed(1)}px, 0)`;
+        }
       });
     },
-    [reducedMotion, strength],
+    [innerStrength, reducedMotion, strength],
   );
 
   const handlePointerEnter = useCallback(
@@ -69,6 +76,9 @@ export function MagneticPull({
     if (wrapperRef.current) {
       wrapperRef.current.style.transform = 'translate3d(0px, 0px, 0)';
     }
+    if (innerRef.current) {
+      innerRef.current.style.transform = 'translate3d(0px, 0px, 0)';
+    }
   }, []);
 
   return (
@@ -82,7 +92,16 @@ export function MagneticPull({
       onPointerCancel={handlePointerLeave}
       className={cn('tls-magnetic inline-flex', className)}
     >
-      {children}
+      {innerStrength > 0 ? (
+        <span
+          ref={innerRef}
+          className="inline-flex transition-transform duration-200 ease-out will-change-transform"
+        >
+          {children}
+        </span>
+      ) : (
+        children
+      )}
     </div>
   );
 }

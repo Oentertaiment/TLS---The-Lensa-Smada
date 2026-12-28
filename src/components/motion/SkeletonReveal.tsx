@@ -8,6 +8,11 @@ export interface SkeletonRevealProps {
   className?: string;
 }
 
+/**
+ * 05 Skeleton Handoff (Video 2):
+ * Instead of a hard swap, a warm shimmer sweep glides across the incoming
+ * content to seamlessly hand off from skeleton placeholders.
+ */
 export function SkeletonReveal({
   loading,
   rows = 3,
@@ -38,5 +43,10 @@ export function SkeletonReveal({
     );
   }
 
-  return <div className={cn('tls-content-reveal', className)}>{children}</div>;
+  return (
+    <div className={cn('tls-skeleton-handoff relative overflow-hidden', className)}>
+      {children}
+      <span aria-hidden="true" className="tls-skeleton-handoff-veil" />
+    </div>
+  );
 }
