@@ -69,40 +69,98 @@ const idParamSchema = z.object({
   id: z.string().trim().min(1),
 });
 
+interface ExistingTagRef {
+  id: string;
+  name: string;
+  slug: string;
+}
+
 async function syncArticleTags(
   app: FastifyInstance,
   articleId: string,
   tagNames: readonly string[],
-): Promise<void> {
-  const uniqueNames = Array.from(
-    new Set(tagNames.map((t) => t.trim()).filter(Boolean)),
-  );
-  const tagIds: string[] = [];
-
-  for (const name of uniqueNames) {
+  existingTags?: readonly ExistingTagRef[],
+): Promise<boolean> {
+  const uniqueBySlug = new Map<string, string>();
+  for (const rawName of tagNames) {
+    const name = rawName.trim();
+    if (!name) continue;
     const slug = slugify(name, 80);
-    if (!slug) continue;
-    const tag = await app.prisma.tag.upsert({
-      where: { slug },
-      update: { name },
-      create: { name, slug },
-    });
-    tagIds.push(tag.id);
+    if (!slug || uniqueBySlug.has(slug)) continue;
+    uniqueBySlug.set(slug, name);
   }
 
-  await app.prisma.articleTag.deleteMany({
-    where: {
-      articleId,
-      ...(tagIds.length > 0 ? { tagId: { notIn: tagIds } } : {}),
-    },
-  });
+  const desiredEntries = Array.from(uniqueBySlug.entries());
+  const desiredSlugs = desiredEntries.map(([slug]) => slug);
 
-  if (tagIds.length > 0) {
+  // Fast path: skip all DB round trips when article tags are unchanged
+  if (existingTags) {
+    const sameCount = existingTags.length === desiredEntries.length;
+    if (
+      sameCount &&
+      existingTags.every((t) => uniqueBySlug.get(t.slug) === t.name)
+    ) {
+      return false;
+    }
+  }
+
+  let resolvedTags: ExistingTagRef[] = [];
+  if (desiredSlugs.length > 0) {
+    await app.prisma.tag.createMany({
+      data: desiredEntries.map(([slug, name]) => ({ slug, name })),
+      skipDuplicates: true,
+    });
+
+    resolvedTags = await app.prisma.tag.findMany({
+      where: { slug: { in: desiredSlugs } },
+      select: { id: true, slug: true, name: true },
+    });
+
+    const renamed = resolvedTags.filter((tag) => {
+      const desiredName = uniqueBySlug.get(tag.slug);
+      return desiredName !== undefined && tag.name !== desiredName;
+    });
+    if (renamed.length > 0) {
+      await Promise.all(
+        renamed.map((tag) =>
+          app.prisma.tag.update({
+            where: { id: tag.id },
+            data: { name: uniqueBySlug.get(tag.slug)! },
+          }),
+        ),
+      );
+    }
+  }
+
+  const desiredTagIds = resolvedTags.map((t) => t.id);
+  const existingTagIdSet = new Set(existingTags?.map((t) => t.id) ?? []);
+  const desiredTagIdSet = new Set(desiredTagIds);
+
+  const shouldDelete = existingTags
+    ? existingTags.some((t) => !desiredTagIdSet.has(t.id))
+    : true;
+  if (shouldDelete) {
+    await app.prisma.articleTag.deleteMany({
+      where: {
+        articleId,
+        ...(desiredTagIds.length > 0
+          ? { tagId: { notIn: desiredTagIds } }
+          : {}),
+      },
+    });
+  }
+
+  const toAdd = existingTags
+    ? desiredTagIds.filter((tagId) => !existingTagIdSet.has(tagId))
+    : desiredTagIds;
+  if (toAdd.length > 0) {
     await app.prisma.articleTag.createMany({
-      data: tagIds.map((tagId) => ({ articleId, tagId })),
+      data: toAdd.map((tagId) => ({ articleId, tagId })),
       skipDuplicates: true,
     });
   }
+
+  return true;
 }
 
 export async function adminArticlesRoutes(app: FastifyInstance): Promise<void> {
@@ -227,6 +285,7 @@ export async function adminArticlesRoutes(app: FastifyInstance): Promise<void> {
             ? new Date(body.publishedAt)
             : null;
 
+      const hasTags = body.tags.length > 0;
       const created = await app.prisma.article.create({
         data: {
           slug: rawSlug,
@@ -253,14 +312,17 @@ export async function adminArticlesRoutes(app: FastifyInstance): Promise<void> {
         include: ARTICLE_PUBLIC_INCLUDE,
       });
 
-      if (body.tags.length > 0) {
-        await syncArticleTags(app, created.id, body.tags);
+      let finalArticle = created;
+      if (hasTags) {
+        await syncArticleTags(app, created.id, body.tags, []);
+        const refreshed = await app.prisma.article.findUnique({
+          where: { id: created.id },
+          include: ARTICLE_PUBLIC_INCLUDE,
+        });
+        if (refreshed) {
+          finalArticle = refreshed;
+        }
       }
-
-      const refreshed = await app.prisma.article.findUnique({
-        where: { id: created.id },
-        include: ARTICLE_PUBLIC_INCLUDE,
-      });
 
       await recordAuditLog(app.prisma, {
         actorUserId: user.id,
@@ -273,7 +335,7 @@ export async function adminArticlesRoutes(app: FastifyInstance): Promise<void> {
       return sendSuccess(
         reply,
         {
-          ...formatArticleDto(refreshed ?? created),
+          ...formatArticleDto(finalArticle),
           status: created.status,
           featuredImageId: created.featuredImageId,
         },
@@ -298,6 +360,14 @@ export async function adminArticlesRoutes(app: FastifyInstance): Promise<void> {
 
       const existing = await app.prisma.article.findFirst({
         where: { id, deletedAt: null },
+        include: {
+          category: { select: { id: true, slug: true } },
+          articleTags: {
+            include: {
+              tag: { select: { id: true, name: true, slug: true } },
+            },
+          },
+        },
       });
       if (!existing) {
         throw notFound('Artikel tidak ditemukan.');
@@ -332,7 +402,7 @@ export async function adminArticlesRoutes(app: FastifyInstance): Promise<void> {
       }
 
       let categoryId = existing.categoryId;
-      if (body.categorySlug) {
+      if (body.categorySlug && body.categorySlug !== existing.category.slug) {
         const category = await app.prisma.category.findUnique({
           where: { slug: body.categorySlug },
         });
@@ -344,7 +414,10 @@ export async function adminArticlesRoutes(app: FastifyInstance): Promise<void> {
         categoryId = category.id;
       }
 
-      if (body.featuredImageId) {
+      if (
+        body.featuredImageId &&
+        body.featuredImageId !== existing.featuredImageId
+      ) {
         const asset = await app.prisma.mediaAsset.findUnique({
           where: { id: body.featuredImageId },
         });
@@ -353,6 +426,16 @@ export async function adminArticlesRoutes(app: FastifyInstance): Promise<void> {
             featuredImageId: 'ID aset media tidak valid.',
           });
         }
+      }
+
+      // Sync tags before updating the article so the single update query returns the final DTO
+      if (body.tags !== undefined) {
+        await syncArticleTags(
+          app,
+          existing.id,
+          body.tags,
+          existing.articleTags.map((at) => at.tag),
+        );
       }
 
       const nextBlocks = body.blocks;
@@ -410,15 +493,6 @@ export async function adminArticlesRoutes(app: FastifyInstance): Promise<void> {
         include: ARTICLE_PUBLIC_INCLUDE,
       });
 
-      if (body.tags !== undefined) {
-        await syncArticleTags(app, existing.id, body.tags);
-      }
-
-      const refreshed = await app.prisma.article.findUnique({
-        where: { id: existing.id },
-        include: ARTICLE_PUBLIC_INCLUDE,
-      });
-
       await recordAuditLog(app.prisma, {
         actorUserId: user.id,
         action: 'ARTICLE_UPDATE',
@@ -428,7 +502,7 @@ export async function adminArticlesRoutes(app: FastifyInstance): Promise<void> {
       });
 
       return sendSuccess(reply, {
-        ...formatArticleDto(refreshed ?? updated),
+        ...formatArticleDto(updated),
         status: updated.status,
         featuredImageId: updated.featuredImageId,
       });

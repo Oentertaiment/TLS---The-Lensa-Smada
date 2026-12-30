@@ -783,6 +783,47 @@ export async function createMockPrismaClient(): Promise<{
         tags.push(existing);
         return existing;
       },
+      createMany: async ({
+        data,
+        skipDuplicates,
+      }: {
+        data: Array<{ name: string; slug: string }>;
+        skipDuplicates?: boolean;
+      }) => {
+        let count = 0;
+        for (const item of data) {
+          if (skipDuplicates && tags.some((t) => t.slug === item.slug)) {
+            continue;
+          }
+          tags.push({ id: genId('tag'), ...item });
+          count += 1;
+        }
+        return { count };
+      },
+      findMany: async ({
+        where,
+      }: {
+        where?: { slug?: { in?: string[] } };
+      } = {}) => {
+        if (where?.slug?.in) {
+          const allowed = new Set(where.slug.in);
+          return tags.filter((t) => allowed.has(t.slug));
+        }
+        return [...tags];
+      },
+      update: async ({
+        where,
+        data,
+      }: {
+        where: { id: string };
+        data: { name?: string };
+      }) => {
+        const target = tags.find((t) => t.id === where.id)!;
+        if (data.name !== undefined) {
+          target.name = data.name;
+        }
+        return target;
+      },
     },
 
     articleTag: {

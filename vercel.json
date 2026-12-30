@@ -4,6 +4,9 @@
   "installCommand": "unset npm_config_cache_dir NPM_CONFIG_CACHE_DIR && npm install --include=dev && npm --prefix backend install --include=dev",
   "buildCommand": "unset npm_config_cache_dir NPM_CONFIG_CACHE_DIR && npm --prefix backend run prisma:generate && npm --prefix backend run build && npm run build",
   "outputDirectory": "dist",
+  "regions": [
+    "sin1"
+  ],
   "redirects": [
     {
       "source": "/",
