@@ -34,6 +34,7 @@ import type {
   ArticleBlock,
   ArticleStatus,
   CategorySlug,
+  EditorialRole,
   MediaAsset,
 } from '../../types/editorial';
 import { cn } from '../../utils/cn';
@@ -59,6 +60,23 @@ const BLOCK_TYPE_LABELS: Record<ArticleBlock['type'], string> = {
   embed: 'Sematan YouTube/IG',
 };
 
+const AUTHOR_ROLE_OPTIONS: ReadonlyArray<{
+  value: EditorialRole;
+  label: string;
+}> = [
+  { value: 'Reporter', label: 'Reporter (Divisi Reporter)' },
+  { value: 'Redaktur', label: 'Redaktur (Divisi Redaktur)' },
+  { value: 'Editor', label: 'Editor (Divisi Editor)' },
+  { value: 'Fotografer', label: 'Fotografer (Divisi Dokumenter)' },
+  { value: 'Videografer', label: 'Videografer (Divisi Dokumenter)' },
+  { value: 'Desainer', label: 'Desainer (Divisi Dokumenter)' },
+  { value: 'Anggota tim', label: 'Anggota tim (Inti / Pembina)' },
+  {
+    value: 'Pemimpin Ekskul Jurnalistik',
+    label: 'Pemimpin Ekskul Jurnalistik (Inti)',
+  },
+];
+
 interface ArticleFormState {
   id: string | null;
   title: string;
@@ -67,6 +85,7 @@ interface ArticleFormState {
   excerpt: string;
   categorySlug: CategorySlug;
   authorName: string;
+  authorRole: EditorialRole;
   status: ArticleStatus;
   tagsText: string;
   featuredImageId: string | null;
@@ -89,6 +108,7 @@ function createEmptyForm(): ArticleFormState {
     excerpt: '',
     categorySlug: 'berita',
     authorName: '',
+    authorRole: 'Reporter',
     status: 'DRAFT',
     tagsText: '',
     featuredImageId: null,
@@ -112,6 +132,7 @@ function articleToForm(article: AdminArticle): ArticleFormState {
     excerpt: article.excerpt,
     categorySlug: article.categorySlug,
     authorName: article.authorName ?? '',
+    authorRole: article.authorRole ?? 'Reporter',
     status: article.status,
     tagsText: article.tags.join(', '),
     featuredImageId: article.featuredImageId ?? null,
@@ -342,6 +363,7 @@ export function CmsArticlesPage() {
       excerpt: form.excerpt.trim(),
       categorySlug: form.categorySlug,
       ...(form.authorName.trim() ? { authorName: form.authorName.trim() } : {}),
+      authorRole: form.authorRole,
       status: nextStatus,
       featuredImageId: form.featuredImageId,
       featuredImageAlt: form.featuredImageAlt.trim(),
@@ -639,7 +661,7 @@ export function CmsArticlesPage() {
                 />
               </div>
 
-              <div className="space-y-1.5 md:col-span-2">
+              <div className="space-y-1.5">
                 <label
                   htmlFor="cms-art-author"
                   className="block text-xs font-extrabold uppercase tracking-wider"
@@ -657,9 +679,35 @@ export function CmsArticlesPage() {
                       authorName: e.target.value,
                     }))
                   }
-                  placeholder="Contoh: Nadia Kusuma (kosongkan untuk nama akun)"
+                  placeholder="Contoh: Dinda (kosongkan untuk nama akun)"
                   className="w-full min-h-[44px] px-3.5 py-2 text-sm bg-[#FFFFFF] dark:bg-[#0A0A0C] border border-[#D1D1D9] dark:border-[#3A3A44] rounded-xl"
                 />
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="cms-art-author-role"
+                  className="block text-xs font-extrabold uppercase tracking-wider"
+                >
+                  Divisi / Peran Penulis
+                </label>
+                <select
+                  id="cms-art-author-role"
+                  value={form.authorRole}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      authorRole: e.target.value as EditorialRole,
+                    }))
+                  }
+                  className="w-full min-h-[44px] px-3.5 py-2 text-sm bg-[#FFFFFF] dark:bg-[#0A0A0C] border border-[#D1D1D9] dark:border-[#3A3A44] rounded-xl"
+                >
+                  {AUTHOR_ROLE_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div className="space-y-1.5 md:col-span-2">
