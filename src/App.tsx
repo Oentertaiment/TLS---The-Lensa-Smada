@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import {
   BrowserRouter,
   Navigate,
@@ -216,6 +217,7 @@ export function App() {
           <ToastViewport />
         </TravelingTooltipProvider>
       </AuthProvider>
+      <Analytics />
     </ToastProvider>
   );
 }
